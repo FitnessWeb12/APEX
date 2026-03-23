@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>APEX</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+   <nav>
+    <div class="logo">
+        <a href="index.html">APEX</a>
+    </div>
+
+    <div class="nav-right">
+        <form class="search-bar">
+            <input type="text" placeholder="Search">
+        </form>
+
+        <div class="divider"></div>
+
+        <ul class="nav-links">
+            <li class="join-now"><a href="Login.html">Join Now</a></li>
+        </ul>
+    </div>
+</nav>
+
+    <section class="pillars-area">
+<h2 class="pillars-heading">
+  THE <span class="four">FOUR</span> <span class="pillars">PILLARS</span>
+</h2>
+
+ <button class="open-calc-btn" onclick="openCalculators()">CALCULATORS</button>
+
+<div class="divider-pillar"></div>
+
+    <div class="pillars-container">
+        <div class="pillar-card">
+            <div class="pillar-card-1">
+            <div class="heading-with-icon">
+            <h3>EXERCISE</h3> <img src="Untitled drawing (12).png" alt="icon">
+            </div>
+            <p>Build strength, increase endurance, and master proper training techniques with structured workout guides.</p>
+            <a href="exercise.html" class="link-1">VIEW PROTOCOLS ></a>
+            </div>
+        </div>
+        <div class="pillar-card">
+            <div class="pillar-card-2">
+            <div class="heading-with-icon">
+            <h3>NUTRITION</h3> <img src="Untitled drawing (18).png" alt="icon">
+            </div>
+            <p>Fuel your body with the right balance of protein, carbs, and fats to maximize performance and recovery.</p>
+            <a href="nutrition.html" class="link-2">NUTRITION PLANS ></a>
+            </div>
+        </div>
+        <div class="pillar-card">
+            <div class="pillar-card-1">
+            <div class="heading-with-icon">
+            <h3>MUSCLES</h3> <img src="Untitled drawing (15).png" alt="icon"> 
+            </div>
+            <p>Understand how each muscle group works and which exercises target them most effectively.</p>
+            <a href="Muscles.html" class="link-1">ANATOMY GUIDE ></a>
+            </div>
+        </div>
+        <div class="pillar-card">
+            <div class="pillar-card-2">
+            <div class="heading-with-icon">
+            <h3>WELLNESS</h3> <img src="Untitled drawing (20).png" alt="icon">
+            </div>
+            <p>Focus on mental health, recovery systems, hydration, and lifestyle balance for total well-being.</p>
+            <a href="wellness.html" class="link-2">RECOVERY SYSTEMS ></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div id="calcModal" class="calc-modal">
+    <div class="calc-content">
+
+        <span class="close-btn" onclick="closeCalculators()">&times;</span>
+        <h2>Fitness Calculators</h2>
+
+        <div class="calc-grid">
+
+            <!-- BMI -->
+            <div class="calc-box">
+                <h3>BMI</h3>
+                <input type="number" id="bmiW" placeholder="Weight (kg)">
+                <input type="number" id="bmiH" placeholder="Height (cm)">
+                <button onclick="calcBMI()">Calculate</button>
+                <p id="bmiOut"></p>
+            </div>
+
+            <!-- Calories -->
+            <div class="calc-box">
+                <h3>Calories</h3>
+                <input type="number" id="calAge" placeholder="Age">
+                <input type="number" id="calW" placeholder="Weight (kg)">
+                <input type="number" id="calH" placeholder="Height (cm)">
+                <button onclick="calcCalories()">Calculate</button>
+                <p id="calOut"></p>
+            </div>
+
+            <!-- Water -->
+            <div class="calc-box">
+                <h3>Water Intake</h3>
+                <input type="number" id="waterW" placeholder="Weight (kg)">
+                <button onclick="calcWater()">Calculate</button>
+                <p id="waterOut"></p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+function openCalculators() {
+    document.getElementById("calcModal").style.display = "block";
+}
+
+function closeCalculators() {
+    document.getElementById("calcModal").style.display = "none";
+}
+
+/* BMI */
+function calcBMI() {
+    let w = document.getElementById("bmiW").value;
+    let h = document.getElementById("bmiH").value / 100;
+
+    if (w && h) {
+        let bmi = (w / (h * h)).toFixed(1);
+        document.getElementById("bmiOut").innerText = "BMI: " + bmi;
+    }
+}
+
+/* Calories */
+function calcCalories() {
+    let age = document.getElementById("calAge").value;
+    let w = document.getElementById("calW").value;
+    let h = document.getElementById("calH").value;
+
+    if (age && w && h) {
+        let calories = (10*w + 6.25*h - 5*age + 5).toFixed(0);
+        document.getElementById("calOut").innerText = "Calories: " + calories;
+    }
+}
+
+/* Water */
+function calcWater() {
+    let w = document.getElementById("waterW").value;
+
+    if (w) {
+        let water = (w * 0.033).toFixed(2);
+        document.getElementById("waterOut").innerText = water + " L/day";
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Nutrition</title>
+<link rel="stylesheet" href="nutrition.css">
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">
+        <a href="index.html">APEX</a>
+    </div>
+    <div class="nav-right">
+        <form class="search-bar">
+            <input type="text" placeholder="Search" id="searchInput" oninput="searchCards(this.value)">
+        </form>
+        <div class="divider"></div>
+        <ul class="nav-links">
+            <li class="join-now"><a href="Login.html">Join Now</a></li>
+        </ul>
+    </div>
+</nav>
+
+<h1 class="title">NUTRITION <span>CORE</span></h1>
+<p style="text-align:center;color:rgba(255,255,255,0.4);font-size:13px;margin-top:-10px;margin-bottom:28px;">
+    All information sourced from NIH Office of Dietary Supplements (ods.od.nih.gov) and USDA/HHS Dietary Guidelines for Americans (dietaryguidelines.gov)
+</p>
+
+<div class="exercise-tabs">
+    <button onclick="showTab('vitamins', this)" class="tab-btn active">Vitamins</button>
+    <button onclick="showTab('minerals', this)" class="tab-btn">Essentials</button>
+    <button onclick="showTab('intake', this)" class="tab-btn">Daily Intake</button>
+    <button onclick="showTab('macros', this)" class="tab-btn">Macromolecules</button>
+</div>
+
+<div class="content">
+
+<div id="vitamins" class="tab-content active">
+<h2>Vitamins</h2>
+<div class="exercise-grid">
+
+<!-- VITAMIN A -->
+<div class="exercise" onclick="openModal({
+  name: 'Vitamin A',
+  tags: ['Vision', 'Immunity', 'Growth'],
+  color: '#ff9966',
+  summary: 'Vitamin A is a fat-soluble vitamin that is naturally present in many foods. It is important for normal vision, the immune system, reproduction, and growth and development. Vitamin A also helps the heart, lungs, and other organs work properly. (NIH ODS)',
+  benefits: [
+    'Important for normal vision, especially in low light (NIH ODS)',
+    'Supports the immune system — deficiency increases risk of respiratory and other infections (NIH ODS)',
+    'Required for reproduction and normal growth and development (NIH ODS)',
+    'Helps the heart, lungs, and other organs work properly (NIH ODS)',
+    'Beta-carotene (provitamin A from plants) acts as an antioxidant (NIH ODS / MedlinePlus)'
+  ],
+  bodyFunction: 'Vitamin A exists in two main forms: preformed vitamin A (retinol and retinyl esters) found in animal products, and provitamin A carotenoids (such as beta-carotene) found in plant foods, which the body converts to retinol. Vitamin A is required for the production of rhodopsin, a pigment in the eyes that enables vision in low light. It also regulates gene expression involved in cell differentiation and immune function. Source: NIH ODS — ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/',
+  sources: [
+    'Preformed vitamin A: fish, organ meats (such as liver), dairy products, and eggs (NIH ODS)',
+    'Provitamin A carotenoids: green leafy, orange, and yellow vegetables such as carrots and spinach (NIH ODS)',
+    'Fortified foods such as breakfast cereals (NIH ODS)',
+    'Beta-carotene is the most common provitamin A carotenoid in foods and dietary supplements (NIH ODS)'
+  ],
+  rda: 'Men (19+ years): 900 mcg RAE/day. Women (19+ years): 700 mcg RAE/day. Pregnant women (19–50): 770 mcg RAE/day. Tolerable Upper Intake Level (UL) for preformed vitamin A: 3,000 mcg RAE/day for adults. Beta-carotene from food has no established UL. Source: NIH ODS / Food and Nutrition Board (FNB)',
+  deficiency: 'Frank vitamin A deficiency is rare in the United States. However, it is common in many developing countries. Long-term deficiency can cause night blindness, increased risk of respiratory diseases such as pneumonia, infections such as measles and diarrhoea, and anaemia. In severe cases it increases the risk of death. (NIH ODS — ods.od.nih.gov/factsheets/VitaminA-Consumer/)',
+  toxicity: 'Taking too many vitamin A supplements can be harmful. Acute toxicity (typically from doses more than 100 times the RDA) causes severe headache, blurred vision, nausea, dizziness, aching muscles, and coordination problems. Excess preformed vitamin A during pregnancy has been linked to birth defects. Beta-carotene from food and supplements is not known to be toxic — the main effect of long-term excess is carotenodermia, a harmless yellowing of the skin. The FNB advises against beta-carotene supplements for the general population. (NIH ODS)'
+})">
+  <div class="expand-arrow">&#9432;</div>
+  <h3>Vitamin A</h3>
+  <div class="tags"><span class="level">Vision</span><span class="muscle">Immunity</span></div>
+  <p>Essential for vision, immune function, and growth. Found in liver, dairy, eggs, and orange/yellow vegetables. <em>(NIH ODS)</em></p>
+</div>
+
+<!-- VITAMIN B COMPLEX -->
+<div class="exercise" onclick="openModal({
+  name: 'Vitamin B Complex',
+  tags: ['Energy', 'Metabolism', 'Nervous System'],
+  color: '#ffd700',
+  summary: 'The B vitamins are a group of water-soluble vitamins that play important roles in cell metabolism and synthesis of red blood cells. Each B vitamin has distinct functions. Deficiencies of specific B vitamins cause distinct clinical conditions. (NIH ODS)',
+  benefits: [
+    'B1 (Thiamine): helps the body use carbohydrates for energy; essential for glucose metabolism and nerve function (NIH ODS)',
+    'B2 (Riboflavin): involved in energy production and helps the body break down fats, drugs, and steroid hormones (NIH ODS)',
+    'B3 (Niacin): needed for energy metabolism, DNA repair, and cell signalling (NIH ODS)',
+    'B5 (Pantothenic Acid): essential for the synthesis of coenzyme A, required for fatty acid metabolism (NIH ODS)',
+    'B6 (Pyridoxine): involved in protein metabolism and the production of neurotransmitters and red blood cells (NIH ODS)',
+    'B7 (Biotin): helps the body metabolise carbohydrates, fats, and amino acids (NIH ODS)',
+    'B9 (Folate/Folic Acid): needed for DNA synthesis and cell division; folic acid reduces the risk of neural tube defects during pregnancy (NIH ODS)',
+    'B12 (Cobalamin): needed for red blood cell formation, neurological function, and DNA synthesis; found only in animal products (NIH ODS)'
+  ],
+  bodyFunction: 'B vitamins function as coenzymes — they help enzymes carry out chemical reactions that convert food into energy, build DNA, and maintain the nervous system. B12 and folate are particularly important for DNA synthesis and red blood cell formation. B12 deficiency can cause irreversible nerve damage if untreated. Vegans and vegetarians are at high risk of B12 deficiency because it is found naturally only in animal-based foods. Source: NIH ODS — ods.od.nih.gov',
+  sources: [
+    'B12: found only in animal products — meat, fish, poultry, eggs, and dairy (NIH ODS)',
+    'Folate (B9): leafy vegetables, legumes (beans, peas, lentils), and fortified grain products (NIH ODS)',
+    'B6: poultry, fish, potatoes, bananas, and fortified cereals (NIH ODS)',
+    'Biotin (B7): naturally present in salmon, eggs, and other foods; also produced by gut bacteria (NIH ODS)',
+    'Niacin (B3): meat, fish, whole grains, and peanuts (NIH ODS)',
+    'Thiamine (B1) and Riboflavin (B2): whole grains, meat, and fish (NIH ODS)'
+  ],
+  rda: 'B12: 2.4 mcg/day for adults. Folate: 400 mcg DFE/day (600 mcg during pregnancy). Niacin: 14–16 mg/day. B6: 1.3–1.7 mg/day. These values vary by age and sex. Most B vitamins have no established UL for food sources, but high-dose niacin supplements can cause adverse effects. Source: NIH ODS / Food and Nutrition Board (FNB) — ods.od.nih.gov',
+  deficiency: 'B12 deficiency causes megaloblastic anaemia, fatigue, weakness, constipation, loss of appetite, and neurological changes (numbness, tingling, balance problems, depression, confusion). It can cause irreversible nerve damage if untreated. Vegans are at high risk. Folate deficiency causes megaloblastic anaemia and, in pregnant women, raises risk of neural tube defects. B1 deficiency causes beriberi; B3 deficiency causes pellagra. (NIH ODS)',
+  toxicity: 'Most B vitamins are water-soluble and excess is generally excreted. However: high-dose niacin supplements (above the UL of 35 mg/day) can cause flushing, liver damage, and elevated blood glucose. Excess B6 from supplements (above the UL of 100 mg/day) can cause sensory nerve damage. No ULs have been established for thiamine, riboflavin, B12, or pantothenic acid due to no identified safety concerns at high doses. (NIH ODS)'
+})">
+  <div class="expand-arrow">&#9432;</div>
+  <h3>Vitamin B Complex</h3>
+  <div class="tags"><span class="level">Energy</span><span class="muscle">Metabolism</span></div>
+  <p>8 water-soluble vitamins that power energy metabolism and support nerve and red blood cell function. B12 is found only in animal products. <em>(NIH ODS)</em></p>
+</div>
+
+<!-- VITAMIN C -->
+<div class="exercise" onclick="openModal({
+  name: 'Vitamin C',
+  tags: ['Immunity', 'Antioxidant', 'Collagen'],
+  color: '#ff6b35',
+  summary: 'Vitamin C (ascorbic acid) is an essential water-soluble nutrient found in many fruits and vegetables. It is important for the immune system, as an antioxidant, and for the synthesis of collagen. The body cannot make vitamin C, so it must come from food. (NIH ODS)',
+  benefits: [
+    'Essential for the biosynthesis of collagen, L-carnitine, and certain neurotransmitters (NIH ODS)',
+    'Functions as an antioxidant, helping to neutralise free radicals that can damage cells (NIH ODS)',
+    'Enhances the immune system and contributes to immune defence (NIH ODS)',
+    'Improves the absorption of non-haem iron from plant sources (NIH ODS)',
+    'Required for wound healing and the maintenance of bone, teeth, and cartilage (NIH ODS)'
+  ],
+  bodyFunction: 'Vitamin C is a water-soluble antioxidant and a cofactor for enzymes involved in the biosynthesis of collagen — the most abundant protein in the body, responsible for connective tissue strength in skin, bones, and blood vessels. It also regenerates vitamin E in the body. Overt deficiency causes scurvy, which results from impaired collagen synthesis. Source: NIH ODS — ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/',
+  sources: [
+    'Best sources: fruits and vegetables, especially citrus fruits, red and green peppers, kiwifruit, broccoli, strawberries, and Brussels sprouts (NIH ODS)',
+    'Orange juice, grapefruit juice, and tomato juice also contain large amounts (NIH ODS)',
+    'Potatoes contribute significantly to vitamin C intake in the American diet (NIH ODS)',
+    'Vitamin C is water-soluble and susceptible to heat — cooking can reduce content in food (NIH ODS)'
+  ],
+  rda: 'Men (19+ years): 90 mg/day. Women (19+ years): 75 mg/day. Smokers require an additional 35 mg/day above the RDA because smoking increases oxidative stress and depletes vitamin C. Tolerable Upper Intake Level (UL): 2,000 mg/day for adults. Source: NIH ODS / FNB — ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/',
+  deficiency: 'Vitamin C deficiency and scurvy are rare in developed countries today. Overt deficiency symptoms occur only if vitamin C intake falls below approximately 10 mg/day for many weeks. Groups at higher risk of inadequacy include people who smoke, infants fed evaporated or boiled milk, people with limited food variety, and those with malabsorption or certain chronic diseases. Symptoms include fatigue, inflamed gums, joint pain, and poor wound healing. (NIH ODS)',
+  toxicity: 'Vitamin C is generally considered safe. High doses (above the UL of 2,000 mg/day) can cause digestive side effects including diarrhoea, nausea, and abdominal cramps. Very high intakes may also increase the risk of kidney stones in some people. Vitamin C from food alone is very unlikely to reach harmful levels. (NIH ODS)'
+})">
+  <div class="expand-arrow">&#9432;</div>
+  <h3>Vitamin C</h3>
+  <div class="tags"><span class="level">Immunity</span><span class="muscle">Antioxidant</span></div>
+  <p>Essential for collagen synthesis, antioxidant protection, and immune function. Found in citrus fruits, peppers, and broccoli. <em>(NIH ODS)</em></p>
+</div>
+
+<!-- VITAMIN D -->
+<div class="exercise" onclick="openModal({
+  name: 'Vitamin D',
+  tags: ['Bones', 'Calcium', 'Immunity'],
+  color: '#ffe066',
+  summary: 'Vitamin D is a fat-soluble vitamin that is naturally present in very few foods. It is also produced endogenously when ultraviolet (UV) rays from sunlight strike the skin. Vitamin D is essential for calcium absorption and bone health. Vitamin D deficiency can manifest as rickets in children and osteomalacia or osteoporosis in adults. (NIH ODS)',
+  benefits: [
+    'Enables intestinal absorption of calcium and phosphorus — essential for building and maintaining bones (NIH ODS)',
+    'Required for bone mineralisation; deficiency causes rickets in children and osteomalacia in adults (NIH ODS)',
+    'Needed for normal development and growth of muscle fibres (NIH ODS)',
+    'Plays roles in modulation of cell growth, neuromuscular function, immune function, and reduction of inflammation (NIH ODS)',
+    'More than 53 million adults in the United States have or are at risk of developing osteoporosis, partly due to inadequate calcium and vitamin D (NIH ODS)'
+  ],
+  bodyFunction: 'Very few foods naturally contain vitamin D. Fatty fish and fish liver oils are the best natural food sources. Vitamin D obtained from sunlight, food, and supplements is biologically inert — it must be converted by the liver and kidneys into its active hormonal form (calcitriol). This active form regulates calcium and phosphorus absorption in the gut and is necessary for normal bone mineralisation. Source: NIH ODS — ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/',
+  sources: [
+    'Very few foods naturally have vitamin D. Fatty fish — salmon, tuna, and mackerel — are among the best food sources (NIH ODS)',
+    'Beef liver, cheese, and egg yolks have small amounts (NIH ODS)',
+    'Fortified foods: milk and other dairy products, orange juice, and breakfast cereals provide most of the dietary vitamin D in American diets (NIH ODS)',
+    'Cod liver oil is also a source (NIH ODS)',
+    'Sunlight (UVB radiation) triggers vitamin D synthesis in skin, but the FNB based RDAs on the assumption of minimal sun exposure (NIH ODS)'
+  ],
+  rda: 'Children and adults (1–70 years): 600 IU (15 mcg)/day. Adults over 70 years: 800 IU (20 mcg)/day. Tolerable Upper Intake Level (UL): 4,000 IU (100 mcg)/day for adults. 1 mcg vitamin D = 40 IU. Source: NIH ODS / FNB — ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/',
+  deficiency: 'Vitamin D deficiency can manifest as rickets in children and as osteomalacia in adolescents and adults. Deficiency is more common in people with limited sun exposure, dark skin, lactose intolerance, milk allergy, or those who follow vegan diets. People with conditions that impair fat absorption (Crohn\'s disease, cystic fibrosis) are also at risk. Osteoporosis is partly a long-term effect of calcium and/or vitamin D insufficiency. (NIH ODS)',
+  toxicity: 'Vitamin D is a fat-soluble vitamin — excess is stored in the body. Toxicity (above the UL of 4,000 IU/day) can cause hypercalcaemia (elevated blood calcium), with symptoms including nausea, vomiting, muscle weakness, confusion, pain, loss of appetite, and kidney damage. It is not possible to get too much vitamin D from sunlight alone — the body self-regulates sun-derived synthesis. Toxicity occurs almost exclusively from high-dose supplements. (NIH ODS)'
+})">
+  <div class="expand-arrow">&#9432;</div>
+  <h3>Vitamin D</h3>
+  <div class="tags"><span class="level">Bones</span><span class="muscle">Calcium</span></div>
+  <p>Essential for calcium absorption and bone health. Very few foods naturally contain it. Deficiency causes rickets in children and osteomalacia in adults. <em>(NIH ODS)</em></p>
+</div>
+
+<!-- VITAMIN E -->
+<div class="exercise" onclick="openModal({
+  name: 'Vitamin E',
+  tags: ['Antioxidant', 'Immune Function', 'Cell Protection'],
+  color: '#a8e063',
+  summary: 'Vitamin E (alpha-tocopherol) is a fat-soluble nutrient present in many foods. It acts as an antioxidant and helps the immune system function properly. The RDA for adults is 15 mg/day. Vitamin E deficiency is rare. (NIH ODS)',
+  benefits: [
+    'Acts as an antioxidant — helps protect cells from damage caused by free radicals (NIH ODS)',
+    'Important for immune function — helps maintain cell membrane integrity and enhances antibody production (NIH ODS)',
+    'Plays a role in immune function by supporting lymphocyte proliferation and natural killer cell activity (NIH ODS)',
+    'Limits inflammation by inhibiting the production of proinflammatory cytokines (NIH ODS)',
+    'Important for widening blood vessels and preventing blood clots from forming inside them (MedlinePlus/NIH)'
+  ],
+  bodyFunction: 'Vitamin E is a fat-soluble antioxidant found in the lipid portions of cell membranes, where it protects against oxidative damage. It functions as a peroxyl radical scavenger, preventing the chain reaction of lipid peroxidation in cell membranes. It also modulates immune function and gene expression. Source: NIH ODS — ods.od.nih.gov/factsheets/VitaminE-HealthProfessional/',
+  sources: [
+    'Vegetable oils — including wheat germ, sunflower, and safflower oils (NIH ODS)',
+    'Nuts — almonds and peanuts (NIH ODS)',
+    'Seeds — sunflower seeds (NIH ODS)',
+    'Green vegetables — spinach and broccoli (NIH ODS)',
+    'Fortified breakfast cereals and fruit juices (NIH ODS)'
+  ],
+  rda: 'Adults (19+ years): 15 mg/day (22.4 IU from natural sources). Pregnant women: 15 mg/day. Breastfeeding women: 19 mg/day. Tolerable Upper Intake Level (UL): 1,000 mg/day (from supplements) for adults. Source: NIH ODS / FNB — ods.od.nih.gov/factsheets/VitaminE-HealthProfessional/',
+  deficiency: 'Vitamin E deficiency is rare and is seen mainly in people with fat malabsorption conditions (such as Crohn\'s disease or cystic fibrosis) or rare genetic disorders affecting vitamin E metabolism. Symptoms include peripheral neuropathy, ataxia (loss of muscle coordination), skeletal myopathy, and impaired immune function. Deficiency impairs both humoral and cell-mediated immunity. (NIH ODS)',
+  toxicity: 'Vitamin E from food alone is not known to cause toxicity. However, supplemental vitamin E above the UL of 1,000 mg/day may increase the risk of bleeding by inhibiting platelet aggregation and interfering with vitamin K. One study found that people with normal vitamin E levels who took high-dose vitamin E supplements had worse respiratory symptoms. The NIH ODS notes that in most cases, if you do not have a deficiency, taking additional vitamin E supplements does not provide health benefits. (NIH ODS)'
+})">
+  <div class="expand-arrow">&#9432;</div>
+  <h3>Vitamin E</h3>
+  <div class="tags"><span class="level">Antioxidant</span><span class="muscle">Immune</span></div>
+  <p>Fat-soluble antioxidant that protects cells from damage and supports immune function. Found in vegetable oils, nuts, and seeds. <em>(NIH ODS)</em></p>
+</div>
+
+<!-- VITAMIN K -->
+<div class="exercise" onclick="openModal({
+  name: 'Vitamin K',
+  tags: ['Blood Clotting', 'Bones', 'Fat-Soluble'],
+  color: '#00c9a7',
+  summary: 'Vitamin K is a fat-soluble vitamin essential for blood clotting and bone metabolism. It exists in two main natural forms: K1 (phylloquinone) found primarily in green leafy vegetables, and K2 (menaquinone) found in fermented foods and some animal products. (NIH ODS)',
+  benefits: [
+    'Essential for blood clotting — activates proteins required to stop bleeding from wounds (NIH ODS)',
+    'Required for bone mineralisation — helps the body use calcium to build bones (NIH ODS)',
+    'Vitamin K is needed to make prothrombin and other proteins involved in blood clotting and bone metabolism (NIH ODS / MedlinePlus)',
+    'Adequate vitamin K intake is associated with better bone health (NIH ODS)',
+    'Important for preventing excessive bleeding in newborns — vitamin K injection is routinely given at birth (NIH ODS)'
+  ],
+  bodyFunction: 'Vitamin K acts as a cofactor for an enzyme (gamma-glutamyl carboxylase) that activates proteins involved in blood coagulation and bone metabolism. K1 is the main dietary form from plants and primarily supports blood clotting. K2 (menaquinone) is found in some animal and fermented foods and plays a role in bone health. People taking anticoagulant medications (warfarin/Coumadin) must carefully monitor vitamin K intake because it directly affects medication effectiveness. Source: NIH ODS — ods.od.nih.gov',
+  sources: [
+    'Green leafy vegetables are good sources of vitamin K (K1): kale, spinach, collard greens, broccoli, Brussels sprouts (NIH ODS)',
+    'Most cooking oils also contain vitamin K1 (NIH ODS)',
+    'K2 sources: natto (fermented soybeans), hard cheeses, and some other fermented foods (NIH ODS)',
+    'Small amounts in meat, dairy, and eggs (NIH ODS)'
+  ],
+  rda: 'Adequate Intake (AI) — no RDA established. Men (19+ years): 120 mcg/day. Women (19+ years): 90 mcg/day. No Tolerable Upper Intake Level (UL) has been established for vitamin K from food sources — there are no known safety concerns at high intakes. Source: NIH ODS / FNB',
+  deficiency: 'Vitamin K deficiency is uncommon in healthy adults but can occur in newborns, which is why vitamin K injections are given at birth to prevent haemorrhagic disease. Deficiency in adults can occur with fat malabsorption disorders, certain medications, or severe dietary restriction. Signs include easy bruising and prolonged bleeding time. People on warfarin must monitor their vitamin K intake carefully as it directly antagonises the medication. (NIH ODS)',
+  toxicity: 'No Tolerable Upper Intake Level has been established for K1 or K2 from natural food sources — no known toxicity from dietary vitamin K. However, people taking blood-thinning medications such as warfarin (Coumadin or Jantoven) should talk to their healthcare provider before changing vitamin K intake, as vitamin K lowers the drug\'s effectiveness. (NIH ODS / NIH MVM Fact Sheet)'
+})">
+  <div class="expand-arrow">&#9432;</div>
+  <h3>Vitamin K</h3>
+  <div class="tags"><span class="level">Blood</span><span class="muscle">Clotting</span></div>
+  <p>Essential for blood clotting and bone metabolism. Green leafy vegetables are the best source. People on warfarin must monitor intake carefully. <em>(NIH ODS)</em></p>
+</div>
+
+</div>
+</div>
+
+<div id="minerals" class="tab-content">
+<h2>Essential Nutrients</h2>
+<div class="exercise-grid">
+
+<!-- CALCIUM -->
+<div class="exercise" onclick="openModal({
+  name: 'Calcium',
+  tags: ['Bones', 'Teeth', 'Muscle'],
+  color: '#fff5b4',
+  summary: 'Calcium is the most abundant mineral in the body. Almost all calcium — about 99% — is stored in the bones and teeth, where it supports structure and function. The remaining 1% circulates in blood, muscle, and other tissues. Calcium is a nutrient of public health concern due to underconsumption in the U.S. (USDA/HHS Dietary Guidelines 2020–2025)',
+  benefits: [
+    'Builds and maintains strong bones and teeth (NIH ODS)',
+    'Calcium and vitamin D together help keep bones strong and reduce bone loss (NIH ODS)',
+    'Required for muscle contraction, including the heartbeat (NIH ODS)',
+    'Enables nerve impulse transmission (NIH ODS)',
+    'Required for blood vessel contraction and dilation, and for hormone secretion (NIH ODS)'
+  ],
+  bodyFunction: 'Calcium is regulated tightly in the bloodstream. When blood calcium drops, parathyroid hormone (PTH) signals bones to release calcium and kidneys to retain it. Vitamin D is required for efficient absorption of calcium from the gut — without adequate vitamin D, dietary calcium cannot be properly absorbed regardless of intake. Calcium is identified by the 2020–2025 Dietary Guidelines as a nutrient of public health concern due to widespread underconsumption in the United States. Source: NIH ODS — ods.od.nih.gov/factsheets/Calcium-HealthProfessional/',
+  sources: [
+    'Milk, cheese, and yoghurt are the best bioavailable sources (NIH ODS / USDA)',
+    'Vegetables like kale, broccoli, and Chinese cabbage (NIH ODS)',
+    'Canned sardines and salmon with soft bones that you eat (NIH ODS)',
+    'Fortified plant milks (soy, almond, oat) and fortified orange juice (NIH ODS)',
+    'Tofu made with calcium sulfate (NIH ODS)'
+  ],
+  rda: 'Adults 19–50 years: 1,000 mg/day. Women 51–70 years: 1,200 mg/day. Men 51–70 years: 1,000 mg/day. Adults 71+ years: 1,200 mg/day. Tolerable Upper Intake Level (UL): 2,500 mg/day (ages 19–50); 2,000 mg/day (51+). Source: NIH ODS / FNB — ods.od.nih.gov/factsheets/Calcium-HealthProfessional/',
+  deficiency: 'The body maintains blood calcium levels by drawing from bones when dietary intake is insufficient — so short-term deficiency does not cause immediate symptoms. Long-term inadequate intake causes low bone mass, increased risk of osteoporosis, and bone fractures. Severe acute deficiency (hypocalcaemia) — rare — causes muscle cramps, convulsions, and abnormal heart rhythms. Calcium is one of the most underconsumed nutrients in the U.S. (USDA Dietary Guidelines 2020–2025)',
+  toxicity: 'Calcium from food alone is very unlikely to cause harm. However, excessive calcium from supplements (above the UL) is associated with kidney stones, hypercalcaemia, and may impair absorption of iron and zinc. The NIH ODS notes that high-dose calcium supplements have raised concerns — getting calcium from food is preferred over supplements. (NIH ODS)'
+})">
+  <div class="expand-arrow">&#9432;</div>
+  <h3>Calcium</h3>
+  <div class="tags"><span class="level">Bones</span><span class="muscle">Strength</span></div>
+  <p>Most abundant mineral — 99% in bones and teeth. Calcium is a nutrient of public health concern due to underconsumption in the U.S. Found in dairy, leafy greens, and fortified foods. <em>(NIH ODS / USDA)</em></p>
+</div>
+
+<!-- IRON -->
+<div class="exercise" onclick="openModal({
+  name: 'Iron',
+  tags: ['Blood', 'Oxygen', 'Energy'],
+  color: '#e84040',
+  summary: 'Iron is a mineral that is naturally present in many foods, added to some food products, and available as a dietary supplement. Iron is an essential component of haemoglobin, which transfers oxygen from the lungs to the tissues. Iron deficiency anaemia is one of the most common nutritional deficiencies worldwide. (NIH ODS)',
+  benefits: [
+    'Essential component of haemoglobin — the protein in red blood cells that transfers oxygen from the lungs to all tissues (NIH ODS)',
+    'Component of myoglobin — stores oxygen in muscle tissue (NIH ODS)',
+    'Supports normal energy production and metabolism (NIH ODS)',
+    'Required for growth, development, and normal cellular functioning (NIH ODS)',
+    'Supports synthesis of hormones and connective tissue (NIH ODS)'
+  ],
+  bodyFunction: 'Iron exists as haem iron (from animal products — absorbed at ~15–35%) and non-haem iron (from plants — absorbed at ~2–20%). The WHO characterised iron deficiency anaemia as one of the 10 leading risk factors for disease worldwide in 2002. The requirement for iron is 1.8 times higher for people who follow vegetarian diets than for those who include meat, because non-haem iron from plants is less bioavailable. Consuming vitamin C alongside non-haem iron sources improves absorption. Source: NIH ODS — ods.od.nih.gov/factsheets/Iron-HealthProfessional/',
+  sources: [
+    'Haem iron (best absorbed): lean meat, seafood, and poultry (NIH ODS)',
+    'Non-haem iron: iron-fortified breakfast cereals and breads, beans, lentils (NIH ODS)',
+    'White beans, dark chocolate, lentils, spinach, tofu, and kidney beans (NIH ODS)',
+    'Tip: Eating vitamin C-rich foods alongside non-haem iron sources enhances absorption (NIH ODS)',
+    'Tip: Tea and coffee contain tannins that can reduce iron absorption — avoid with iron-rich meals'
+  ],
+  rda: 'Men (19–50 years): 8 mg/day. Women (19–50 years): 18 mg/day (higher due to menstrual losses). Pregnant women: 27 mg/day. Adults 51+ years: 8 mg/day. Vegetarians: requirement is 1.8 times higher than for meat-eaters. Tolerable Upper Intake Level (UL): 45 mg/day for adults. Source: NIH ODS / FNB — ods.od.nih.gov/factsheets/Iron-HealthProfessional/',
+  deficiency: 'Iron deficiency is the most common nutritional deficiency globally (WHO, 2002). Iron deficiency anaemia causes fatigue, weakness, poor concentration, pale skin, shortness of breath, cold hands and feet, and brittle nails. Groups at highest risk include women of childbearing age, infants, young children, pregnant women, and vegetarians/vegans. Iron supplements are a leading cause of poisoning in young children and should be kept out of their reach. (NIH ODS)',
+  toxicity: 'Acute iron overdose — most common from accidental ingestion by children — can be fatal. Chronic excess causes haemochromatosis: liver damage, heart disease, and other organ damage. People with hereditary haemochromatosis absorb too much iron from food and require medical management. Iron supplements should only be taken based on confirmed deficiency or on the advice of a healthcare provider. (NIH ODS)'
+})">
+  <div class="expand-arrow">&#9432;</div>
+  <h3>Iron</h3>
+  <div class="tags"><span class="level">Blood</span><span class="muscle">Oxygen</span></div>
+  <p>Core component of haemoglobin — carries oxygen to every cell. Iron deficiency is the most common nutritional deficiency worldwide (WHO). Found in meat, seafood, and fortified cereals. <em>(NIH ODS)</em></p>
+</div>
+
+<!-- MAGNESIUM -->
+<div class="exercise" onclick="openModal({
+  name: 'Magnesium',
+  tags: ['Muscle', 'Energy', 'Bones'],
+  color: '#7eb8ff',
+  summary: 'Magnesium is a nutrient that the body needs to stay healthy. It is important for many processes including regulating muscle and nerve function, blood sugar levels, blood pressure, and making protein, bone, and DNA. Magnesium is a nutrient of public health concern due to widespread underconsumption. (NIH ODS / USDA Dietary Guidelines 2020–2025)',
+  benefits: [
+    'Regulates muscle and nerve function (NIH ODS)',
+    'Helps regulate blood sugar levels and blood pressure (NIH ODS)',
+    'Required for the synthesis of protein, bone, and DNA (NIH ODS)',
+    'Involved in energy production — needed for more than 300 enzymatic reactions in the body (NIH ODS)',
+    'About 60% of the body\'s magnesium is stored in bone, contributing to bone structure (NIH ODS)'
+  ],
+  bodyFunction: 'Magnesium is a cofactor for more than 300 enzymes involved in biochemical reactions including protein synthesis, muscle and nerve function, blood glucose control, and blood pressure regulation. It is also required for the active transport of calcium and potassium ions across cell membranes — a process essential for nerve impulse transmission, muscle contraction, and normal heart rhythm. Magnesium is identified as a shortfall nutrient by the Dietary Guidelines for Americans because many Americans do not consume adequate amounts. Source: NIH ODS — ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/',
+  sources: [
+    'Legumes, nuts, seeds, and whole grains are good sources (NIH ODS)',
+    'Green leafy vegetables — spinach and Swiss chard (NIH ODS)',
+    'Pumpkin seeds, almonds, and cashews (NIH ODS)',
+    'Black beans, edamame, and avocado (NIH ODS)',
+    'Tap, mineral, and bottled water can also be sources of magnesium (NIH ODS)'
+  ],
+  rda: 'Men 19–30 years: 400 mg/day. Men 31+ years: 420 mg/day. Women 19–30 years: 310 mg/day. Women 31+ years: 320 mg/day. The UL applies only to magnesium from supplements and medications — 350 mg/day from non-food sources. No UL for food-derived magnesium. Source: NIH ODS / FNB — ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/',
+  deficiency: 'Habitually low intakes of magnesium are associated with elevated risk of type 2 diabetes, hypertension, cardiovascular disease, osteoporosis, and migraine headaches. Early deficiency symptoms include loss of appetite, nausea, fatigue, and weakness. Worsening deficiency: numbness, tingling, muscle cramps, seizures, personality changes, and abnormal heart rhythms. Alcohol abuse, certain medications (diuretics, proton pump inhibitors), and conditions like Crohn\'s disease increase deficiency risk. (NIH ODS)',
+  toxicity: 'Magnesium toxicity from food sources is not a concern for healthy people — the kidneys excrete excess in urine. However, high doses from supplements or medications can cause diarrhoea, nausea, and abdominal cramping. Very high supplemental intake can cause serious toxicity including low blood pressure, difficulty breathing, and cardiac arrest — primarily in people with impaired kidney function. (NIH ODS)'
+})">
+  <div class="expand-arrow">&#9432;</div>
+  <h3>Magnesium</h3>
+  <div class="tags"><span class="level">Muscle</span><span class="muscle">Energy</span></div>
+  <p>Required for over 300 enzymatic reactions — muscle function, nerve transmission, blood sugar regulation, and protein synthesis. A widely underconsumed nutrient in the U.S. <em>(NIH ODS)</em></p>
+</div>
+
+<!-- ZINC -->
+<div class="exercise" onclick="openModal({
+  name: 'Zinc',
+  tags: ['Immunity', 'Wound Healing', 'DNA'],
+  color: '#c084fc',
+  summary: 'Zinc is an essential nutrient found in a wide variety of foods. It is important for a healthy immune system, making proteins and DNA, healing wounds, and for a proper sense of taste and smell. The body has no specialised zinc storage system, so regular dietary intake is needed. (NIH ODS)',
+  benefits: [
+    'Important for a healthy immune system and for fighting off bacteria and viruses (NIH ODS)',
+    'Needed for the body to make proteins and DNA (NIH ODS)',
+    'Important for wound healing (NIH ODS)',
+    'Needed for a proper sense of taste and smell (NIH ODS)',
+    'Zinc is necessary for the catalytic activity of approximately 100 enzymes in cellular metabolism (NIH ODS)',
+    'Required for normal growth and development during pregnancy, childhood, and adolescence (NIH ODS)'
+  ],
+  bodyFunction: 'Zinc is involved in numerous aspects of cellular metabolism. It is necessary for the catalytic activity of approximately 100 enzymes and plays a role in immune function, protein synthesis, wound healing, DNA synthesis, and cell division. Zinc also supports normal growth and development during pregnancy, childhood, and adolescence, and is required for proper senses of taste and smell. Phytates — found in whole grains and legumes — reduce zinc absorption from plant sources. Source: NIH ODS — ods.od.nih.gov/factsheets/Zinc-HealthProfessional/',
+  sources: [
+    'Red meat, poultry, oysters and other seafood are good sources (NIH ODS)',
+    'Fortified breakfast cereals (NIH ODS)',
+    'Beans, nuts, and whole grains (NIH ODS — note: phytates in these reduce absorption)',
+    'Dairy products (NIH ODS)',
+    'Oysters contain more zinc per serving than any other food (NIH ODS)'
+  ],
+  rda: 'Men (19+ years): 11 mg/day. Women (19+ years): 8 mg/day. Pregnant women: 11 mg/day. Breastfeeding women: 12 mg/day. Vegetarians\' requirement may be up to 50% higher due to reduced bioavailability from plant sources. Tolerable Upper Intake Level (UL): 40 mg/day for adults. Source: NIH ODS / FNB — ods.od.nih.gov/factsheets/Zinc-HealthProfessional/',
+  deficiency: 'Zinc deficiency is characterised by growth retardation, loss of appetite, and impaired immune function. In more severe cases: hair loss, diarrhoea, delayed sexual maturation, impotence, eye and skin lesions, and loss of taste and smell. Zinc deficiency adversely affects immune function by impairing the formation, activation, and maturation of lymphocytes. Vegetarians and vegans are at higher risk. Some studies in lower-income countries show zinc supplements lower the risk of pneumonia in young children. (NIH ODS)',
+  toxicity: 'Supplemental zinc above the UL (40 mg/day) can cause nausea, vomiting, loss of appetite, stomach cramps, diarrhoea, and headaches. Long-term high intake can cause copper deficiency because zinc and copper compete for absorption. Taking an MVM with zinc plus a separate zinc supplement can result in excessive zinc intake. (NIH ODS)'
+})">
+  <div class="expand-arrow">&#9432;</div>
+  <h3>Zinc</h3>
+  <div class="tags"><span class="level">Immunity</span><span class="muscle">Healing</span></div>
+  <p>Essential for immune defence, wound healing, DNA synthesis, and sense of taste and smell. Required for ~100 enzymatic reactions. Found in meat, seafood, and fortified cereals. <em>(NIH ODS)</em></p>
+</div>
+
+<!-- POTASSIUM -->
+<div class="exercise" onclick="openModal({
+  name: 'Potassium',
+  tags: ['Heart', 'Blood Pressure', 'Electrolyte'],
+  color: '#ffd580',
+  summary: 'Potassium is a mineral found in many foods and is one of the most important minerals in the body. It helps regulate fluid balance, muscle contractions, and nerve signals. Potassium is a nutrient of public health concern due to underconsumption — most Americans do not get enough. (NIH ODS / USDA Dietary Guidelines 2020–2025)',
+  benefits: [
+    'Regulates fluid balance and controls the electrical activity of the heart and other muscles (NIH ODS)',
+    'A diet rich in potassium and low in sodium is associated with reduced blood pressure and cardiovascular risk (NIH ODS)',
+    'Needed for normal kidney function, and adequate intake helps reduce the risk of kidney stones (NIH ODS)',
+    'Required for all muscle contractions including digestive smooth muscle (NIH ODS)',
+    'Potassium is one of the four nutrients of public health concern identified by the 2020–2025 Dietary Guidelines due to widespread underconsumption (USDA/HHS)'
+  ],
+  bodyFunction: 'Potassium is the main positively charged ion inside cells. It works alongside sodium in the sodium-potassium (Na+/K+) pump — the mechanism that maintains the electrical potential across cell membranes. This electrical gradient drives nerve impulses, muscle contractions, and active transport of nutrients. The kidneys regulate potassium balance by excreting excess in urine. Source: NIH ODS — ods.od.nih.gov/factsheets/Potassium-HealthProfessional/',
+  sources: [
+    'Dried apricots and prunes are excellent sources (NIH ODS)',
+    'Lentils and kidney beans (NIH ODS)',
+    'Potatoes and sweet potatoes (NIH ODS)',
+    'Spinach, Swiss chard, and other leafy greens (NIH ODS)',
+    'Bananas, avocado, and salmon (NIH ODS)',
+    'Dairy products and yoghurt (NIH ODS)'
+  ],
+  rda: 'Adequate Intake (AI) — no RDA established. Women (19+ years): 2,600 mg/day. Men (19+ years): 3,400 mg/day. Most Americans fall significantly short of these targets. No established Tolerable Upper Intake Level (UL) for food-derived potassium in healthy people. Source: NIH ODS / FNB — ods.od.nih.gov/factsheets/Potassium-HealthProfessional/',
+  deficiency: 'Hypokalaemia (low blood potassium): can cause muscle weakness, fatigue, muscle cramps, constipation, and abnormal heart rhythms. Severe hypokalaemia can cause respiratory paralysis and life-threatening cardiac arrhythmias. Often caused by excessive sweating, diarrhoea, vomiting, or diuretic medications rather than diet alone. (NIH ODS)',
+  toxicity: 'Hyperkalaemia (excess blood potassium) is dangerous and can cause serious cardiac arrhythmias. It is very rarely caused by food — healthy kidneys are highly effective at excreting excess potassium. It primarily occurs in people with chronic kidney disease who cannot excrete potassium normally, or from excessive supplementation. Potassium supplements should only be taken under medical supervision. (NIH ODS)'
+})">
+  <div class="expand-arrow">&#9432;</div>
+  <h3>Potassium</h3>
+  <div class="tags"><span class="level">Heart</span><span class="muscle">Blood Pressure</span></div>
+  <p>Regulates fluid balance, heart rhythm, and muscle contractions. One of four nutrients of public health concern due to underconsumption in the U.S. Found in legumes, potatoes, and leafy greens. <em>(NIH ODS / USDA)</em></p>
+</div>
+
+<!-- OMEGA-3 -->
+<div class="exercise" onclick="openModal({
+  name: 'Omega-3 Fatty Acids',
+  tags: ['Heart', 'Brain', 'Anti-inflammatory'],
+  color: '#00d4ff',
+  summary: 'Omega-3 fatty acids are found in foods such as fatty fish and plant oils. The three main types are ALA (alpha-linolenic acid — found in plants), EPA (eicosapentaenoic acid), and DHA (docosahexaenoic acid). EPA and DHA are found mainly in fish. Omega-3 fatty acids from fish oils might help some people with heart disease. (NIH ODS)',
+  benefits: [
+    'Omega-3 fatty acids from fish oils might help some people with heart disease (NIH ODS)',
+    'DHA is important for brain development and function; found in significant amounts in the brain (NIH ODS)',
+    'EPA and DHA are important for normal brain, eye, and nervous system development in infants (NIH ODS)',
+    'Seafood provides essential omega-3 fatty acids along with other nutrients including vitamin D, calcium, and iodine (NIH ODS)',
+    'The 2020–2025 Dietary Guidelines recommend eating at least 8 oz of a variety of seafood per week for the omega-3 content (USDA/HHS)'
+  ],
+  bodyFunction: 'ALA is an essential fatty acid — the body cannot make it, so it must come from food. The body can convert ALA to EPA and DHA, but only in limited amounts, which is why direct dietary sources of EPA and DHA from fatty fish or algae are important. EPA and DHA are incorporated into cell membranes throughout the body, especially in the brain and retina. The 2020–2025 Dietary Guidelines specifically recommend seafood as a key component of healthy dietary patterns for its omega-3 content. Source: NIH ODS — ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/',
+  sources: [
+    'Fatty fish are the best EPA and DHA sources: salmon, mackerel, herring, sardines, tuna, and anchovies (NIH ODS)',
+    'Algae oil is a plant-based source of DHA and EPA (NIH ODS)',
+    'ALA sources (conversion to EPA/DHA is limited): flaxseeds, chia seeds, walnuts, and canola oil (NIH ODS)',
+    'Fish oil supplements (NIH ODS)',
+    'The 2020–2025 Dietary Guidelines recommend at least 8 oz of seafood per week (USDA/HHS)'
+  ],
+  rda: 'Adequate Intake (AI) for ALA: 1.1 g/day (women) and 1.6 g/day (men). No RDA has been established for EPA or DHA. Generally recommended: 250–500 mg combined EPA+DHA per day for cardiovascular health (various professional societies). The 2020–2025 Dietary Guidelines recommend at least 8 oz of seafood/week. Source: NIH ODS / USDA Dietary Guidelines',
+  deficiency: 'ALA is an essential fatty acid — deficiency, though rare, causes scaly skin rash, hair loss, and neurological problems. Low EPA and DHA intake is associated with impaired brain and visual development in infants, and potentially with increased cardiovascular risk in adults. People who do not eat fish are advised to consider DHA/EPA supplements from algae oil as an alternative source. (NIH ODS)',
+  toxicity: 'Omega-3 fatty acids are generally safe from food sources. High-dose fish oil supplements (above 3g EPA+DHA/day) may increase the risk of bleeding. The FDA has approved certain high-dose prescription omega-3 formulations for treating very high triglyceride levels. Fish oil supplements may cause fishy breath, heartburn, or digestive upset. Very high doses may suppress immune function. (NIH ODS)'
+})">
+  <div class="expand-arrow">&#9432;</div>
+  <h3>Omega-3 Fatty Acids</h3>
+  <div class="tags"><span class="level">Heart</span><span class="muscle">Brain</span></div>
+  <p>Essential fats found in fatty fish and plant oils. Important for heart, brain, and eye health. The Dietary Guidelines recommend at least 8 oz of seafood per week. <em>(NIH ODS / USDA)</em></p>
+</div>
+
+<!-- SODIUM -->
+<div class="exercise" onclick="openModal({
+  name: 'Sodium',
+  tags: ['Electrolyte', 'Blood Pressure', 'Fluid Balance'],
+  color: '#f0f0f0',
+  summary: 'Sodium is an essential electrolyte needed for fluid balance, nerve function, and muscle contraction. However, sodium is a nutrient of public health concern due to overconsumption in the United States — most Americans consume far more than recommended, which raises blood pressure and cardiovascular disease risk. (USDA/HHS Dietary Guidelines 2020–2025)',
+  benefits: [
+    'Required for maintaining fluid balance inside and outside cells (NIH ODS)',
+    'Enables nerve impulse transmission and muscle contraction via the sodium-potassium pump (NIH ODS)',
+    'Required for nutrient absorption in the small intestine (NIH ODS)',
+    'Needed for normal blood volume and blood pressure regulation (NIH ODS)'
+  ],
+  bodyFunction: 'Sodium is the primary extracellular electrolyte. The kidneys regulate sodium levels — excess sodium is excreted in urine. High sodium intake increases fluid retention and blood volume, raising blood pressure. Sodium is a nutrient of public health concern due to overconsumption — the 2020–2025 Dietary Guidelines identify reducing sodium as a key public health priority. Recommended limits for sodium intake were exceeded in simulations even when all foods were nutrient-dense, suggesting that decreasing sodium to recommended levels requires action on the food supply. Source: USDA/HHS — dietaryguidelines.gov',
+  sources: [
+    'About 70% of sodium intake comes from processed and prepared foods — not the salt shaker (NIH ODS)',
+    'Table salt (sodium chloride) — 40% sodium by weight (NIH ODS)',
+    'Processed and packaged foods: bread, canned goods, cured meats, cheese (NIH ODS)',
+    'Restaurant and fast food (very high sodium content) (NIH ODS)',
+    'Natural whole foods contain small but varying amounts of sodium (NIH ODS)'
+  ],
+  rda: 'Adequate Intake (AI): 1,500 mg/day for adults. Chronic Disease Risk Reduction (CDRR) intake — the level below which chronic disease risk decreases: 2,300 mg/day for adults. Average U.S. intake is approximately 3,400 mg/day — well above the recommended limit. Source: USDA/HHS Dietary Guidelines 2020–2025 and NIH ODS',
+  deficiency: 'Hyponatraemia (low blood sodium): symptoms include nausea, headache, confusion, fatigue, muscle cramps, and in severe cases — seizures and death. In athletes, hyponatraemia can result from drinking too much plain water during endurance events without replacing electrolytes. Sodium deficiency from diet alone is very rare in healthy people. (NIH ODS)',
+  toxicity: 'Chronic excess sodium intake is a major public health concern. High sodium diets are associated with elevated blood pressure (hypertension), which increases risk of heart disease and stroke. Sodium is explicitly identified as a nutrient of public health concern due to overconsumption in the 2020–2025 Dietary Guidelines for Americans. The Dietary Guidelines state that recommended limits for sodium were exceeded even with optimal food choices, highlighting the need for reductions in the food supply. (USDA/HHS)'
+})">
+  <div class="expand-arrow">&#9432;</div>
+  <h3>Sodium</h3>
+  <div class="tags"><span class="level">Electrolyte</span><span class="muscle">Fluid Balance</span></div>
+  <p>Essential electrolyte — but sodium is a nutrient of public health concern due to overconsumption. ~70% of intake comes from processed foods. Average U.S. intake exceeds the recommended limit by ~50%. <em>(USDA / NIH ODS)</em></p>
+</div>
+
+<!-- PHOSPHORUS -->
+<div class="exercise" onclick="openModal({
+  name: 'Phosphorus',
+  tags: ['Bones', 'Energy (ATP)', 'DNA'],
+  color: '#80ff80',
+  summary: 'Phosphorus is a mineral that the body needs to build strong bones and teeth, generate energy, and make proteins that grow and repair cells and tissues. About 85% of the body\'s phosphorus is in bones and teeth. It is found in almost all foods, so deficiency is rare in healthy people. (NIH ODS / MedlinePlus)',
+  benefits: [
+    'Needed to build strong bones and teeth alongside calcium (NIH ODS)',
+    'Helps generate energy in cells (NIH ODS)',
+    'Required to make proteins that grow and repair cells and tissues (NIH ODS)',
+    'Forms the structural backbone of DNA and RNA molecules (NIH ODS)',
+    'Key component of phospholipids — the structural basis of all cell membranes (NIH ODS)',
+    'Regulates acid-base balance in the body (NIH ODS)'
+  ],
+  bodyFunction: 'Phosphorus exists primarily as phosphate (PO4³⁻) in the body. It is the central molecule in ATP (adenosine triphosphate) — the body\'s primary energy currency. ATP contains three phosphate groups and releases energy when these bonds are broken. Without adequate phosphorus, cells cannot efficiently produce energy. Phosphorus works alongside calcium to build bones and teeth. Dairy products are among the best food sources. Source: NIH ODS / MedlinePlus — medlineplus.gov',
+  sources: [
+    'Dairy products are among the best sources of phosphorus (NIH ODS)',
+    'Meat, poultry, and seafood (NIH ODS)',
+    'Eggs (NIH ODS)',
+    'Nuts and seeds — pumpkin seeds, sunflower seeds (NIH ODS)',
+    'Legumes: lentils, beans (NIH ODS)',
+    'Whole grains (NIH ODS)',
+    'Phosphate additives are common in processed foods and are highly bioavailable (NIH ODS)'
+  ],
+  rda: 'Adults (19+ years): 700 mg/day. Pregnant and breastfeeding women (19+ years): 700 mg/day. Tolerable Upper Intake Level (UL): 4,000 mg/day for adults (19–70 years). Most people easily meet or exceed requirements from typical diets. Source: NIH ODS / FNB',
+  deficiency: 'Hypophosphataemia (low blood phosphorus) is rare in healthy people because phosphorus is found in nearly all foods. It is seen in severe malnutrition, alcoholism, certain medication use (aluminium-containing antacids), and in refeeding syndrome after prolonged starvation. Symptoms include weak muscles, bone pain, fatigue, and in severe cases — confusion and respiratory failure. (NIH ODS)',
+  toxicity: 'Chronic high phosphorus intake — particularly from phosphate additives in processed foods — is linked to increased cardiovascular risk and reduced bone strength when the calcium-to-phosphorus dietary ratio is unfavourable. Phosphorus excess is particularly dangerous for people with chronic kidney disease who cannot excrete it normally. (NIH ODS)'
+})">
+  <div class="expand-arrow">&#9432;</div>
+  <h3>Phosphorus</h3>
+  <div class="tags"><span class="level">Bones</span><span class="muscle">Energy</span></div>
+  <p>Required for strong bones and teeth, DNA structure, and ATP energy production. Found in nearly all protein-rich foods — deficiency is rare in healthy people. <em>(NIH ODS)</em></p>
+</div>
+
+</div>
+</div>
+
+<div id="intake" class="tab-content">
+<h2>Daily Intake</h2>
+<div class="exercise-grid">
+
+<!-- PROTEIN -->
+<div class="exercise" onclick="openModal({
+  name: 'Protein Intake',
+  tags: ['Muscle', 'Repair', 'Growth'],
+  color: '#ff6b6b',
+  summary: 'Protein is a macronutrient made up of amino acids. It is essential for growth, maintenance and repair of body tissues, immune function, and hormone and enzyme production. The Recommended Dietary Allowance (RDA) is 0.8g per kg of body weight per day for sedentary adults — the minimum to prevent deficiency, not an optimal target for active individuals. (NIH / USDA Dietary Guidelines)',
+  benefits: [
+    'Required for growth and maintenance of all body tissues — muscle, skin, bone, and organs (USDA Dietary Guidelines)',
+    'Provides 4 kcal per gram of energy (USDA Dietary Guidelines)',
+    'Essential for production of enzymes, hormones, and antibodies (NIH / USDA)',
+    'The most satiating macronutrient — supports appetite control (NIH)',
+    'Adequate protein intake supports preservation of muscle mass during weight loss and in older adults (NIH / Dietary Guidelines)'
+  ],
+  bodyFunction: 'Dietary protein is broken down into amino acids. Of the 20 amino acids, 9 are "essential" — they cannot be made by the body and must come from food. These are used to synthesise structural proteins (muscle, collagen), functional proteins (enzymes, antibodies), and signalling molecules (hormones). The 2020–2025 Dietary Guidelines recommend eating a variety of protein foods including seafood, lean meats and poultry, eggs, legumes, nuts, seeds, and soy products. Source: USDA/HHS — dietaryguidelines.gov',
+  sources: [
+    'Seafood, lean meats and poultry — recommended as primary protein sources (USDA Dietary Guidelines 2020–2025)',
+    'Eggs (USDA Dietary Guidelines)',
+    'Legumes (beans, peas, lentils) — also count toward the vegetable group (USDA)',
+    'Nuts and seeds (USDA Dietary Guidelines)',
+    'Soy products — the only complete plant-based protein source (USDA)',
+    'Dairy products (USDA Dietary Guidelines)'
+  ],
+  rda: 'The RDA is 0.8g/kg body weight/day for sedentary adults — the minimum to meet needs of nearly all healthy adults. Active individuals typically require more; the appropriate amount depends on age, sex, activity level, and health status. The 2020–2025 Dietary Guidelines provide recommendations in ounce-equivalents per week by age group. Protein provides 4 kcal per gram. The Acceptable Macronutrient Distribution Range (AMDR) for protein is 10–35% of total daily calories. Source: USDA/HHS Dietary Guidelines — dietaryguidelines.gov',
+  deficiency: 'Protein deficiency — kwashiorkor in severe cases — causes oedema (fluid retention), muscle wasting, skin lesions, fatty liver, and impaired immune function. In the United States, protein deficiency is uncommon in the general population. However, older adults and people on very restrictive diets may be at risk of inadequate intake, which can contribute to muscle loss and impaired recovery. (USDA Dietary Guidelines)',
+  toxicity: 'For healthy people with adequate hydration, high protein intakes within the AMDR (10–35% of calories) are generally safe. However, people with pre-existing kidney disease should discuss protein intake with their healthcare provider, as high intake may accelerate kidney damage. The Dietary Guidelines emphasise choosing lean protein sources to avoid excessive saturated fat from high-protein animal foods. (USDA/HHS)'
+})">
+  <div class="expand-arrow">&#9432;</div>
+  <h3>Protein Intake</h3>
+  <div class="tags"><span class="level">Muscle</span><span class="muscle">Growth</span></div>
+  <p>RDA is 0.8g/kg/day for sedentary adults. Active individuals need more. Choose from seafood, lean meats, eggs, legumes, nuts, and soy. <em>(USDA Dietary Guidelines / NIH)</em></p>
+</div>
+
+<!-- WATER -->
+<div class="exercise" onclick="openModal({
+  name: 'Water Intake',
+  tags: ['Hydration', 'Health', 'Essential'],
+  color: '#00d4ff',
+  summary: 'Water is essential for life. Drinking enough water each day is crucial for many reasons: it regulates body temperature, keeps joints lubricated, prevents infections, delivers nutrients to cells, and keeps organs functioning properly. The CDC recommends choosing water as the primary beverage for health. (CDC / NIH)',
+  benefits: [
+    'Regulates body temperature and prevents dehydration (CDC)',
+    'Delivers nutrients to cells and removes waste products (NIH)',
+    'Keeps joints lubricated and cushions organs and tissues (NIH)',
+    'Replacing sugary drinks with water reduces calorie intake and supports weight management (CDC)',
+    'Dehydration — even at 1–2% body weight loss — can impair physical and cognitive performance (NIH)'
+  ],
+  bodyFunction: 'Water makes up approximately 60% of total body weight in adults. It is the universal solvent for biochemical reactions, the medium for nutrient transport, and the primary mechanism for temperature regulation through sweating. The kidneys use water to excrete waste in urine. The hypothalamus monitors blood osmolality and triggers thirst when dehydration is detected. The Institute of Medicine recommends total water intake — from all foods and beverages — of 3.7 litres per day for men and 2.7 litres for women. Source: CDC — cdc.gov/healthy-weight-growth/water-healthy-drinks',
+  sources: [
+    'Plain water — always the best and most recommended option (CDC)',
+    'Unsweetened herbal teas and coffee in moderate amounts (net hydrating despite mild diuretic effect)',
+    'Milk (CDC recommends low-fat or fat-free milk as a beverage choice)',
+    'Fruits and vegetables with high water content: watermelon, cucumber, oranges, strawberries (CDC)',
+    'Sports drinks during prolonged exercise (>60 min) to replace electrolytes — otherwise unnecessary (CDC)'
+  ],
+  rda: 'Total water (from all foods and beverages). Adequate Intake (AI): Men: 3.7 litres/day. Women: 2.7 litres/day. Requirements increase with physical activity, heat, pregnancy, and illness. Practical guide: aim for pale yellow urine. Dark yellow urine indicates dehydration. Source: Institute of Medicine (IOM), as cited by CDC and NIH',
+  deficiency: 'Even mild dehydration (1–2% of body weight) can reduce cognitive performance, concentration, and physical endurance. Greater fluid losses cause increasing fatigue, dizziness, and reduced organ function. Severe dehydration can cause kidney failure, seizures, and death. Elderly people and children are most vulnerable to rapid dehydration. (NIH / CDC)',
+  toxicity: 'Hyponatraemia (water intoxication): drinking excessive amounts of plain water too quickly dilutes sodium in the blood. Symptoms range from nausea and headache to seizures and death. Most commonly seen in endurance athletes who drink large amounts of water without electrolytes during prolonged exercise. This is why sports drinks with electrolytes are recommended for exercise lasting more than 60 minutes. (NIH)'
+})">
+  <div class="expand-arrow">&#9432;</div>
+  <h3>Water Intake</h3>
+  <div class="tags"><span class="level">Hydration</span><span class="muscle">Essential</span></div>
+  <p>Men need ~3.7L and women ~2.7L total water per day from all sources. Choose water over sugary drinks — dehydration impairs both physical and cognitive performance. <em>(CDC / IOM)</em></p>
+</div>
+
+<!-- CALORIES -->
+<div class="exercise" onclick="openModal({
+  name: 'Caloric Intake',
+  tags: ['Energy', 'Balance', 'Body Weight'],
+  color: '#ffa94d',
+  summary: 'The amount of calories you need depends on your age, sex, height, weight, and physical activity level. The 2020–2025 Dietary Guidelines provide Estimated Calorie Needs per day by age, sex, and physical activity level. A healthy dietary pattern meets calorie needs while staying within limits for added sugars, saturated fat, and sodium. (USDA/HHS)',
+  benefits: [
+    'Adequate caloric intake fuels all body functions — physical activity, organ function, and thermoregulation (USDA Dietary Guidelines)',
+    'The 2020–2025 Dietary Guidelines provide calorie estimates by age, sex, and activity level to guide intake (USDA/HHS)',
+    'Understanding calorie needs supports informed dietary decisions for weight management (USDA/HHS)',
+    'A caloric surplus combined with physical activity supports healthy muscle growth in active individuals (USDA/HHS)',
+    'Caloric balance alongside nutrient density is the foundation of healthy dietary patterns (USDA/HHS)'
+  ],
+  bodyFunction: 'Calorie needs are estimated using Estimated Energy Requirements (EER) formulas that account for sex, age, height, weight, and physical activity level. The USDA provides a free DRI Calculator for Health Professionals to calculate individual calorie and nutrient needs. The 2020–2025 Dietary Guidelines state that nutritional needs should be met primarily through nutrient-dense food and beverages, and that added sugars, saturated fat, and sodium should be limited to stay within calorie limits. Source: USDA/HHS — dietaryguidelines.gov',
+  sources: [
+    'General adult ranges — sedentary women: ~1,600–2,000 kcal/day; sedentary men: ~2,000–2,600 kcal/day (USDA Dietary Guidelines estimated calorie needs tables)',
+    'Active women: ~2,000–2,400 kcal/day; active men: ~2,400–3,000 kcal/day (USDA)',
+    'Use the USDA DRI Calculator at fns.usda.gov or dietaryguidelines.gov for personalised estimates',
+    'Calorie needs increase significantly with physical activity, growth, and pregnancy (USDA)',
+    'Tracking apps can assist with monitoring — but should be used to support, not replace, balanced food choices'
+  ],
+  rda: 'Highly individual — no single caloric RDA applies to all people. The 2020–2025 Dietary Guidelines provide Estimated Calorie Needs per day by age, sex, and physical activity level in Table A2-1. The USDA DRI Calculator provides personalised estimates. Calories: protein = 4 kcal/g; carbohydrate = 4 kcal/g; fat = 9 kcal/g. Source: USDA/HHS Dietary Guidelines 2020–2025 — dietaryguidelines.gov',
+  deficiency: 'Chronic caloric restriction below energy needs causes muscle loss (catabolism), hormonal disruption, nutrient deficiencies, weakened immune function, and bone density loss. Extreme restriction can cause eating disorders and refeeding syndrome. The Dietary Guidelines emphasise that nutritional needs should be met from nutrient-dense foods — not through severe calorie restriction. (USDA/HHS)',
+  toxicity: 'Chronic caloric excess — particularly from foods high in added sugars, saturated fat, and sodium — is associated with obesity, type 2 diabetes, cardiovascular disease, and other chronic diseases. The 2020–2025 Dietary Guidelines identify added sugars, saturated fat, and sodium as nutrients of public health concern due to overconsumption. (USDA/HHS)'
+})">
+  <div class="expand-arrow">&#9432;</div>
+  <h3>Caloric Intake</h3>
+  <div class="tags"><span class="level">Energy</span><span class="muscle">Balance</span></div>
+  <p>Calorie needs vary by age, sex, and activity level. Use the USDA DRI Calculator for personalised estimates. A healthy dietary pattern stays within calorie needs while limiting added sugars, saturated fat, and sodium. <em>(USDA Dietary Guidelines)</em></p>
+</div>
+
+<!-- FIBRE -->
+<div class="exercise" onclick="openModal({
+  name: 'Dietary Fibre',
+  tags: ['Gut Health', 'Heart', 'Public Health'],
+  color: '#95e870',
+  summary: 'Dietary fibre is found naturally in plant foods. It supports digestive health and is strongly associated with reduced risk of cardiovascular disease, type 2 diabetes, and colorectal cancer. Dietary fibre is identified as a nutrient of public health concern due to underconsumption in the United States. (USDA/HHS Dietary Guidelines 2020–2025)',
+  benefits: [
+    'Dietary fibre is a nutrient of public health concern due to widespread underconsumption in the U.S. (USDA Dietary Guidelines 2020–2025)',
+    'Associated with reduced risk of cardiovascular disease, type 2 diabetes, and colorectal cancer (USDA/HHS)',
+    'Supports digestive health and helps prevent constipation (NIH / USDA)',
+    'Promotes satiety — high-fibre foods help with appetite control and weight management (NIH)',
+    'Soluble fibre can help lower blood cholesterol levels (NIH ODS / USDA)'
+  ],
+  bodyFunction: 'Dietary fibre refers to non-digestible carbohydrates and lignin that are intact and intrinsic in plants. Soluble fibre (found in oats, beans, psyllium) dissolves in water and can help lower blood cholesterol and glucose levels. Insoluble fibre (found in wheat bran, many vegetables) adds bulk to stool and supports regular bowel movements. In the colon, soluble fibre is fermented by bacteria into short-chain fatty acids that nourish colon cells. The 2020–2025 Dietary Guidelines identify dietary fibre alongside vitamin D, calcium, and potassium as the four nutrients most underconsumed in the United States. Source: USDA/HHS — dietaryguidelines.gov',
+  sources: [
+    'Beans, peas, and lentils — among the highest fibre foods; lentils provide ~16g fibre per cooked cup (USDA/dietaryguidelines.gov)',
+    'Whole grains: oats, barley, quinoa, brown rice (USDA Dietary Guidelines)',
+    'Vegetables: artichoke, broccoli, carrots, peas (USDA)',
+    'Fruits: raspberries, apples with skin, pears, and bananas (USDA)',
+    'Nuts: almonds and pistachios (USDA)',
+    'Psyllium husk and chia seeds (high fibre supplement/food sources)'
+  ],
+  rda: 'Adequate Intake (AI): Women (19–50 years): 25 g/day. Men (19–50 years): 38 g/day. Older adults: 21 g/day (women) and 30 g/day (men). Average intake in the United States is approximately 15–17 g/day — well below recommendations. Source: USDA/HHS Dietary Guidelines 2020–2025 / FNB — dietaryguidelines.gov',
+  deficiency: 'Low dietary fibre intake is strongly associated with constipation, diverticular disease, increased risk of colorectal cancer, cardiovascular disease, obesity, and type 2 diabetes. The Western diet\'s chronically low fibre intake is a significant public health concern and is explicitly identified as such in the 2020–2025 Dietary Guidelines for Americans. (USDA/HHS)',
+  toxicity: 'Dramatically increasing fibre intake too quickly can cause gas, bloating, cramping, and diarrhoea as the gut microbiome adjusts. Increasing fibre intake gradually and drinking plenty of water minimises these effects. Extremely high fibre intakes (above ~70g/day) may impair absorption of some minerals — but this is very unlikely with typical food-based diets. (NIH / USDA)'
+})">
+  <div class="expand-arrow">&#9432;</div>
+  <h3>Dietary Fibre</h3>
+  <div class="tags"><span class="level">Gut Health</span><span class="muscle">Public Health</span></div>
+  <p>One of four nutrients of public health concern due to underconsumption. AI is 25–38 g/day; average U.S. intake is ~15–17 g/day. Best sources: beans, lentils, whole grains, fruits, and vegetables. <em>(USDA Dietary Guidelines)</em></p>
+</div>
+
+</div>
+</div>
+
+<div id="macros" class="tab-content">
+<h2>Macromolecules</h2>
+<div class="exercise-grid">
+
+<!-- PROTEINS -->
+<div class="exercise" onclick="openModal({
+  name: 'Proteins',
+  tags: ['Structure', 'Enzymes', 'Repair'],
+  color: '#ff6b6b',
+  summary: 'Proteins are large, complex molecules that play many critical roles in the body. They do most of the work in cells and are required for the structure, function, and regulation of the body\'s tissues and organs. Proteins are made up of hundreds or thousands of smaller units called amino acids. (NIH National Human Genome Research Institute)',
+  benefits: [
+    'Build and repair body tissues — skin, muscle, bone, and organ tissue (USDA Dietary Guidelines)',
+    'Form enzymes that catalyse virtually every biochemical reaction in the body (NIH)',
+    'Produce antibodies that protect against infection — immunoglobulins are proteins (NIH)',
+    'Many hormones are proteins — including insulin, glucagon, and growth hormone (NIH)',
+    'Transport molecules: haemoglobin (carries oxygen), albumin (carries fatty acids in blood) (NIH)',
+    'Structural proteins: collagen (connective tissue), keratin (hair and nails) (NIH)'
+  ],
+  bodyFunction: 'Proteins are built from 20 amino acids according to genetic instructions. Nine amino acids are essential — the body cannot make them, so they must come from food. Protein quality is determined by amino acid composition and digestibility. Animal proteins (meat, eggs, dairy) contain all essential amino acids (complete proteins). Most plant proteins are incomplete — combining different plant sources (e.g., rice and beans) over the course of the day provides all essential amino acids. The 2020–2025 Dietary Guidelines recommend a variety of protein foods. Source: USDA/HHS — dietaryguidelines.gov',
+  sources: [
+    'Animal sources (complete proteins — all 9 essential amino acids): seafood, lean meat, poultry, eggs, and dairy (USDA Dietary Guidelines)',
+    'Plant sources: beans, peas, lentils, soy products, nuts, and seeds (USDA Dietary Guidelines)',
+    'Soy is the only plant food that contains all 9 essential amino acids in adequate amounts (USDA)',
+    'The 2020–2025 Dietary Guidelines recommend protein from a variety of both animal and plant sources (USDA/HHS)'
+  ],
+  rda: 'RDA: 0.8g/kg body weight/day for sedentary adults (minimum to meet requirements of nearly all healthy adults). Acceptable Macronutrient Distribution Range (AMDR): 10–35% of total daily calories. Protein provides 4 kcal per gram. Source: USDA/HHS Dietary Guidelines 2020–2025 / FNB — dietaryguidelines.gov',
+  deficiency: 'Protein deficiency causes muscle wasting, poor wound healing, weakened immune function, oedema (fluid retention — seen as swollen belly in kwashiorkor), and hair and skin problems. Severe deficiency (kwashiorkor) is associated with extreme malnutrition. In the United States, overt protein deficiency is uncommon, but inadequate intake can occur in older adults, people on very restrictive diets, and people with certain medical conditions. (USDA Dietary Guidelines)',
+  toxicity: 'For healthy people, protein intake within the AMDR (10–35% of calories) is generally safe. The Dietary Guidelines emphasise choosing lean protein sources to limit saturated fat. People with kidney disease should discuss protein intake with a healthcare provider, as high protein diets may worsen kidney function. Excess dietary protein that exceeds energy needs is used for energy or stored as fat. (USDA/HHS)'
+})">
+  <div class="expand-arrow">&#9432;</div>
+  <h3>Proteins</h3>
+  <div class="tags"><span class="level">Structure</span><span class="muscle">Repair</span></div>
+  <p>Large molecules made of amino acids that build tissues, form enzymes and hormones, and defend against infection. 9 amino acids are essential — must come from food. <em>(NIH / USDA)</em></p>
+</div>
+
+<div class="exercise" onclick="openModal({
+  name: 'Carbohydrates',
+  tags: ['Energy', 'Brain Fuel', 'Performance'],
+  color: '#ffd93d',
+  summary: 'Carbohydrates are the body\'s main source of energy. The brain especially relies on carbohydrates — the RDA for carbohydrates (130g/day) is based on the minimum amount needed for adequate brain function. The 2020–2025 Dietary Guidelines recommend getting 45–65% of daily calories from carbohydrates. (USDA/HHS)',
+  benefits: [
+    'Primary fuel source for the brain — the RDA of 130g/day is based on minimum brain glucose needs (USDA/HHS Dietary Guidelines)',
+    'Provides immediate energy for physical activity, especially high-intensity exercise (USDA)',
+    'Dietary fibre (a carbohydrate) supports gut health and is associated with reduced chronic disease risk (USDA Dietary Guidelines)',
+    'Spares protein from being used as energy when intake is adequate (NIH)',
+    'Complex carbohydrates from whole grains, fruits, vegetables, and legumes provide vitamins, minerals, and fibre alongside energy (USDA)'
+  ],
+  bodyFunction: 'The RDA for carbohydrate is 130g/day for adults — based on the minimum required for adequate brain function. The Acceptable Macronutrient Distribution Range (AMDR) for carbohydrates is 45–65% of total daily calories. The 2020–2025 Dietary Guidelines recommend getting carbohydrates primarily from whole grains, fruits, vegetables, and legumes, and limiting added sugars to less than 10% of total daily calories. Added sugars and refined grains are nutrients/foods of concern due to overconsumption. Source: USDA/HHS — dietaryguidelines.gov',
+  sources: [
+    'Whole grains: oats, brown rice, whole-wheat bread, quinoa — recommended as the majority of grains (USDA Dietary Guidelines)',
+    'Fruits: provide natural sugars alongside fibre, vitamins, and minerals (USDA)',
+    'Vegetables: particularly starchy vegetables — potatoes, corn, peas (USDA)',
+    'Legumes: beans, lentils, and peas — provide carbohydrates plus protein and fibre (USDA)',
+    'Limit: refined grains, added sugars, and sugar-sweetened beverages — associated with chronic disease (USDA Dietary Guidelines)',
+    'Foods with added sugars should be limited to less than 10% of total daily calories (USDA/HHS)'
+  ],
+  rda: 'RDA: 130g/day for adults and children (minimum for adequate brain function). AMDR: 45–65% of total daily calories from carbohydrates. Limit added sugars to less than 10% of total daily calories. Provides 4 kcal per gram. Source: USDA/HHS Dietary Guidelines 2020–2025 — dietaryguidelines.gov and FNB',
+  deficiency: 'Very low carbohydrate intake (below the RDA of 130g/day) is not recommended for general health. When carbohydrate intake is severely restricted, the body can produce ketone bodies from fat as an alternative brain fuel (ketosis). The 2020–2025 Dietary Guidelines note that the RDA of 130g/day represents the minimum for proper brain function, and that overall dietary patterns meeting the AMDR are associated with reduced chronic disease risk. (USDA/HHS)',
+  toxicity: 'Excess refined carbohydrates and added sugars are explicitly identified as nutrients of public health concern in the 2020–2025 Dietary Guidelines due to overconsumption. High intake of added sugars is associated with obesity, type 2 diabetes, cardiovascular disease, dental cavities, and non-alcoholic fatty liver disease. The Dietary Guidelines recommend limiting added sugars to less than 10% of daily calories starting at age 2. (USDA/HHS)'
+})">
+  <div class="expand-arrow">&#9432;</div>
+  <h3>Carbohydrates</h3>
+  <div class="tags"><span class="level">Energy</span><span class="muscle">Brain Fuel</span></div>
+  <p>Main energy source — RDA is 130g/day (minimum for brain function). AMDR is 45–65% of calories. Choose whole grains, fruits, and legumes; limit added sugars to under 10% of calories. <em>(USDA Dietary Guidelines)</em></p>
+</div>
+
+<div class="exercise" onclick="openModal({
+  name: 'Dietary Fats',
+  tags: ['Energy', 'Hormones', 'Vitamin Absorption'],
+  color: '#ffa94d',
+  summary: 'Dietary fats are one of the three macronutrients. They are essential for absorbing fat-soluble vitamins (A, D, E, K), providing energy, and building cell membranes and hormones. The 2020–2025 Dietary Guidelines recommend limiting saturated fat to less than 10% of daily calories and replacing it with unsaturated fats. Trans fats should be avoided. (USDA/HHS)',
+  benefits: [
+    'Required for absorption of fat-soluble vitamins A, D, E, and K — eating vegetables with fat dramatically increases their nutrient absorption (NIH ODS)',
+    'Provides 9 kcal per gram — the most energy-dense macronutrient (USDA)',
+    'Unsaturated fats (monounsaturated and polyunsaturated) support heart health when they replace saturated fats (USDA Dietary Guidelines)',
+    'Essential fatty acids omega-3 and omega-6 are required from food — the body cannot make them (NIH ODS)',
+    'Oils provide essential fatty acids and are the primary source of vitamin E in the diet (USDA Dietary Guidelines)'
+  ],
+  bodyFunction: 'The 2020–2025 Dietary Guidelines distinguish between different types of dietary fat: unsaturated fats (monounsaturated and polyunsaturated) support cardiovascular health when they replace saturated fats. Saturated fats raise LDL cholesterol and should be limited. Trans fats — partially hydrogenated oils — increase cardiovascular disease risk and should be avoided entirely. The Dietary Guidelines explicitly recommend replacing saturated fat with unsaturated fat, particularly polyunsaturated fats, to reduce cardiovascular disease risk. Source: USDA/HHS — dietaryguidelines.gov',
+  sources: [
+    'Unsaturated fats (recommended) — monounsaturated: olive oil, avocado, almonds, cashews (USDA Dietary Guidelines)',
+    'Polyunsaturated: fatty fish (omega-3), walnuts, flaxseed, sunflower oil, soybean oil (USDA)',
+    'Saturated fats (limit to <10% of calories): meat, dairy, coconut oil, and palm oil (USDA Dietary Guidelines)',
+    'Trans fats (avoid): partially hydrogenated oils in some processed foods — proven harmful (USDA/HHS)',
+    'The 2020–2025 Dietary Guidelines recommend oils as the primary fat source and to use them in place of solid fats (USDA)'
+  ],
+  rda: 'AMDR: 20–35% of total daily calories from fat for adults. Limit saturated fat to less than 10% of daily calories. Eliminate trans fats where possible. Essential fatty acid Adequate Intakes: ALA (omega-3): 1.1g/day (women); 1.6g/day (men). Fat provides 9 kcal per gram. Source: USDA/HHS Dietary Guidelines 2020–2025 — dietaryguidelines.gov',
+  deficiency: 'Fat deficiency is rare but can occur with very low-fat diets or fat malabsorption disorders. Consequences include deficiency of fat-soluble vitamins (A, D, E, K), essential fatty acid deficiency (dry skin, hair loss, neurological problems), and hormonal disruption. The Dietary Guidelines note that oils are the primary source of vitamin E and essential fatty acids in the diet. (USDA/HHS)',
+  toxicity: 'Diets high in saturated fat raise LDL cholesterol and are associated with increased cardiovascular disease risk. The 2020–2025 Dietary Guidelines\' Advisory Committee found that replacing saturated fat from butter, red meat, and dairy with plant-based foods, whole grains, or polyunsaturated fat-rich oils is associated with cardiovascular disease risk reduction. Trans fats directly increase cardiovascular risk and should be minimised. (USDA/HHS Dietary Guidelines 2020–2025)'
+})">
+  <div class="expand-arrow">&#9432;</div>
+  <h3>Dietary Fats</h3>
+  <div class="tags"><span class="level">Energy</span><span class="muscle">Hormones</span></div>
+  <p>AMDR is 20–35% of calories. Replace saturated fat with unsaturated fat. Avoid trans fats. Oils provide essential fatty acids and are the primary source of vitamin E. <em>(USDA Dietary Guidelines)</em></p>
+</div>
+
+<div class="exercise" onclick="openModal({
+  name: 'Nucleic Acids (DNA & RNA)',
+  tags: ['Genetics', 'Cell Division', 'Protein Synthesis'],
+  color: '#c084fc',
+  summary: 'Nucleic acids — DNA (deoxyribonucleic acid) and RNA (ribonucleic acid) — are the information-carrying molecules of all life. DNA stores genetic instructions; RNA carries those instructions to the cell\'s protein-building machinery. The body synthesises most nucleotides it needs, but requires key dietary nutrients — folate (B9), vitamin B12, and zinc — to support DNA synthesis and repair. (NIH National Human Genome Research Institute)',
+  benefits: [
+    'DNA stores the complete genetic instructions for every protein the human body makes (NIH)',
+    'RNA (mRNA, tRNA, rRNA) carries genetic instructions from DNA to ribosomes and translates them into proteins (NIH)',
+    'Adequate nucleotide availability (supported by dietary folate, B12, and zinc) is essential for rapid cell division in immune cells, the gut lining, and healing tissues (NIH ODS)',
+    'ATP (adenosine triphosphate) — a nucleotide — is the universal energy currency of all cells (NIH)',
+    'Folic acid supplementation before and during pregnancy reduces the risk of neural tube defects in the developing baby — a direct application of DNA synthesis support (NIH ODS)'
+  ],
+  bodyFunction: 'DNA is a double helix encoding genes as sequences of the bases adenine (A), thymine (T), guanine (G), and cytosine (C). During cell division, DNA is replicated. During protein synthesis, genes are transcribed into messenger RNA (mRNA), which is translated by ribosomes into specific amino acid sequences that fold into functional proteins. This process requires folate (B9) and B12 as cofactors for DNA synthesis, and zinc for DNA polymerase activity. Source: NIH National Human Genome Research Institute — genome.gov',
+  sources: [
+    'The body synthesises most nucleotides through de novo synthesis — no specific dietary nucleotide RDA exists',
+    'Key supporting nutrients for DNA synthesis must come from diet: folate (B9) — leafy greens, legumes, fortified foods (NIH ODS)',
+    'Vitamin B12 — animal products only: meat, fish, poultry, eggs, dairy (NIH ODS)',
+    'Zinc — meat, seafood, beans, nuts, fortified cereals (NIH ODS)',
+    'Purines (nucleotide components) are present in organ meats, sardines, and anchovies — relevant for people with gout'
+  ],
+  rda: 'No dietary RDA for nucleotides themselves — the body synthesises what it needs. However, essential cofactors have specific RDAs: Folate (B9): 400 mcg DFE/day (600 mcg during pregnancy — critical for neural tube development). B12: 2.4 mcg/day. Zinc: 8–11 mg/day. Source: NIH ODS — ods.od.nih.gov',
+  deficiency: 'Direct nucleotide deficiency is not clinically described as a condition. However, deficiency of key cofactors disrupts DNA synthesis: folate and B12 deficiency cause megaloblastic anaemia (large, dysfunctional red blood cells unable to divide properly) and neurological damage. Folate deficiency during early pregnancy causes neural tube defects (spina bifida, anencephaly). Zinc deficiency impairs DNA polymerase. Folic acid supplementation before conception and during early pregnancy is a CDC recommendation. (NIH ODS)',
+  toxicity: 'Dietary nucleotides are not known to be toxic. However, purines (a type of nucleotide base) are metabolised to uric acid — excessive intake of high-purine foods (organ meats, sardines, anchovies, alcohol) can cause gout (uric acid crystals in joints) and kidney stones in susceptible individuals. People with gout should discuss dietary purine intake with their healthcare provider. (NIH / MedlinePlus)'
+})">
+  <div class="expand-arrow">&#9432;</div>
+  <h3>Nucleic Acids (DNA & RNA)</h3>
+  <div class="tags"><span class="level">Genetics</span><span class="muscle">Cell Division</span></div>
+  <p>DNA stores genetic instructions; RNA translates them into proteins. DNA synthesis requires dietary folate, B12, and zinc. Folate before/during pregnancy prevents neural tube defects. <em>(NIH)</em></p>
+</div>
+
+</div>
+</div>
+
+</div>
+
+<div style="text-align:center;padding:30px 20px;font-size:12px;color:rgba(255,255,255,0.3);border-top:1px solid rgba(255,255,255,0.07);margin-top:40px;">
+    <p>All nutritional information on this page is sourced from the following U.S. government health authorities:</p>
+    <p>
+        <strong>NIH Office of Dietary Supplements (ODS)</strong> — ods.od.nih.gov &nbsp;|&nbsp;
+        <strong>USDA/HHS Dietary Guidelines for Americans 2020–2025</strong> — dietaryguidelines.gov &nbsp;|&nbsp;
+        <strong>CDC</strong> — cdc.gov &nbsp;|&nbsp;
+        <strong>NIH MedlinePlus</strong> — medlineplus.gov &nbsp;|&nbsp;
+        <strong>NIH National Human Genome Research Institute</strong> — genome.gov
+    </p>
+    <p>This website is for informational purposes only and does not constitute medical or dietary advice. Recommended Daily Allowances (RDAs) are set by the Food and Nutrition Board (FNB) at the National Academies of Sciences, Engineering, and Medicine and cited through NIH ODS. Always consult a qualified healthcare provider or registered dietitian for personal nutrition guidance.</p>
+</div>
+
+<div id="nutriModal" class="modal-overlay" onclick="closeModalOutside(event)">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal()">&#10005;</button>
+
+        <div class="modal-header">
+            <div class="modal-tags-row" id="modalTagsRow"></div>
+            <h2 class="modal-title" id="modalTitle">Nutrient Name</h2>
+            <p class="modal-summary" id="modalSummary"></p>
+        </div>
+
+        <div class="modal-sections" id="modalSections"></div>
+    </div>
+</div>
+
+<script>
+function showTab(tabId, element) {
+    let tabs = document.querySelectorAll('.tab-content');
+    let buttons = document.querySelectorAll('.tab-btn');
+    tabs.forEach(tab => tab.classList.remove('active'));
+    buttons.forEach(btn => btn.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    element.classList.add('active');
+}
+
+function searchCards(query) {
+    const q = query.toLowerCase().trim();
+    const cards = document.querySelectorAll('.exercise');
+    cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        card.style.opacity = (!q || text.includes(q)) ? '1' : '0.15';
+        card.style.transform = (!q || text.includes(q)) ? '' : 'scale(0.97)';
+    });
+}
+
+function openModal(data) {
+    document.getElementById('modalTitle').textContent = data.name;
+    document.getElementById('modalSummary').textContent = data.summary;
+
+    const tagRow = document.getElementById('modalTagsRow');
+    tagRow.innerHTML = data.tags.map(t => `<span class="modal-tag">${t}</span>`).join('');
+
+    const container = document.getElementById('modalSections');
+    container.innerHTML = '';
+
+    const sections = [
+        { icon: '✅', title: 'Key Benefits', content: data.benefits, type: 'list' },
+        { icon: '🧬', title: 'How It Works in the Body', content: data.bodyFunction, type: 'text' },
+        { icon: '🥗', title: 'Food Sources', content: data.sources, type: 'list' },
+        { icon: '📏', title: 'Recommended Daily Amount (RDA / AI)', content: data.rda, type: 'text' },
+        { icon: '⚠️', title: 'Deficiency — What Happens', content: data.deficiency, type: 'text', warn: 'yellow' },
+        { icon: '🚫', title: 'Excess / Toxicity — What Happens', content: data.toxicity, type: 'text', warn: 'red' }
+    ];
+
+    sections.forEach(sec => {
+        const div = document.createElement('div');
+        div.className = 'modal-section' + (sec.warn ? ` warn-${sec.warn}` : '');
+        let inner = `<div class="section-header"><span class="section-icon">${sec.icon}</span><h4 class="section-title">${sec.title}</h4></div>`;
+        if (sec.type === 'list') {
+            inner += `<ul class="section-list">${sec.content.map(item => `<li>${item}</li>`).join('')}</ul>`;
+        } else {
+            inner += `<p class="section-text">${sec.content}</p>`;
+        }
+        div.innerHTML = inner;
+        container.appendChild(div);
+    });
+
+    document.getElementById('nutriModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+    document.getElementById('nutriModal').classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+function closeModalOutside(e) {
+    if (e.target === document.getElementById('nutriModal')) closeModal();
+}
+</script>
+
+</body>
+</html>

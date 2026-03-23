@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wellness — APEX</title>
+<link rel="stylesheet" href="wellness.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo"><a href="index.html">APEX</a></div>
+    <div class="nav-right">
+        <form class="search-bar">
+            <input type="text" placeholder="Search" id="searchInput" oninput="searchCards(this.value)">
+        </form>
+        <div class="divider"></div>
+        <ul class="nav-links">
+            <li class="join-now"><a href="Login.html">Join Now</a></li>
+        </ul>
+    </div>
+</nav>
+
+<h1 class="title">WELLNESS <span>CORE</span></h1>
+<p class="title-sub">The foundation beneath every great physical achievement</p>
+
+<!-- FEATURE STRIP -->
+<div class="feature-strip">
+    <div class="feature-chip" onclick="openHabitTracker()">
+        <span class="chip-icon">🔥</span>
+        <span>Habit Streak Tracker</span>
+    </div>
+    <div class="feature-chip" onclick="openWellnessScore()">
+        <span class="chip-icon">🧮</span>
+        <span>Wellness Score</span>
+    </div>
+    <div class="feature-chip" onclick="openMoodLog()">
+        <span class="chip-icon">📊</span>
+        <span>Mood Journal</span>
+    </div>
+    <div class="feature-chip" onclick="openBreathing()">
+        <span class="chip-icon">🫁</span>
+        <span>Breathing Exercise</span>
+    </div>
+</div>
+
+<!-- TABS -->
+<div class="exercise-tabs">
+    <button onclick="showTab('goodhabits', this)" class="tab-btn active">✅ Good Habits</button>
+    <button onclick="showTab('badhabits', this)" class="tab-btn">❌ Bad Habits</button>
+    <button onclick="showTab('mentalhealth', this)" class="tab-btn">🧠 Mental Health</button>
+    <button onclick="showTab('sleep', this)" class="tab-btn">😴 Sleep & Recovery</button>
+    <button onclick="showTab('patterns', this)" class="tab-btn">🔄 Daily Patterns</button>
+    <button onclick="showTab('injury', this)" class="tab-btn">🛡️ Injury Prevention</button>
+</div>
+
+<div class="content">
+
+<!-- ================= GOOD HABITS ================= -->
+<div id="goodhabits" class="tab-content active">
+<h2>Habits That Build a Better You</h2>
+<div class="exercise-grid">
+
+<!-- CARD 1 -->
+<div class="exercise" onclick="openModal({
+  name:'Regular Physical Activity',
+  icon:'🏃',
+  category:'Physical Health',
+  impact:'Very High',
+  timeframe:'At least 150 minutes per week',
+  summary:'Regular physical activity is one of the most important things people can do to improve their health, according to the CDC and the U.S. Department of Health and Human Services Physical Activity Guidelines for Americans (2nd edition, 2018).',
+  benefits:[
+    'Helps you feel better, function better, and sleep better immediately (CDC, cdc.gov/physical-activity-basics)',
+    'Reduces your risk of depression and anxiety and improves mental health (CDC)',
+    'Lowers risk for at least 8 types of cancer (CDC)',
+    'Reduces risk of heart disease, type 2 diabetes, high blood pressure, and stroke (CDC)',
+    'Adults who sit less and do any amount of moderate- to vigorous-intensity activity gain health benefits (CDC)'
+  ],
+  howto:[
+    'Adults need at least 150 minutes of moderate-intensity aerobic activity per week — e.g. 30 minutes, 5 days a week (CDC Physical Activity Guidelines for Americans)',
+    'OR at least 75 minutes of vigorous-intensity activity per week (e.g. jogging or running)',
+    'Also do muscle-strengthening activities (e.g. lifting weights) on 2 or more days per week covering all major muscle groups',
+    'Some activity is better than none — if you cannot meet the full recommendation, be as active as you can',
+    'Children and adolescents aged 6–17 need at least 60 minutes of moderate-to-vigorous activity daily (CDC)'
+  ],
+  science:'The 2018 Physical Activity Guidelines Advisory Committee conducted a systematic review of the science supporting physical activity and health, addressing 38 questions and 104 sub-questions. Evidence graded as strong or moderate formed the basis of the guidelines. The HHS Physical Activity Guidelines state that moving more and sitting less benefits nearly everyone. Source: CDC / U.S. Dept. of Health and Human Services — cdc.gov/physical-activity-basics',
+  tip:'According to the CDC, regular physical activity is one of the most important things you can do for your health. Even a 10-minute walk counts — start small and build gradually.'
+})">
+    <div class="expand-arrow">&#9432;</div>
+    <div class="card-icon">🏃</div>
+    <h3>Regular Physical Activity</h3>
+    <div class="tags"><span class="level">CDC Recommended</span><span class="muscle">Weekly</span></div>
+    <p>Adults need at least 150 minutes of moderate-intensity aerobic activity per week plus 2 days of muscle-strengthening. Moving more and sitting less benefits nearly everyone. <em>(CDC / HHS Physical Activity Guidelines)</em></p>
+</div>
+
+<!-- CARD 2 -->
+<div class="exercise" onclick="openModal({
+  name:'Consistent Sleep Schedule',
+  icon:'🕙',
+  category:'Sleep Health',
+  impact:'Very High',
+  timeframe:'Every day — including weekends',
+  summary:'Adults aged 18–60 are recommended to sleep at least 7 hours each night to promote optimal health and well-being, according to the American Academy of Sleep Medicine and the Sleep Research Society — as cited by CDC.',
+  benefits:[
+    'Helps you get sick less often and stay at a healthy weight (CDC, cdc.gov/sleep)',
+    'Reduces stress, improves mood, and supports heart health and metabolism (CDC)',
+    'Reduces risk of type 2 diabetes, heart disease, and high blood pressure (CDC)',
+    'Insufficient sleep is associated with obesity, frequent mental distress, and all-cause mortality (CDC MMWR, 2016)',
+    'People sleeping fewer than 7 hours per night are at significantly greater risk of chronic disease (CDC)'
+  ],
+  howto:[
+    'Go to bed and get up at the same time every day, including days off — consistency is key (CDC)',
+    'Keep your bedroom quiet, relaxing, and at a cool temperature (CDC)',
+    'Turn off electronic devices at least 30 minutes before bedtime (CDC)',
+    'Avoid large meals and alcohol before bedtime (CDC)',
+    'Avoid caffeine in the afternoon or evening (CDC)'
+  ],
+  science:'The American Academy of Sleep Medicine and the Sleep Research Society jointly recommend that adults aged 18–60 sleep at least 7 hours each night. Sleeping fewer than 7 hours per night is associated with increased risk of obesity, diabetes, high blood pressure, coronary heart disease, stroke, frequent mental distress, and all-cause mortality. CDC data show that more than a third of U.S. adults do not get sufficient sleep. Source: CDC — cdc.gov/sleep/about/index.html',
+  tip:'According to the CDC, better sleep habits include going to bed and getting up at the same time every day. A regular schedule helps regulate your body\'s internal clock for better overall health.'
+})">
+    <div class="expand-arrow">&#9432;</div>
+    <div class="card-icon">🕙</div>
+    <h3>Consistent Sleep Schedule</h3>
+    <div class="tags"><span class="level">CDC Recommended</span><span class="muscle">Nightly</span></div>
+    <p>Adults need at least 7 hours of sleep per night. Consistent sleep and wake times, a cool dark room, and no screens 30 minutes before bed are CDC-recommended sleep habits. <em>(CDC — cdc.gov/sleep)</em></p>
+</div>
+
+<!-- CARD 3 -->
+<div class="exercise" onclick="openModal({
+  name:'Daily Hydration',
+  icon:'💧',
+  category:'Hydration',
+  impact:'High',
+  timeframe:'Throughout the day',
+  summary:'Getting enough water every day is important for health. Drinking water can prevent dehydration, which may cause unclear thinking, mood change, overheating, constipation, and kidney stones, according to the CDC.',
+  benefits:[
+    'Prevents dehydration, which causes unclear thinking, mood changes, overheating, constipation, and kidney stones (CDC)',
+    'Replacing sugary drinks with water reduces calorie intake and supports weight management (CDC)',
+    'Dehydration is associated with adverse health effects including headache and impaired cognition (CDC)',
+    'Plain water is the best zero-calorie hydration choice (CDC Dietary Guidelines)',
+    'Adequate hydration is associated with kidney stone prevention and healthy body function (CDC)'
+  ],
+  howto:[
+    'Carry a reusable water bottle with you throughout the day (CDC)',
+    'Choose water over sugary drinks such as sodas, sports drinks, and sweetened coffees (CDC)',
+    'The Institute of Medicine recommends 3.7 litres (125 oz) total water per day for men and 2.7 litres (91 oz) for women from all foods and drinks (IOM, as cited by CDC/NCHS)',
+    'Add a wedge of lime or lemon if you want flavour without calories (CDC)',
+    'Dehydration is often a reason for low energy — reach for water before energy drinks (CDC)'
+  ],
+  science:'CDC data from 2015–2018 (NHANES) show US adults drink an average of 44 ounces of plain water daily. The Institute of Medicine sets adequate total water intake (from all foods and beverages) at 3.7 litres for men and 2.7 litres for women. Increased plain water intake is associated with significant weight maintenance or loss and healthier dietary patterns. Source: CDC — cdc.gov/healthy-weight-growth/water-healthy-drinks',
+  tip:'The CDC recommends choosing water over sugary drinks as one of the most impactful daily health changes. Dehydration impairs thinking and mood — drink steadily throughout the day rather than in large amounts at once.'
+})">
+    <div class="expand-arrow">&#9432;</div>
+    <div class="card-icon">💧</div>
+    <h3>Daily Hydration</h3>
+    <div class="tags"><span class="level">CDC Recommended</span><span class="muscle">Daily</span></div>
+    <p>Water prevents dehydration-related unclear thinking, mood changes, overheating, and kidney stones. Choose water over sugary drinks throughout the day. <em>(CDC — cdc.gov/healthy-weight-growth/water-healthy-drinks)</em></p>
+</div>
+
+<!-- CARD 4 -->
+<div class="exercise" onclick="openModal({
+  name:'Daily Walking & Movement',
+  icon:'🚶',
+  category:'Physical Activity',
+  impact:'Very High',
+  timeframe:'Throughout the day',
+  summary:'The CDC emphasises that adults who sit less and move more gain health benefits. Even walking as little as 10 minutes a day can improve sleep and overall health, according to the CDC\'s National Institute for Occupational Safety and Health (NIOSH).',
+  benefits:[
+    'Walking as little as 10 minutes a day can improve sleep quality (CDC/NIOSH)',
+    'Adults who sit less throughout the day gain measurable health benefits (CDC)',
+    'Regular walking reduces risk of heart disease, type 2 diabetes, and high blood pressure (CDC)',
+    'Physical activity helps keep thinking, learning, and judgment skills sharp as you age (CDC)',
+    'Moving more during the day improves mental health and reduces risk of depression and anxiety (CDC)'
+  ],
+  howto:[
+    'Start with brisk walking — it counts toward your 150 minutes per week of moderate-intensity activity (CDC)',
+    'Take short walk breaks throughout your workday — even brief movement throughout the day matters (CDC)',
+    'Take the stairs instead of the elevator when possible',
+    'Walk during phone calls or meetings when possible',
+    'If your job is very sedentary, try sitting less — people sitting fewer than 8 hours a day report better sleep (CDC/NIOSH)'
+  ],
+  science:'The CDC Physical Activity Guidelines for Americans (2nd edition) state that moving more and sitting less benefits nearly everyone. The CDC\'s NIOSH training resources note that even a 10-minute walk improves sleep, and that vigorous exercisers report the best sleep quality (National Sleep Foundation, cited by CDC/NIOSH). Brisk walking for 30 minutes, 5 days per week meets the adult aerobic activity guideline. Source: CDC — cdc.gov/physical-activity-basics/benefits',
+  tip:'According to the CDC, some physical activity is always better than none. If you cannot do 30 minutes at once, break it into shorter sessions — three 10-minute walks count just as much.'
+})">
+    <div class="expand-arrow">&#9432;</div>
+    <div class="card-icon">🚶</div>
+    <h3>Daily Walking & Movement</h3>
+    <div class="tags"><span class="level">CDC Recommended</span><span class="muscle">Daily</span></div>
+    <p>Even 10 minutes of walking improves sleep and health. Adults who sit less and move more throughout the day gain measurable health benefits — formal exercise alone is not enough. <em>(CDC/NIOSH)</em></p>
+</div>
+
+<!-- CARD 5 -->
+<div class="exercise" onclick="openModal({
+  name:'Stress Management',
+  icon:'🧘',
+  category:'Mental Health',
+  impact:'High',
+  timeframe:'Daily practice',
+  summary:'Everyone experiences stress, which is your body\'s physical and emotional response to new or challenging situations. Long-term unmanaged stress can lead to worsening health problems. Managing stress daily can prevent you from developing long-term stress, according to the CDC.',
+  benefits:[
+    'Taking deep breaths, stretching, or meditating helps reduce stress (CDC)',
+    'Keeping a journal and practising daily gratitude reduces stress and improves wellbeing (CDC)',
+    'Regular physical activity is one of the most effective tools for managing stress (CDC)',
+    'Social connection — talking with trusted people about your feelings — reduces stress (CDC)',
+    'Taking breaks from news and social media reduces stress from constant negative information (CDC)'
+  ],
+  howto:[
+    'Take deep breaths, stretch, or meditate — even 5 minutes can make a difference (CDC)',
+    'Keep a journal and write down things you are grateful for daily (CDC)',
+    'Spend time outdoors being active or relaxing (CDC)',
+    'Connect with others — talk with people you trust about your concerns and feelings (CDC)',
+    'Take breaks from news and social media — constant negative information is upsetting (CDC)',
+    'If stress persists or overwhelms you, seek professional support from a counsellor or healthcare provider (CDC)'
+  ],
+  science:'The CDC identifies long-term unmanaged stress as a risk factor for worsening physical and mental health. Healthy coping strategies recommended by the CDC include physical activity, relaxation techniques (deep breathing, meditation), social connection, journalling, and limiting news consumption. These strategies are supported by the National Institute of Mental Health. Source: CDC — cdc.gov/mental-health/living-with/index.html',
+  tip:'According to the CDC, learning to cope in a healthy way has a big impact on your health. Small daily steps — even a 5-minute walk or a few minutes of deep breathing — can meaningfully reduce stress over time.'
+})">
+    <div class="expand-arrow">&#9432;</div>
+    <div class="card-icon">🧘</div>
+    <h3>Stress Management</h3>
+    <div class="tags"><span class="level">CDC Recommended</span><span class="muscle">Daily</span></div>
+    <p>Long-term unmanaged stress worsens health. Daily habits like deep breathing, journalling, gratitude, physical activity, and social connection are CDC-recommended strategies for managing stress. <em>(CDC — cdc.gov/mental-health)</em></p>
+</div>
+
+<!-- CARD 6 -->
+<div class="exercise" onclick="openModal({
+  name:'Social Connection',
+  icon:'🤝',
+  category:'Mental & Physical Health',
+  impact:'Very High',
+  timeframe:'Regular — multiple times per week',
+  summary:'Social connection is a key component of mental and physical health. The CDC highlights that connecting with others — talking about your feelings, reaching out to trusted people, and engaging with community — is one of the most effective ways to manage stress and protect mental wellbeing.',
+  benefits:[
+    'Talking with trusted people about your feelings reduces stress and anxiety (CDC)',
+    'Community and faith-based connection provides support during difficult times (CDC)',
+    'Social isolation and loneliness are associated with increased anxiety and poor mental health (CDC)',
+    'Building social connections through group activities helps combat loneliness (CDC)',
+    'Being present with others and sharing support strengthens mental resilience (CDC)'
+  ],
+  howto:[
+    'Talk with people you trust about your concerns and how you are feeling (CDC)',
+    'Connect with community-based or faith-based organisations (CDC)',
+    'Reach out to friends and family regularly — not just in crisis (CDC)',
+    'Join clubs or groups with shared interests to build social connections (CDC)',
+    'Put away your phone during social time — be fully present (CDC)'
+  ],
+  science:'The CDC\'s mental health resources emphasise that social connection is a fundamental component of coping with stress, anxiety, loneliness, and difficult life events. Managing loneliness through group activities, support networks, and community engagement is recommended by CDC for improving emotional well-being. Source: CDC — cdc.gov/mental-health/living-with/index.html and cdc.gov/emotional-well-being',
+  tip:'The CDC recommends reaching out to friends and family and connecting with community as one of the primary ways to improve emotional well-being and manage stress. Regular social connection is not optional — it is a health behaviour.'
+})">
+    <div class="expand-arrow">&#9432;</div>
+    <div class="card-icon">🤝</div>
+    <h3>Social Connection</h3>
+    <div class="tags"><span class="level">CDC Recommended</span><span class="muscle">Regular</span></div>
+    <p>Social connection is a fundamental CDC-recommended strategy for mental health, stress management, and loneliness. Reaching out to trusted people and engaging with community protects emotional well-being. <em>(CDC)</em></p>
+</div>
+
+<!-- CARD 7 -->
+<div class="exercise" onclick="openModal({
+  name:'Healthy Eating Patterns',
+  icon:'🥗',
+  category:'Nutrition',
+  impact:'Very High',
+  timeframe:'Every day',
+  summary:'Both eating patterns and physical activity routines play critical roles in weight management and overall health, according to the CDC. The CDC and USDA Dietary Guidelines for Americans provide the evidence base for healthy eating.',
+  benefits:[
+    'Healthy eating supports weight management alongside physical activity (CDC)',
+    'Replacing sugary drinks with water reduces calorie intake significantly (CDC)',
+    'Adequate nutrition reduces risk of chronic diseases including heart disease, type 2 diabetes, and cancer (CDC)',
+    'Eating nutrient-dense foods supports energy levels, immune function, and mental health (CDC)',
+    'A healthy diet combined with regular physical activity is the most effective weight management strategy (CDC)'
+  ],
+  howto:[
+    'Choose water, plain coffee or tea, and low-calorie beverages over sugary drinks (CDC)',
+    'Limit added sugars — one meal should contain no more than 10 grams of added sugar (CDC Dietary Guidelines)',
+    'Include fruits, vegetables, whole grains, lean proteins, and low-fat dairy in your daily diet (USDA Dietary Guidelines, cited by CDC)',
+    'Avoid or limit energy drinks — they contain high caffeine and added sugar, especially concerning for young people (CDC)',
+    'Eat regular meals — skipping meals is associated with overeating and poor dietary patterns (CDC)'
+  ],
+  science:'The CDC references the USDA Dietary Guidelines for Americans as the evidence base for healthy eating. The CDC\'s own research found about 30% of Americans consume high amounts of added sugar (more than 15% of daily calories). Increasing plain water intake and reducing sugar-sweetened beverages are associated with significant improvements in weight, metabolic health, and dental health. Source: CDC — cdc.gov/healthy-weight-growth and cdc.gov/nutrition',
+  tip:'According to the CDC, choosing water instead of sugary drinks is one of the single most impactful daily changes you can make for your health — it reduces calories, supports weight management, and protects against chronic disease.'
+})">
+    <div class="expand-arrow">&#9432;</div>
+    <div class="card-icon">🥗</div>
+    <h3>Healthy Eating Patterns</h3>
+    <div class="tags"><span class="level">CDC Recommended</span><span class="muscle">Daily</span></div>
+    <p>Healthy eating and physical activity together manage weight and reduce chronic disease risk. Choose water over sugary drinks, limit added sugar, and eat nutrient-dense foods daily. <em>(CDC / USDA Dietary Guidelines)</em></p>
+</div>
+
+<!-- CARD 8 -->
+<div class="exercise" onclick="openModal({
+  name:'Sunlight & Outdoor Time',
+  icon:'☀️',
+  category:'Circadian & Mental Health',
+  impact:'High',
+  timeframe:'Daily',
+  summary:'Getting bright light during the daytime — especially in the first hours of your day — strengthens biological rhythms that promote alertness during the day and better sleep at the end of it, according to the CDC\'s NIOSH resources.',
+  benefits:[
+    'Daytime bright light strengthens biological rhythms that promote alertness and improve sleep (CDC/NIOSH)',
+    'Getting sunlight during the day is particularly helpful early in the morning for sleep quality (CDC/NIOSH)',
+    'Outdoor physical activity combines movement and light exposure for compounded health benefits (CDC)',
+    'Time outdoors — being active or simply relaxing — is a CDC-recommended stress reduction strategy (CDC)',
+    'Exercise outside counts toward your weekly 150-minute moderate-intensity activity goal (CDC)'
+  ],
+  howto:[
+    'Spend about 30 minutes outside in sunlight during the daytime — particularly in the morning hours (CDC/NIOSH)',
+    'Walk or exercise outdoors to combine movement and light exposure (CDC)',
+    'Even on cloudy days, outdoor light is brighter than indoor artificial light and supports circadian health',
+    'Spend time outdoors as part of your daily stress management routine (CDC)',
+    'If you work indoors, take a brief outdoor walk during your lunch break to get light exposure'
+  ],
+  science:'The CDC\'s NIOSH module on sleep and alertness states: "Getting bright light during the daytime strengthens your biological rhythms that promote alertness during work and sleep at the end of your day. Getting bright light during the first hours of your day is particularly helpful." This supports the wider scientific evidence base for light as a circadian signal. Source: CDC/NIOSH — cdc.gov/niosh/blogs/2020/sleep.html',
+  tip:'The CDC recommends spending about 30 minutes in sunlight during the daytime as part of good sleep hygiene. Combine this with a short walk to meet both your light exposure and physical activity goals simultaneously.'
+})">
+    <div class="expand-arrow">&#9432;</div>
+    <div class="card-icon">☀️</div>
+    <h3>Sunlight & Outdoor Time</h3>
+    <div class="tags"><span class="level">CDC/NIOSH Recommended</span><span class="muscle">Daily</span></div>
+    <p>Daytime light — especially in the morning — strengthens biological rhythms that improve alertness and sleep. 30 minutes outdoors daily is recommended by CDC/NIOSH for sleep and circadian health.</p>
+</div>
+
+</div>
+</div>
+
+<!-- ================= BAD HABITS ================= -->
+<div id="badhabits" class="tab-content">
+<h2>Habits Silently Harming You</h2>
+<div class="exercise-grid">
+
+<!-- BAD 1 -->
+<div class="exercise bad-card" onclick="openModal({
+  name:'Insufficient Sleep',
+  icon:'😴',
+  category:'Sleep Risk',
+  impact:'Very High — Negative',
+  timeframe:'Cumulative — nightly',
+  summary:'More than a third of U.S. adults do not get enough sleep. Sleeping fewer than 7 hours per night is associated with serious health risks including obesity, diabetes, heart disease, and mental distress, according to the CDC.',
+  benefits:['N/A — this is a harmful habit'],
+  howto:[
+    'Aim for at least 7 hours of sleep per night as a consistent minimum (CDC)',
+    'Set a consistent bedtime and wake time — even on weekends (CDC)',
+    'Turn off electronic devices at least 30 minutes before bed (CDC)',
+    'Keep your bedroom cool, quiet, and dark (CDC)',
+    'Avoid caffeine in the afternoon and evening (CDC)',
+    'If you consistently struggle to fall or stay asleep, speak with your healthcare provider (CDC)'
+  ],
+  science:'The American Academy of Sleep Medicine and Sleep Research Society (cited by CDC) recommend adults aged 18–60 sleep at least 7 hours per night. CDC data (MMWR, 2016) show that sleeping fewer than 7 hours is associated with significantly greater risk of obesity, diabetes, high blood pressure, coronary heart disease, stroke, frequent mental distress, and all-cause mortality. In a CDC study, people sleeping 6 hours or fewer were 2.5 times more likely to experience frequent mental distress. Source: CDC — cdc.gov/sleep/about and cdc.gov/mmwr/volumes/65/wr/mm6506a1.htm',
+  tip:'The CDC recommends adults get at least 7 hours per night. Over one-third of U.S. adults do not meet this recommendation. Consistent, sufficient sleep is one of the most important and controllable health behaviours you have.'
+})">
+    <div class="expand-arrow bad-arrow">⚠️</div>
+    <div class="card-icon">😴</div>
+    <h3>Insufficient Sleep</h3>
+    <div class="tags"><span class="level bad-level">Harmful</span><span class="muscle">Sleep</span></div>
+    <p>Sleeping under 7 hours per night significantly raises risk of obesity, diabetes, heart disease, and mental distress. Over 1 in 3 U.S. adults do not get enough sleep. <em>(CDC)</em></p>
+</div>
+
+<!-- BAD 2 -->
+<div class="exercise bad-card" onclick="openModal({
+  name:'Chronic Sedentary Behaviour',
+  icon:'🪑',
+  category:'Physical Inactivity',
+  impact:'Very High — Negative',
+  timeframe:'Accumulates with hours of sitting',
+  summary:'Approximately 80% of U.S. adults and adolescents are insufficiently active, according to the CDC. Adults who sit less and do any amount of moderate- to vigorous-intensity physical activity gain significant health benefits.',
+  benefits:['N/A — this is a harmful habit'],
+  howto:[
+    'Break up long periods of sitting with brief standing or walking every 45–60 minutes',
+    'People sitting fewer than 8 hours a day report better sleep (CDC/NIOSH)',
+    'Try to meet the CDC guideline of 150 minutes of moderate-intensity activity per week',
+    'Start small — even short bouts of activity throughout the day count (CDC)',
+    'Take the stairs, walk during calls, or do brief exercises at your desk'
+  ],
+  science:'The CDC Physical Activity Guidelines Advisory Committee found that approximately 80% of U.S. adults and adolescents are insufficiently active. Adults who sit less and move more gain health benefits regardless of whether they meet the full weekly activity guideline. The CDC states clearly that "moving more and sitting less will benefit nearly everyone." Source: CDC — cdc.gov/physical-activity-basics and HHS Physical Activity Guidelines for Americans (2018)',
+  tip:'According to the CDC, some physical activity is always better than none. If you currently do little to no activity, starting with small amounts and gradually increasing will produce real health benefits. You do not need to reach 150 minutes overnight.'
+})">
+    <div class="expand-arrow bad-arrow">⚠️</div>
+    <div class="card-icon">🪑</div>
+    <h3>Chronic Sedentary Behaviour</h3>
+    <div class="tags"><span class="level bad-level">Harmful</span><span class="muscle">Physical Health</span></div>
+    <p>About 80% of U.S. adults are insufficiently active. Adults who sit less and move more at any level gain measurable health benefits. Moving more and sitting less benefits nearly everyone. <em>(CDC / HHS)</em></p>
+</div>
+
+<!-- BAD 3 -->
+<div class="exercise bad-card" onclick="openModal({
+  name:'Screens Before Bed',
+  icon:'📱',
+  category:'Sleep Disruptor',
+  impact:'High — Negative',
+  timeframe:'Affects sleep if used right before bed',
+  summary:'The CDC recommends turning off electronic devices at least 30 minutes before bedtime as a key sleep hygiene practice. Screen use before bed delays sleep onset and reduces overall sleep quality.',
+  benefits:['N/A — this is a harmful habit'],
+  howto:[
+    'Turn off electronic devices — including phones, tablets, and TVs — at least 30 minutes before bedtime (CDC)',
+    'Remove or turn off TVs, computers, and mobile devices from the bedroom (CDC/MMWR)',
+    'Replace screen time before bed with reading, light stretching, or relaxation (CDC)',
+    'Charge your phone outside the bedroom to remove the temptation entirely',
+    'Use the CDC\'s recommended sleep environment: quiet, dark, relaxing, and neither too hot nor too cold (CDC)'
+  ],
+  science:'The CDC specifically lists turning off or removing electronic devices from the bedroom as one of the key evidence-based behaviours for improving healthy sleep duration. This recommendation appears in both the CDC\'s About Sleep page and the MMWR report on healthy sleep duration among U.S. adults. Electronic devices emit light and stimulating content that interfere with sleep onset. Source: CDC — cdc.gov/sleep/about/index.html and cdc.gov/mmwr/volumes/65/wr/mm6506a1.htm',
+  tip:'The CDC recommends removing televisions, computers, and mobile devices from the bedroom as one of the most effective strategies for improving sleep. The less accessible your phone is at bedtime, the easier this habit becomes.'
+})">
+    <div class="expand-arrow bad-arrow">⚠️</div>
+    <div class="card-icon">📱</div>
+    <h3>Screens Before Bed</h3>
+    <div class="tags"><span class="level bad-level">Harmful</span><span class="muscle">Sleep</span></div>
+    <p>The CDC recommends turning off electronic devices at least 30 minutes before bedtime and removing them from the bedroom as key strategies for improving sleep quality. <em>(CDC)</em></p>
+</div>
+
+<!-- BAD 4 -->
+<div class="exercise bad-card" onclick="openModal({
+  name:'Excessive Sugary Drink Consumption',
+  icon:'🥤',
+  category:'Nutrition Risk',
+  impact:'High — Negative',
+  timeframe:'Daily accumulation',
+  summary:'The CDC identifies sugar-sweetened beverages — regular sodas, fruit drinks, sports drinks, energy drinks, and sweetened waters — as providing calories but little nutritional value, and links high sugar intake to obesity, dental caries, and chronic disease.',
+  benefits:['N/A — this is a harmful habit'],
+  howto:[
+    'Replace sugary drinks with plain water, sparkling water, or unsweetened tea or coffee (CDC)',
+    'Cutting just two regular sodas per day reduces total calories by 2,100 in a week (CDC)',
+    'Avoid energy drinks, which contain high caffeine and added sugar — concerns raised especially for young people (CDC)',
+    'A 12-oz regular soda contains over 10 teaspoons (42 grams) of added sugar (CDC)',
+    'Check nutrition labels — "sugar-free" drinks may still contain sweeteners with uncertain long-term effects (CDC)'
+  ],
+  science:'CDC research found about 30% of Americans 2 and older consume high amounts of added sugar (more than 15% of daily calories from added sugar) daily. The CDC\'s Rethink Your Drink campaign highlights that replacing caloric beverages with water is associated with lower energy intake and significant weight loss or maintenance. The CDC also raises concerns about energy drinks for young people due to high caffeine and stimulant content. Source: CDC — cdc.gov/healthy-weight-growth/rethink-your-drink',
+  tip:'The CDC recommends choosing water over sugary drinks as one of the most impactful daily dietary changes. A single 12-oz soda contains over 10 teaspoons of added sugar — simply swapping it for water has a measurable effect over time.'
+})">
+    <div class="expand-arrow bad-arrow">⚠️</div>
+    <div class="card-icon">🥤</div>
+    <h3>Excessive Sugary Drink Consumption</h3>
+    <div class="tags"><span class="level bad-level">Harmful</span><span class="muscle">Nutrition</span></div>
+    <p>Sugary drinks provide calories but little nutrition. About 30% of Americans consume excessive added sugar daily. Replacing with water is one of the most impactful single dietary changes. <em>(CDC)</em></p>
+</div>
+
+<!-- BAD 5 -->
+<div class="exercise bad-card" onclick="openModal({
+  name:'Chronic Stress Without Management',
+  icon:'😤',
+  category:'Mental & Physical Health Risk',
+  impact:'Very High — Negative',
+  timeframe:'Cumulative — long-term',
+  summary:'Everyone experiences occasional stress, but long-term unmanaged stress can lead to worsening health problems. The CDC identifies chronic stress as a risk factor for both mental and physical health deterioration.',
+  benefits:['N/A — this is a harmful habit'],
+  howto:[
+    'Take deep breaths, stretch, or meditate — even 5 minutes can reduce stress (CDC)',
+    'Take breaks from news and social media — constant negative information is upsetting (CDC)',
+    'Be active — physical activity is one of the most effective stress management tools (CDC)',
+    'Connect with trusted people and talk about how you are feeling (CDC)',
+    'Seek support from a counsellor or healthcare provider if stress does not improve (CDC)'
+  ],
+  science:'The CDC states that long-term stress can lead to worsening health problems and recommends daily stress management to prevent chronic stress from developing. The CDC Mental Health page links chronic stress to increased anxiety, depression, and physical health complications. The CDC recommends a combination of physical activity, relaxation techniques, social connection, and professional support as the evidence-based approach to stress management. Source: CDC — cdc.gov/mental-health/living-with/index.html',
+  tip:'The CDC recommends managing stress daily — not just when it becomes overwhelming. Small consistent habits (a short walk, 5 minutes of deep breathing, calling a friend) prevent acute stress from becoming chronic.'
+})">
+    <div class="expand-arrow bad-arrow">⚠️</div>
+    <div class="card-icon">😤</div>
+    <h3>Chronic Unmanaged Stress</h3>
+    <div class="tags"><span class="level bad-level">Harmful</span><span class="muscle">Mental & Physical Health</span></div>
+    <p>Long-term unmanaged stress worsens both mental and physical health. The CDC recommends daily stress management through physical activity, relaxation, social connection, and professional support when needed. <em>(CDC)</em></p>
+</div>
+
+<!-- BAD 6 -->
+<div class="exercise bad-card" onclick="openModal({
+  name:'Social Isolation & Loneliness',
+  icon:'🚪',
+  category:'Mental Health Risk',
+  impact:'High — Negative',
+  timeframe:'Ongoing pattern',
+  summary:'Loneliness and social isolation are significant mental health risks identified by the CDC. Social isolation activates feelings of anxiety and depression, and the CDC specifically identifies building social connections as the primary intervention.',
+  benefits:['N/A — this is a harmful habit'],
+  howto:[
+    'Build social connections through group activities, such as joining clubs or groups with shared interests (CDC)',
+    'Seek support from friends and family members regularly (CDC)',
+    'Connect with community-based or faith-based organisations (CDC)',
+    'If you feel lonely, reach out — even a short conversation with a trusted person helps (CDC)',
+    'Consider speaking with a mental health professional if loneliness or social isolation is persistent (CDC)'
+  ],
+  science:'The CDC identifies loneliness as a significant risk to emotional well-being and mental health, specifically noting that building social connections through shared-interest groups and support networks is the evidence-based response. CDC guidance on managing difficult emotions states that loneliness negatively affects emotional well-being and overall health. Source: CDC — cdc.gov/emotional-well-being/managing-difficult-emotions',
+  tip:'According to the CDC, building social connections through group activities and reaching out to friends and family are the primary strategies for addressing loneliness. Taking action — even a small step — is more effective than waiting to feel better on your own.'
+})">
+    <div class="expand-arrow bad-arrow">⚠️</div>
+    <div class="card-icon">🚪</div>
+    <h3>Social Isolation & Loneliness</h3>
+    <div class="tags"><span class="level bad-level">Harmful</span><span class="muscle">Mental Health</span></div>
+    <p>Loneliness negatively affects emotional well-being and overall health. Building social connections through group activities and trusted relationships is the CDC-recommended response. <em>(CDC)</em></p>
+</div>
+
+</div>
+</div>
+
+<!-- ================= MENTAL HEALTH ================= -->
+<div id="mentalhealth" class="tab-content">
+<h2>Understanding & Protecting Your Mind</h2>
+<div class="exercise-grid">
+
+<div class="exercise" onclick="openModal({
+  name:'Managing Anxiety',
+  icon:'🌀',
+  category:'Mental Health',
+  impact:'Very High',
+  timeframe:'Ongoing management',
+  summary:'Anxiety is an internal reaction to stress that can happen even without an immediate threat. It may be described as excessive worry or fear that does not go away. The CDC and NIMH recommend several evidence-based strategies for managing anxiety.',
+  benefits:[
+    'Deep breathing and relaxation exercises reduce anxiety symptoms (CDC)',
+    'Writing in a journal and talking to a loved one helps process anxious feelings (CDC)',
+    'Regular physical activity is one of the most effective tools for reducing anxiety (CDC)',
+    'Healthy eating and regular sleep improve the body\'s resilience to anxiety (CDC)',
+    'Seeking professional help from a healthcare provider is recommended when anxiety does not improve (CDC)'
+  ],
+  howto:[
+    'Try deep breathing or relaxation exercises when you notice anxiety building (CDC)',
+    'Write in a journal — putting anxious thoughts on paper reduces their power (CDC)',
+    'Talk to a friend or loved one about your concerns (CDC)',
+    'Be physically active — take a walk, stretch, or do another activity that works for you (CDC)',
+    'Take a break from news and social media when it creates feelings of distress (CDC)',
+    'If anxiety does not go away or interferes with daily life, consult a healthcare provider — CBT is among the most evidence-based treatments (NIMH, as referenced by CDC)'
+  ],
+  science:'The CDC describes anxiety as an internal reaction to stress involving excessive worry or fear that can interfere with daily activities. CDC-recommended management strategies include deep breathing, journalling, physical activity, social connection, and limiting distressing media. For persistent anxiety, the CDC recommends consulting a healthcare provider who can diagnose symptoms and recommend appropriate treatment. Source: CDC — cdc.gov/howrightnow/emotion/worry and cdc.gov/emotional-well-being',
+  tip:'The CDC recommends getting professional help if your worry does not go away. Anxiety is treatable — the most important step is reaching out to a healthcare provider rather than trying to manage severe anxiety alone.'
+})">
+    <div class="expand-arrow">&#9432;</div>
+    <div class="card-icon">🌀</div>
+    <h3>Managing Anxiety</h3>
+    <div class="tags"><span class="level">Mental Health</span><span class="muscle">Ongoing</span></div>
+    <p>Anxiety is excessive worry that can interfere with daily life. Deep breathing, journalling, physical activity, and social connection are CDC-recommended strategies. Seek professional help if it persists. <em>(CDC)</em></p>
+</div>
+
+<div class="exercise" onclick="openModal({
+  name:'Deep Breathing & Relaxation',
+  icon:'🫁',
+  category:'Stress & Anxiety Management',
+  impact:'High',
+  timeframe:'On demand and daily',
+  summary:'Deep breathing and relaxation techniques are among the primary evidence-based strategies recommended by the CDC for managing stress and anxiety. Even 5 minutes of focused breathing can make a measurable difference.',
+  benefits:[
+    'Deep breathing directly reduces acute stress and anxiety (CDC)',
+    'Relaxation exercises help manage difficult emotions including anger, sadness, and worry (CDC)',
+    'Regular breathing practice builds a coping skill you can use anywhere, anytime (CDC)',
+    'Combining breathing with stretching or meditation increases the relaxation benefit (CDC)',
+    'Effective even in brief sessions — 5 minutes is enough to begin reducing stress (CDC)'
+  ],
+  howto:[
+    'Take a deep breath and relax — even 5 minutes to take care of yourself can help (CDC)',
+    'Close your eyes, take deep breaths, stretch, do yoga, or meditate (CDC)',
+    'Wash your face or rinse your hands in cool water alongside breathing to reduce tension (CDC)',
+    'Practice daily so the technique is available to you automatically in stressful moments (CDC)',
+    'Combine with journalling or light exercise for greater effect (CDC)'
+  ],
+  science:'The CDC recommends deep breathing, stretching, and meditation as primary interventions for stress and anxiety management across multiple pages including cdc.gov/mental-health, cdc.gov/howrightnow, and cdc.gov/emotional-well-being. These techniques are also included in the CDC\'s emergency preparedness mental health resources as tools everyone should have available. Source: CDC — cdc.gov/howrightnow/wellbeing and cdc.gov/mental-health/living-with',
+  tip:'The CDC recommends taking at least 10–15 minutes every day to do something for yourself. Deep breathing is free, invisible, and takes no equipment. Make it a daily habit before you need it in a crisis.'
+})">
+    <div class="expand-arrow">&#9432;</div>
+    <div class="card-icon">🫁</div>
+    <h3>Deep Breathing & Relaxation</h3>
+    <div class="tags"><span class="level">CDC Recommended</span><span class="muscle">Daily</span></div>
+    <p>Deep breathing, stretching, and meditation are primary CDC-recommended strategies for managing stress and anxiety. Even 5 minutes a day builds a reliable coping tool. <em>(CDC)</em></p>
+</div>
+
+<div class="exercise" onclick="openModal({
+  name:'Journalling & Gratitude',
+  icon:'📓',
+  category:'Mental Wellbeing',
+  impact:'High',
+  timeframe:'5–15 minutes daily',
+  summary:'Keeping a journal and practising daily gratitude are recommended by the CDC as evidence-based habits for improving emotional wellbeing and managing stress. Writing organises thoughts, reduces rumination, and builds positive mental patterns.',
+  benefits:[
+    'Keeping a journal is a CDC-recommended strategy for managing stress (CDC)',
+    'Practising daily gratitude — writing down specific things you are grateful for — improves wellbeing (CDC)',
+    'Journalling helps you process difficult emotions including anxiety, sadness, and anger (CDC)',
+    'Writing about your feelings provides a healthy outlet that reduces the burden of carrying concerns alone (CDC)',
+    'Regular reflection builds self-awareness and emotional resilience over time (CDC)'
+  ],
+  howto:[
+    'Write three things you are grateful for today — make them specific (CDC)',
+    'Use your journal to write down worries or concerns — getting them out of your head reduces their hold (CDC)',
+    'Write about difficult emotions as a healthy way to process them (CDC)',
+    'Keep a journal as part of your daily wind-down routine before bed',
+    'Do not worry about perfect writing — honesty and consistency matter more than prose (CDC)'
+  ],
+  science:'The CDC specifically recommends keeping a journal and practising daily gratitude as part of its "Managing Stress" guidance. Gratitude practice is described as helping people "Remind yourself of specific things you are grateful for and write them down." The CDC also recommends journalling as a tool for managing difficult emotions including anxiety and sadness. Source: CDC — cdc.gov/mental-health/living-with/index.html and cdc.gov/howrightnow/wellbeing',
+  tip:'According to the CDC, practising gratitude daily and keeping a journal are two of the most accessible mental health habits available. They cost nothing and require no training — just consistency.'
+})">
+    <div class="expand-arrow">&#9432;</div>
+    <div class="card-icon">📓</div>
+    <h3>Journalling & Gratitude</h3>
+    <div class="tags"><span class="level">CDC Recommended</span><span class="muscle">Daily</span></div>
+    <p>Keeping a journal and writing down daily gratitude are CDC-recommended strategies for managing stress, processing difficult emotions, and building emotional wellbeing. <em>(CDC)</em></p>
+</div>
+
+<div class="exercise" onclick="openModal({
+  name:'Limiting Social Media',
+  icon:'📵',
+  category:'Mental Health',
+  impact:'High',
+  timeframe:'Daily management',
+  summary:'The CDC recommends taking breaks from news and social media, as constant information about negative events can be upsetting and increase stress, anxiety, and distress.',
+  benefits:[
+    'Reducing social media and news intake lowers stress and anxiety levels (CDC)',
+    'Taking news and social media breaks is a CDC-recommended coping strategy for managing stress (CDC)',
+    'Limiting screen time is also recommended for improving sleep quality (CDC)',
+    'Spending time away from social media allows more time for stress-reducing activities like exercise, outdoor time, and social connection (CDC)',
+    'Conscious limits on media use are especially recommended during stressful periods (CDC)'
+  ],
+  howto:[
+    'Take breaks from news and social media — constant negative information can be upsetting (CDC)',
+    'Set specific times of day to check news and social media rather than checking continuously (CDC)',
+    'Turn off non-essential notifications on your phone',
+    'Replace social media time with physical activity, time outdoors, or social connection (CDC)',
+    'During emergencies or stressful periods, the CDC specifically recommends limiting social media to protect mental health (CDC)'
+  ],
+  science:'The CDC lists taking breaks from news and social media as a primary recommendation across multiple mental health pages, including its stress management, anxiety, and emergency preparedness resources. The CDC states: "It is good to be informed, but constant information about negative events can be upsetting." This recommendation is reinforced by CDC guidance for emergency preparedness, stress management, and everyday mental health. Source: CDC — cdc.gov/mental-health/living-with/index.html',
+  tip:'The CDC recommends taking news and social media breaks as one of the first steps for managing stress and anxiety. You do not need to eliminate it entirely — scheduled, limited check-ins are far healthier than constant passive scrolling.'
+})">
+    <div class="expand-arrow">&#9432;</div>
+    <div class="card-icon">📵</div>
+    <h3>Limiting Social Media & News</h3>
+    <div class="tags"><span class="level">CDC Recommended</span><span class="muscle">Daily</span></div>
+    <p>Constant negative news and social media increases stress and anxiety. The CDC recommends taking regular breaks and replacing screen time with physical activity, outdoor time, and real social connection. <em>(CDC)</em></p>
+</div>
+
+<div class="exercise" onclick="openModal({
+  name:'Seeking Professional Mental Health Support',
+  icon:'🩺',
+  category:'Mental Health Care',
+  impact:'Very High',
+  timeframe:'When needed',
+  summary:'When stress, anxiety, sadness, or other difficult emotions persistently interfere with daily life, the CDC recommends seeking professional support from a healthcare provider or mental health professional.',
+  benefits:[
+    'Professional treatment for depression and anxiety can reduce symptoms and shorten how long they last (CDC)',
+    'Treatment can include therapy, medications, or both — a healthcare provider can determine what is best (CDC)',
+    'The 988 Suicide and Crisis Lifeline is available free, 24/7, for anyone in crisis — call or text 988 (CDC)',
+    'SAMHSA\'s National Helpline (1-800-662-4357) provides free, confidential treatment referrals (SAMHSA)',
+    'Early intervention leads to better outcomes — do not wait until symptoms are severe (CDC)'
+  ],
+  howto:[
+    'Make an appointment with a counsellor if you have been feeling overwhelmed with stress, anxiety, sadness, or depression (CDC)',
+    'Contact your primary care provider — they can assess your symptoms and refer you to appropriate care (CDC)',
+    'If you or someone you know is struggling or in crisis, call or text 988 (CDC — 988lifeline.org)',
+    'SAMHSA\'s National Helpline (1-800-662-4357) offers free, confidential referrals to treatment services (SAMHSA)',
+    'Seek help early — you do not need to be in crisis to benefit from professional mental health support (CDC)'
+  ],
+  science:'The CDC and SAMHSA both emphasise that mental health conditions including depression and anxiety are treatable, and that professional help significantly improves outcomes. The CDC states: "Many helpful treatments for depression are available. Treatment can include getting therapy and/or taking medications." The 988 Suicide and Crisis Lifeline (988lifeline.org) is the CDC-endorsed resource for anyone in mental health crisis. Source: CDC — cdc.gov/mental-health and cdc.gov/howrightnow/emotion/worry',
+  tip:'The CDC recommends getting help from a professional if your worry or anxiety does not go away. Seeking help is a sign of strength, not weakness. The 988 Lifeline is free, confidential, and available 24/7.'
+})">
+    <div class="expand-arrow">&#9432;</div>
+    <div class="card-icon">🩺</div>
+    <h3>Seeking Professional Support</h3>
+    <div class="tags"><span class="level">CDC Recommended</span><span class="muscle">When needed</span></div>
+    <p>When emotions persistently interfere with daily life, professional help is the CDC-recommended next step. Call or text 988 for free, confidential crisis support 24/7. Treatment works — seek it early. <em>(CDC / SAMHSA)</em></p>
+</div>
+
+</div>
+</div>
+
+<!-- ================= SLEEP & RECOVERY ================= -->
+<div id="sleep" class="tab-content">
+<h2>Sleep — The Foundation of Recovery</h2>
+<div class="exercise-grid">
+
+<div class="exercise" onclick="openModal({
+  name:'How Much Sleep You Need',
+  icon:'🌙',
+  category:'Sleep Guidelines',
+  impact:'Foundational',
+  timeframe:'Every night',
+  summary:'Adults aged 18–60 need at least 7 hours of sleep per night to promote optimal health and well-being. This is the joint recommendation of the American Academy of Sleep Medicine and the Sleep Research Society, as cited by the CDC.',
+  benefits:[
+    'Getting at least 7 hours supports healthy immune function — sleep helps your body fight off viruses (CDC/NIOSH)',
+    'During sleep, the body operates a waste-removal system to clean the brain and repair tissues (CDC/NIOSH)',
+    'Adequate sleep improves mental health, mood, and the ability to think and make good decisions (CDC)',
+    'Sufficient sleep is critical for heart function and metabolic health (CDC/NIOSH)',
+    'Good sleep reduces risk of obesity, diabetes, high blood pressure, and stroke (CDC)'
+  ],
+  howto:[
+    'Adults aged 18–60: aim for at least 7 hours per night (AASM/Sleep Research Society, cited by CDC)',
+    'Most adults need 7 to 8 hours of good-quality, uninterrupted sleep (CDC/NIOSH)',
+    'Give yourself enough time in bed to get the sleep you need — ideally without needing an alarm (CDC/NIOSH)',
+    'If you consistently need several cups of coffee to feel alert, you may not be getting enough sleep (CDC/NIOSH)',
+    'Talk to your doctor if you spend 7–9 hours in bed but still feel unrefreshed or consistently sleepy (CDC/NIOSH)'
+  ],
+  science:'The American Academy of Sleep Medicine and Sleep Research Society jointly recommend adults aged 18–60 sleep at least 7 hours per night (Watson et al., Sleep, 2015 — cited by CDC). CDC data show more than a third of U.S. adults do not meet this recommendation. Sleeping fewer than 7 hours is associated with significantly increased risk of obesity, diabetes, high blood pressure, coronary heart disease, stroke, mental distress, and all-cause mortality. Source: CDC — cdc.gov/sleep/about and cdc.gov/mmwr/volumes/65/wr/mm6506a1.htm',
+  tip:'The CDC recommends treating 7+ hours of sleep as a non-negotiable health priority — not a luxury. Drowsiness is your body\'s way of saying it needs sleep. Do not override it chronically with caffeine.'
+})">
+    <div class="expand-arrow">&#9432;</div>
+    <div class="card-icon">🌙</div>
+    <h3>How Much Sleep You Need</h3>
+    <div class="tags"><span class="level">CDC Recommended</span><span class="muscle">Nightly</span></div>
+    <p>Adults need at least 7 hours of sleep per night. During sleep the body fights pathogens, clears brain waste, repairs tissue, and consolidates memory. Over 1 in 3 U.S. adults fall short. <em>(CDC / AASM)</em></p>
+</div>
+
+<div class="exercise" onclick="openModal({
+  name:'Sleep Environment Optimisation',
+  icon:'🛏️',
+  category:'Sleep Hygiene',
+  impact:'High',
+  timeframe:'One-time setup + nightly habit',
+  summary:'The CDC recommends specific sleep environment conditions as part of its evidence-based sleep hygiene guidance. A cool, quiet, dark, and relaxing bedroom significantly improves the ability to fall and stay asleep.',
+  benefits:[
+    'A cool, quiet, relaxing bedroom that is neither too hot nor too cold improves sleep quality (CDC)',
+    'Removing electronic devices from the bedroom improves sleep onset and duration (CDC)',
+    'A dark room prevents light-related disruption to sleep (CDC)',
+    'Using your bed only for sleep trains the brain to associate it with sleep onset (CDC sleep hygiene guidance)',
+    'Consistent sleep environment alongside consistent sleep times produces the strongest sleep improvements (CDC)'
+  ],
+  howto:[
+    'Keep your bedroom quiet, relaxing, and at a cool temperature (CDC)',
+    'Turn off or remove televisions, computers, mobile devices, and light-emitting electronics from the bedroom (CDC/MMWR)',
+    'Use blackout curtains or a sleep mask to keep the room dark',
+    'Consider a fan or white noise if you live in a noisy environment',
+    'Reserve your bed for sleep — avoid working, watching TV, or scrolling in bed (CDC sleep hygiene guidance)'
+  ],
+  science:'The CDC\'s MMWR report on healthy sleep duration (2016) specifically recommends "making sure that the bedroom environment is quiet, dark, relaxing, and neither too hot nor too cold" and "turning off or removing televisions, computers, mobile devices, and distracting or light-emitting electronic devices from the bedroom" as evidence-based strategies for improving healthy sleep duration. Source: CDC — cdc.gov/mmwr/volumes/65/wr/mm6506a1.htm and cdc.gov/sleep/about',
+  tip:'According to the CDC, your sleep environment is one of the most controllable factors in sleep quality. A cool, dark, quiet room with no electronics is the gold standard — and most of it costs nothing to implement.'
+})">
+    <div class="expand-arrow">&#9432;</div>
+    <div class="card-icon">🛏️</div>
+    <h3>Sleep Environment Optimisation</h3>
+    <div class="tags"><span class="level">CDC Recommended</span><span class="muscle">Setup + Nightly</span></div>
+    <p>A cool, quiet, dark bedroom with no electronic devices is a CDC-recommended evidence-based sleep hygiene strategy for improving both sleep onset and sleep duration. <em>(CDC)</em></p>
+</div>
+
+<div class="exercise" onclick="openModal({
+  name:'Exercise for Better Sleep',
+  icon:'🔄',
+  category:'Sleep & Recovery',
+  impact:'High',
+  timeframe:'Daily — with timing noted',
+  summary:'Regular exercise significantly improves sleep quality. The CDC\'s NIOSH resources note that even a 10-minute walk improves sleep, and vigorous exercisers report the best sleep quality.',
+  benefits:[
+    'Even a 10-minute daily walk improves sleep quality (CDC/NIOSH, citing National Sleep Foundation)',
+    'More exercise generally produces better sleep — more is better (CDC/NIOSH)',
+    'People who exercise vigorously tend to report the best sleep quality (CDC/NIOSH)',
+    'Exercise also reduces stress and anxiety, which further supports better sleep (CDC)',
+    'Sitting fewer than 8 hours a day is independently associated with better sleep (CDC/NIOSH)'
+  ],
+  howto:[
+    'Exercise every day — even a 10-minute walk is enough to improve sleep (CDC/NIOSH)',
+    'Aim to meet the CDC guideline of 150 minutes of moderate-intensity activity per week',
+    'If you have trouble falling or staying asleep, try finishing exercise at least 3 hours before bedtime (CDC/NIOSH)',
+    'Do not cut into your sleep time to exercise — sleep takes priority (CDC/NIOSH)',
+    'Reduce daily sitting time — people sitting fewer than 8 hours a day report better sleep (CDC/NIOSH)'
+  ],
+  science:'The CDC\'s NIOSH sleep training module states: "People who exercise vigorously tend to report the best sleep, but walking as little as 10 minutes a day can help" (citing the National Sleep Foundation Exercise and Sleep Poll). The CDC also notes that exercise improves sleep as part of its general guidance on healthy sleep habits. Finishing exercise at least 3 hours before bed is recommended if sleep difficulties are present. Source: CDC/NIOSH — cdc.gov/niosh/work-hour-training-for-nurses/longhours/mod6/08.html',
+  tip:'The CDC says even a 10-minute daily walk improves sleep. You do not need an intense workout to reap sleep benefits from exercise — consistency at any intensity matters more than occasional high effort.'
+})">
+    <div class="expand-arrow">&#9432;</div>
+    <div class="card-icon">🔄</div>
+    <h3>Exercise for Better Sleep</h3>
+    <div class="tags"><span class="level">CDC Recommended</span><span class="muscle">Daily</span></div>
+    <p>Even a 10-minute walk improves sleep. Vigorous exercisers report the best sleep quality. Finish exercise at least 3 hours before bedtime if you have sleep difficulties. <em>(CDC/NIOSH)</em></p>
+</div>
+
+<div class="exercise" onclick="openModal({
+  name:'Pre-Sleep Wind-Down Routine',
+  icon:'🌇',
+  category:'Sleep Onset',
+  impact:'High',
+  timeframe:'30–60 minutes before bed',
+  summary:'The CDC recommends several consistent pre-sleep habits that together form an effective wind-down routine. Consistency is key — these behaviours signal the body to prepare for sleep.',
+  benefits:[
+    'Consistent bedtime habits train your body to prepare for sleep at the right time (CDC)',
+    'Avoiding caffeine in the afternoon and evening prevents it from delaying sleep onset (CDC)',
+    'Avoiding large meals and alcohol before bed supports better sleep architecture (CDC)',
+    'Turning off electronics 30 minutes before bed reduces sleep-disrupting light and stimulation (CDC)',
+    'A relaxing pre-sleep routine reduces the time it takes to fall asleep (CDC)'
+  ],
+  howto:[
+    'Turn off electronic devices at least 30 minutes before your target sleep time (CDC)',
+    'Avoid caffeine in the afternoon or evening — it has a long half-life and stays in your system (CDC)',
+    'Avoid large meals and alcohol before bedtime (CDC)',
+    'Avoid nicotine before bed — it is a stimulant (CDC/MMWR)',
+    'Do something relaxing in the 30–60 minutes before bed: reading, light stretching, or calm conversation'
+  ],
+  science:'The CDC lists the following as evidence-based sleep hygiene practices for improving healthy sleep duration: setting a consistent sleep schedule, avoiding caffeine and large meals before bed, avoiding alcohol, turning off electronic devices, and keeping the bedroom cool and dark. These recommendations appear across multiple CDC pages including cdc.gov/sleep/about and the MMWR report on sleep duration prevalence. Source: CDC — cdc.gov/sleep/about/index.html',
+  tip:'The CDC emphasises that consistent sleep timing and consistent pre-sleep habits work together. The predictability of a wind-down routine trains your body to begin preparing for sleep before you even get into bed.'
+})">
+    <div class="expand-arrow">&#9432;</div>
+    <div class="card-icon">🌇</div>
+    <h3>Pre-Sleep Wind-Down Routine</h3>
+    <div class="tags"><span class="level">CDC Recommended</span><span class="muscle">Nightly</span></div>
+    <p>No screens 30 min before bed, no caffeine in the afternoon, no large meals or alcohol before sleep — these CDC-recommended habits together form an effective wind-down routine. <em>(CDC)</em></p>
+</div>
+
+<div class="exercise" onclick="openModal({
+  name:'Sleep & Mental Health Connection',
+  icon:'🧠',
+  category:'Sleep & Mental Health',
+  impact:'Very High',
+  timeframe:'Nightly',
+  summary:'The CDC identifies a bidirectional relationship between sleep and mental health. Insufficient sleep significantly increases the risk of frequent mental distress, while poor mental health disrupts sleep. Both require attention.',
+  benefits:[
+    'Adequate sleep is linked to better emotional regulation, mental health, attention, and behaviour (CDC)',
+    'People sleeping 6 hours or fewer are approximately 2.5 times more likely to experience frequent mental distress (CDC)',
+    'Improving sleep quality is a recognised strategy for reducing anxiety and depression symptoms (CDC)',
+    'Adequate sleep reduces the likelihood of motor vehicle accidents and improves ability to perform daily activities (CDC)',
+    'Better sleep is associated with improved memory, attention, and learning (CDC)'
+  ],
+  howto:[
+    'Prioritise at least 7 hours of sleep per night as a mental health intervention as much as a physical one (CDC)',
+    'Manage stress and anxiety before bed — journalling or deep breathing can help transition to sleep (CDC)',
+    'If you have persistent mental health symptoms that disrupt sleep, speak with your healthcare provider (CDC)',
+    'Limit news and social media in the evening to reduce pre-sleep anxiety (CDC)',
+    'Reach out for professional support if anxiety, depression, or stress are consistently affecting your sleep (CDC)'
+  ],
+  science:'A CDC study (Preventing Chronic Disease, 2021) found that participants averaging 6 hours or fewer of sleep were 2.5 times more likely to experience frequent mental distress (OR 2.52; 95% CI 2.32–2.73) compared to those sleeping more than 6 hours. The CDC identifies sleep, mental health, and chronic disease as closely interrelated, with each influencing the others. Source: CDC — cdc.gov/pcd/issues/2021/20_0573.htm and cdc.gov/sleep',
+  tip:'The CDC\'s research shows a clear link between insufficient sleep and mental distress. Treating sleep as a mental health priority — not just a physical one — is supported by the evidence. Address both sleep habits and stress for the best outcomes.'
+})">
+    <div class="expand-arrow">&#9432;</div>
+    <div class="card-icon">🧠</div>
+    <h3>Sleep & Mental Health Connection</h3>
+    <div class="tags"><span class="level">CDC Research</span><span class="muscle">Nightly</span></div>
+    <p>Sleeping 6 hours or fewer makes frequent mental distress 2.5x more likely. Sleep and mental health are bidirectional — improving one helps the other. Treat sleep as a mental health priority. <em>(CDC)</em></p>
+</div>
+
+</div>
+</div>
+
+<!-- ================= DAILY PATTERNS ================= -->
+<div id="patterns" class="tab-content">
+<h2>Evidence-Based Daily Frameworks</h2>
+<div class="exercise-grid">
+
+<div class="exercise" onclick="openModal({
+  name:'The Evidence-Based Morning Routine',
+  icon:'🌅',
+  category:'Daily Health Habits',
+  impact:'Very High',
+  timeframe:'First hour after waking',
+  summary:'Several morning habits are directly supported by CDC guidelines. Combining them creates a morning routine that protects physical health, supports mental wellbeing, and sets a positive tone for the day.',
+  benefits:[
+    'Morning sunlight strengthens biological rhythms that promote alertness and better sleep at the end of the day (CDC/NIOSH)',
+    'Drinking water on waking replaces overnight fluid loss and prevents early-day dehydration (CDC)',
+    'Morning physical activity counts toward your weekly 150-minute goal and improves mood (CDC)',
+    'Delaying news and social media reduces morning stress and anxiety (CDC)',
+    'A healthy breakfast supports energy and reduces overeating later in the day (CDC Dietary Guidelines)'
+  ],
+  howto:[
+    'Get outside for sunlight in the first 30 minutes after waking — spend about 30 minutes outdoors (CDC/NIOSH)',
+    'Drink a glass of water before coffee — replace overnight fluid loss first (CDC)',
+    'Avoid social media and news for the first hour — protect your morning mental state (CDC)',
+    'Do some form of physical movement — a walk, stretching, or exercise counts toward your weekly goal (CDC)',
+    'Eat a nutritious breakfast to fuel the morning and avoid compensatory overeating later (CDC Dietary Guidelines)'
+  ],
+  science:'The CDC/NIOSH sleep module states that "getting bright light during the first hours of your day is particularly helpful" for strengthening biological rhythms. The CDC recommends water intake throughout the day starting on waking, morning physical activity as part of meeting weekly guidelines, and limiting news and social media as a stress management tool. These are all drawn from separate CDC guidance pages that together form an evidence-based morning framework. Source: CDC — cdc.gov/niosh/blogs/2020/sleep.html, cdc.gov/mental-health, cdc.gov/physical-activity-basics',
+  tip:'You do not need to do all of this perfectly every morning. Even 2–3 of these habits consistently — morning light, morning water, no phone for the first 30 minutes — will produce measurable improvements over time.'
+})">
+    <div class="expand-arrow">&#9432;</div>
+    <div class="card-icon">🌅</div>
+    <h3>Evidence-Based Morning Routine</h3>
+    <div class="tags"><span class="level">CDC Sources</span><span class="muscle">Morning</span></div>
+    <p>Morning sunlight, water before coffee, avoiding news, and movement — each is individually supported by CDC guidance. Combined, they form a powerful foundation for daily health. <em>(CDC/NIOSH)</em></p>
+</div>
+
+<div class="exercise" onclick="openModal({
+  name:'Breaking Up Sedentary Time',
+  icon:'⏱️',
+  category:'Physical Activity',
+  impact:'High',
+  timeframe:'Throughout the workday',
+  summary:'Adults who sit less and do any amount of moderate- to vigorous-intensity physical activity gain health benefits, according to the CDC. Breaking up long periods of sitting is independently beneficial even for people who exercise regularly.',
+  benefits:[
+    'Adults who sit less gain measurable health benefits at any level of activity (CDC)',
+    'Brief movement breaks throughout the day count toward overall health improvement (CDC)',
+    'People sitting fewer than 8 hours a day report better sleep than those sitting more (CDC/NIOSH)',
+    'Regular movement throughout the day supports weight management alongside formal exercise (CDC)',
+    'Any amount of movement is better than none — every bout of activity counts (CDC Physical Activity Guidelines)'
+  ],
+  howto:[
+    'Stand and move for 2–3 minutes every 45–60 minutes during sedentary work periods',
+    'Take phone calls standing or walking',
+    'Take the stairs instead of the elevator (CDC)',
+    'Walk to a colleague\'s desk instead of emailing',
+    'Set a reminder or use a standing desk if your work requires long periods of sitting (CDC/NIOSH)'
+  ],
+  science:'The U.S. Department of Health and Human Services Physical Activity Guidelines for Americans (2nd edition, 2018) — published by CDC — state that adults should move more and sit less throughout the day. The guidelines note that adults who sit less and do any amount of moderate- to vigorous-intensity physical activity gain health benefits. CDC/NIOSH data show people sitting fewer than 8 hours a day report better sleep. Source: CDC — cdc.gov/physical-activity-basics/guidelines/adults.html',
+  tip:'The CDC Physical Activity Guidelines are clear: some activity is always better than none, and sitting less is independently beneficial. You do not need to wait for a scheduled workout — movement throughout the day matters.'
+})">
+    <div class="expand-arrow">&#9432;</div>
+    <div class="card-icon">⏱️</div>
+    <h3>Breaking Up Sedentary Time</h3>
+    <div class="tags"><span class="level">CDC / HHS Guidelines</span><span class="muscle">Throughout Day</span></div>
+    <p>Adults who sit less gain health benefits at any activity level. Brief movement breaks throughout the day are independently beneficial — sitting under 8 hours a day is associated with better sleep. <em>(CDC/HHS)</em></p>
+</div>
+
+<div class="exercise" onclick="openModal({
+  name:'Consistent Daily Routine',
+  icon:'📋',
+  category:'Behaviour & Mental Health',
+  impact:'High',
+  timeframe:'Daily structure',
+  summary:'The CDC recommends sticking to a daily routine that includes rest, exercise, and healthy eating as a foundational strategy for managing stress and protecting mental health.',
+  benefits:[
+    'A consistent daily routine reduces stress by creating predictability and reducing decision fatigue (CDC)',
+    'Routines that include rest, exercise, and healthy eating address the three pillars of physical health together (CDC)',
+    'Consistent sleep timing as part of a daily routine is one of the most powerful sleep interventions (CDC)',
+    'Routines provide structure during stressful periods, helping maintain health habits when motivation is low (CDC)',
+    'Building health habits into a routine reduces reliance on willpower and increases long-term adherence (CDC)'
+  ],
+  howto:[
+    'Stick to a daily routine that includes rest, exercise, and eating healthy (CDC)',
+    'Set consistent sleep and wake times every day — including weekends (CDC)',
+    'Schedule physical activity at a consistent time to make it a habit rather than a decision (CDC)',
+    'Plan meals ahead to avoid impulsive unhealthy choices when tired or stressed (CDC Dietary Guidelines)',
+    'Include time for stress management (breathing, journalling, social connection) in your daily structure (CDC)'
+  ],
+  science:'The CDC recommends sticking to a daily routine as a primary coping strategy for stress, anxiety, and emotional wellbeing across multiple guidance pages. This recommendation is especially prominent in the CDC\'s emergency preparedness mental health resources, which note that routine is a critical protective factor during stressful life events. Source: CDC — cdc.gov/howrightnow/emotion/stress and cdc.gov/disability-emergency-preparedness',
+  tip:'According to the CDC, a predictable daily routine that includes sleep, exercise, and healthy eating is one of the most effective ways to protect both physical and mental health — not just during crises, but every day.'
+})">
+    <div class="expand-arrow">&#9432;</div>
+    <div class="card-icon">📋</div>
+    <h3>Consistent Daily Routine</h3>
+    <div class="tags"><span class="level">CDC Recommended</span><span class="muscle">Daily</span></div>
+    <p>A daily routine including sleep, exercise, and healthy eating is a CDC-recommended strategy for managing stress and protecting mental health — especially during difficult periods. <em>(CDC)</em></p>
+</div>
+
+<div class="exercise" onclick="openModal({
+  name:'Nutrition Timing & Meal Patterns',
+  icon:'🕐',
+  category:'Nutrition',
+  impact:'Medium–High',
+  timeframe:'Daily meal structure',
+  summary:'Eating patterns play a critical role in weight management and overall health, according to the CDC. Regular meals, limiting sugary drinks, and avoiding excessive snacking are key CDC-supported dietary habits.',
+  benefits:[
+    'Regular meal patterns support weight management alongside physical activity (CDC)',
+    'Eating breakfast reduces compensatory overeating later in the day (CDC Dietary Guidelines)',
+    'Avoiding eating close to bedtime supports better sleep quality (CDC sleep hygiene guidance)',
+    'Consistent meal timing supports metabolic health (CDC/USDA Dietary Guidelines for Americans)',
+    'Eating with a plan reduces reliance on convenience foods that are typically high in sugar, salt, and calories (CDC)'
+  ],
+  howto:[
+    'Eat regular meals — do not skip breakfast if it leads to overeating later (CDC Dietary Guidelines)',
+    'Avoid large meals before bedtime — they disrupt sleep quality (CDC)',
+    'Choose nutrient-dense foods: fruits, vegetables, whole grains, lean proteins, and low-fat dairy (USDA, cited by CDC)',
+    'Plan meals ahead to avoid impulsive high-calorie choices when hungry or tired',
+    'Limit foods and drinks high in added sugars, sodium, and saturated fats (CDC / USDA Dietary Guidelines)'
+  ],
+  science:'The CDC states that both eating patterns and physical activity routines play critical roles in weight management. The CDC references the USDA Dietary Guidelines for Americans as the authoritative source for evidence-based nutrition guidance, which includes recommendations for meal frequency, nutrient density, and added sugar limits. Source: CDC — cdc.gov/physical-activity-basics/benefits and cdc.gov/nutrition',
+  tip:'The CDC recommends a consistent eating pattern as part of overall healthy living. You do not need to follow a complex diet — focus on the basics: regular meals, water over sugary drinks, and mostly whole foods.'
+})">
+    <div class="expand-arrow">&#9432;</div>
+    <div class="card-icon">🕐</div>
+    <h3>Nutrition Timing & Meal Patterns</h3>
+    <div class="tags"><span class="level">CDC / USDA Dietary Guidelines</span><span class="muscle">Daily</span></div>
+    <p>Regular meals, avoiding large meals before bed, and choosing nutrient-dense foods over processed options are CDC and USDA Dietary Guideline-supported habits for weight management and overall health. <em>(CDC)</em></p>
+</div>
+
+</div>
+</div>
+
+<!-- ================= INJURY PREVENTION ================= -->
+<div id="injury" class="tab-content">
+<h2>Train Longer by Getting Hurt Less</h2>
+<div class="exercise-grid">
+
+<div class="exercise" onclick="openModal({
+  name:'Proper Warm-Up',
+  icon:'🔥',
+  category:'Injury Prevention',
+  impact:'Very High',
+  timeframe:'Before every training session',
+  summary:'Warming up before physical activity prepares your muscles, joints, and cardiovascular system for the demands of exercise. This is a standard recommendation across all major public health physical activity guidance.',
+  benefits:[
+    'Raises muscle temperature, improving elasticity and reducing injury risk',
+    'Activates the neuromuscular system — improves coordination and motor control during exercise',
+    'Prepares the cardiovascular system gradually for increased demand',
+    'Reduces the risk of acute muscle strains and joint injuries',
+    'Provides a mental transition from rest to focused physical effort'
+  ],
+  howto:[
+    'Start with 3–5 minutes of light aerobic movement (walking, easy cycling) to raise heart rate and temperature',
+    'Add dynamic mobility work for the joints and muscles you will use in the session (hip circles, arm swings, leg swings)',
+    'Include activation exercises for key muscle groups (glute bridges, band exercises)',
+    'Practice the main movements of your session at low intensity before full effort',
+    'For strength training: do 2–3 progressive warm-up sets before your working weight'
+  ],
+  science:'Warming up before exercise is a universally recommended practice in public health physical activity guidance. A 1°C rise in muscle temperature improves force production and muscle elasticity, reducing strain risk. The neuromuscular component — activating movement patterns at low intensity — is increasingly recognised as the most important injury-prevention aspect of the warm-up. Source: U.S. Physical Activity Guidelines for Americans (HHS/CDC), general exercise science consensus.',
+  tip:'The warm-up is not optional — it is part of the session. Athletes who skip warm-ups are not saving time; they are increasing their risk of injuries that will cost far more time to recover from.'
+})">
+    <div class="expand-arrow">&#9432;</div>
+    <div class="card-icon">🔥</div>
+    <h3>Proper Warm-Up</h3>
+    <div class="tags"><span class="level">Prevention</span><span class="muscle">Pre-Training</span></div>
+    <p>A structured warm-up (light aerobic → dynamic mobility → activation → movement prep) prepares muscles and joints for training and significantly reduces acute injury risk. Always warm up before exercise.</p>
+</div>
+
+<div class="exercise" onclick="openModal({
+  name:'Progressive Overload & the 10% Rule',
+  icon:'📈',
+  category:'Training Structure',
+  impact:'Very High',
+  timeframe:'Week to week programming',
+  summary:'Increasing training load gradually — no more than 10% per week — is the most widely accepted principle for preventing overuse injuries. Tendons and ligaments adapt more slowly than muscles, creating a window of vulnerability when progression is too rapid.',
+  benefits:[
+    'Systematic progression ensures continuous adaptation without exceeding tissue tolerance',
+    'Tendons and ligaments given time to adapt prevents the most common training injuries',
+    'Planned deload weeks allow accumulated fatigue to clear and tissues to recover',
+    'Tracking weekly training volume reveals overload patterns before they become injuries',
+    'Proper progression builds durable fitness that lasts — rushed gains lead to setbacks'
+  ],
+  howto:[
+    'Do not increase total weekly training volume by more than 10% per week',
+    'Increase either load or volume in a session — not both at the same time',
+    'Include a planned deload every 4–6 weeks: reduce volume by 40–50% while maintaining intensity',
+    'Prioritise technical mastery before adding load — poor movement under heavy load causes injury',
+    'Distinguish joint pain (stop) from muscle soreness (usually okay to continue with modification)'
+  ],
+  science:'Wolff\'s Law (bone adapts to mechanical load) and the related principle for soft tissue show that connective tissue adapts to load but does so more slowly than muscle. This mismatch — where muscular strength can outpace tendon tolerance — is the primary mechanism of overuse injury (patellar tendinopathy, Achilles tendinopathy, stress fractures). The 10% weekly volume increase guideline is widely used in sports medicine and exercise science. Source: U.S. Physical Activity Guidelines for Americans (HHS/CDC) — principles of progressive overload.',
+  tip:'The most common training injury is not acute trauma — it is overuse from progressing too fast. Patience with progression is not weakness; it is what keeps you training consistently for years rather than months.'
+})">
+    <div class="expand-arrow">&#9432;</div>
+    <div class="card-icon">📈</div>
+    <h3>Progressive Overload & the 10% Rule</h3>
+    <div class="tags"><span class="level">Prevention</span><span class="muscle">Programming</span></div>
+    <p>Do not increase weekly training volume by more than 10% per week. Tendons adapt more slowly than muscles — overloading too fast is the primary cause of overuse injuries. Deload every 4–6 weeks.</p>
+</div>
+
+<div class="exercise" onclick="openModal({
+  name:'Mobility & Flexibility',
+  icon:'🤸',
+  category:'Movement Quality',
+  impact:'High',
+  timeframe:'Daily — 10–20 minutes',
+  summary:'Maintaining adequate mobility and flexibility reduces injury risk, improves movement quality, and supports long-term independence and quality of life — particularly as you age.',
+  benefits:[
+    'Adequate hip mobility reduces lower back stress in squatting and bending movements',
+    'Thoracic spine mobility reduces shoulder and neck injury risk',
+    'Ankle mobility restrictions cause compensatory knee, hip, and back loading',
+    'Regular stretching reduces DOMS and perceived exertion (CDC physical activity resources)',
+    'The CDC Physical Activity Guidelines for older adults specifically include flexibility and balance training alongside aerobic and strength activity'
+  ],
+  howto:[
+    'Older adults: include multicomponent physical activity that includes balance training alongside aerobic and muscle-strengthening activities (CDC)',
+    'Daily 10 minutes: hip mobility drills, thoracic rotations, ankle dorsiflexion, and shoulder mobility',
+    'Dynamic stretching before training; static stretching (30–60 second holds) after training or separately',
+    'Foam rolling: 10–15 minutes on sore areas to reduce tissue tension',
+    'Consistent daily mobility work produces more improvement than occasional long sessions'
+  ],
+  science:'The CDC Physical Activity Guidelines for Americans (2nd edition) include balance training and flexibility as components of physical activity for older adults. The guidelines note that muscle-strengthening activities are important for older adults who experience reduced muscle mass and strength with ageing. Maintaining mobility into older age is a key predictor of independence and quality of life. Source: CDC — cdc.gov/physical-activity-basics/guidelines/older-adults.html',
+  tip:'The CDC includes flexibility and balance alongside aerobic and strength training in its guidelines for older adults — not as optional extras, but as essential components of complete physical fitness.'
+})">
+    <div class="expand-arrow">&#9432;</div>
+    <div class="card-icon">🤸</div>
+    <h3>Mobility & Flexibility</h3>
+    <div class="tags"><span class="level">CDC Included</span><span class="muscle">Daily</span></div>
+    <p>The CDC includes balance, flexibility, and mobility training alongside aerobic and strength activity as components of complete physical fitness. 10 focused daily minutes beats occasional long sessions.</p>
+</div>
+
+<div class="exercise" onclick="openModal({
+  name:'Sleep for Injury Prevention',
+  icon:'💤',
+  category:'Recovery',
+  impact:'Very High',
+  timeframe:'Nightly — at least 7 hours',
+  summary:'Sleep is when the body performs the majority of its tissue repair. Insufficient sleep significantly increases injury risk in athletes and physically active people, and impairs the reaction time and coordination that prevent acute injuries.',
+  benefits:[
+    'Sleep is when your body repairs injured tissues and forms vital memories essential for learning movement patterns (CDC/NIOSH)',
+    'Adequate sleep reduces the likelihood of motor vehicle crashes and accidents through improved alertness (CDC)',
+    'Athletes sleeping fewer than 8 hours are at significantly increased injury risk (Milewski et al. 2014, Journal of Pediatric Orthopaedics)',
+    'Sleep deprivation impairs reaction time and coordination, increasing acute injury risk',
+    'Growth hormone (secreted during deep sleep) is a primary signal for tendon and ligament repair'
+  ],
+  howto:[
+    'Treat 7–9 hours of sleep per night as a non-negotiable part of your training programme (CDC)',
+    'Prioritise sleep over extra training sessions when forced to choose — a rested session beats an exhausted one',
+    'Follow the CDC sleep environment guidelines: cool, dark, quiet, no electronics',
+    'Recognise that travel, stress, and schedule disruption increase injury risk — reduce training intensity accordingly',
+    'If you consistently feel unrested despite 7+ hours in bed, speak with your doctor about potential sleep disorders (CDC)'
+  ],
+  science:'The CDC states that during sleep "your body is busy... repairing injured tissues" and that adequate sleep "reduces the likelihood of motor vehicle crashes and related injury or death" through improved alertness (CDC/NIOSH). Milewski et al. (2014, Journal of Pediatric Orthopaedics) found that adolescent athletes sleeping fewer than 8 hours per night were 1.7 times more likely to sustain a sport-related injury. Source: CDC/NIOSH — cdc.gov/niosh/blogs/2020/sleep.html',
+  tip:'The CDC is clear that during sleep the body repairs injured tissues. Sleep is not passive recovery — it is active biological repair. Treating it as optional is treating injury prevention as optional.'
+})">
+    <div class="expand-arrow">&#9432;</div>
+    <div class="card-icon">💤</div>
+    <h3>Sleep for Injury Prevention</h3>
+    <div class="tags"><span class="level">CDC / Research</span><span class="muscle">Nightly</span></div>
+    <p>The body repairs injured tissues during sleep. Athletes sleeping under 8 hours have 1.7x greater injury risk (Milewski et al. 2014). The CDC confirms sleep is when tissue repair predominantly occurs. <em>(CDC/NIOSH)</em></p>
+</div>
+
+<div class="exercise" onclick="openModal({
+  name:'Recognising Pain & When to Seek Help',
+  icon:'🚨',
+  category:'Pain Awareness',
+  impact:'Very High',
+  timeframe:'Ongoing awareness',
+  summary:'Knowing when to continue, modify, or stop training based on pain signals is a critical skill for long-term injury-free training. The CDC recommends consulting healthcare providers for persistent or worsening pain.',
+  benefits:[
+    'Distinguishing normal muscle soreness from injury-indicating pain prevents unnecessary training avoidance',
+    'Stopping when pain worsens with movement prevents acute injuries from becoming chronic',
+    'Seeking early professional assessment prevents small problems from becoming serious ones',
+    'Appropriate continued movement is therapeutic for most musculoskeletal conditions — prolonged rest is often counterproductive',
+    'Healthcare providers trained in sports medicine can provide safe return-to-activity guidance'
+  ],
+  howto:[
+    'Traffic light system — Green (0–3/10, improves with warm-up): train; Yellow (4–5/10, manageable): modify; Red (6+/10, worsening, sharp, or nerve symptoms): stop',
+    'Sharp or localised pain that worsens with movement: stop training and seek assessment',
+    'General muscle soreness that improves after warm-up: typically safe to train with modification',
+    'Nerve symptoms — tingling, numbness, or radiating pain: always stop and seek medical assessment',
+    'Consult a healthcare provider or physiotherapist for any persistent or recurring pain (CDC recommendation)'
+  ],
+  science:'The CDC recommends seeking professional healthcare for persistent or worsening symptoms as a general health principle. For musculoskeletal pain specifically, sports medicine and physiotherapy guidelines recommend a traffic-light approach based on pain severity and behaviour (worsening vs. improving with activity). Maintaining appropriate movement is now considered more beneficial than rest for most musculoskeletal conditions. Source: General sports medicine consensus; CDC general guidance on seeking professional healthcare.',
+  tip:'When in doubt, seek professional assessment. A healthcare provider or physiotherapist can distinguish between conditions that benefit from continued movement and those requiring rest or treatment. Early assessment prevents small problems from becoming chronic.'
+})">
+    <div class="expand-arrow">&#9432;</div>
+    <div class="card-icon">🚨</div>
+    <h3>Recognising Pain & When to Seek Help</h3>
+    <div class="tags"><span class="level">Awareness</span><span class="muscle">Ongoing</span></div>
+    <p>Use the traffic light system: 0–3/10 train, 4–5/10 modify, 6+/10 stop. Sharp, worsening, or nerve-related pain requires professional assessment. Seek help early — small problems are easier to fix than chronic ones.</p>
+</div>
+
+<div class="exercise" onclick="openModal({
+  name:'Deload Weeks & Recovery Planning',
+  icon:'⬇️',
+  category:'Training Recovery',
+  impact:'High',
+  timeframe:'Every 4–6 weeks',
+  summary:'Planned deload weeks — reducing training volume by 40–50% while maintaining intensity — allow accumulated fatigue to clear, reveal hidden fitness gains, and prevent overuse injuries from progressing.',
+  benefits:[
+    'Allows accumulated fatigue to dissipate, revealing fitness gains that were previously masked',
+    'Permits connective tissue recovery that is suppressed during high-volume training blocks',
+    'Prevents overreaching from progressing to overtraining syndrome',
+    'Provides psychological recovery — reduces training monotony and motivation fatigue',
+    'Research shows athletes frequently achieve personal bests in the week following a structured deload'
+  ],
+  howto:[
+    'Plan a deload every 4–6 weeks of progressive training',
+    'Reduce volume by 40–50%: if you normally do 4 sets, do 2 sets; if you run 40km, run 20km',
+    'Maintain training intensity (weight, pace) — only reduce volume, not load',
+    'Use deload weeks for extra mobility work, technique refinement, or skill practice',
+    'Do not turn the deload into a complete rest week — maintaining some movement preserves neuromuscular patterns'
+  ],
+  science:'The fitness-fatigue model in exercise science states that training produces both fitness adaptations and fatigue. Fatigue decays faster than fitness, meaning after a deload period, net performance = fitness minus reduced fatigue = performance peak. This is the principle behind pre-competition tapering. The U.S. Physical Activity Guidelines (HHS/CDC) emphasise progressive overload as a principle of effective physical training, with recovery as an essential component. Source: HHS Physical Activity Guidelines for Americans (2nd edition); exercise science consensus.',
+  tip:'You do not get stronger during the hard training weeks — you get stronger during the recovery that follows. Deload weeks are not breaks from progress; they are when progress becomes visible.'
+})">
+    <div class="expand-arrow">&#9432;</div>
+    <div class="card-icon">⬇️</div>
+    <h3>Deload Weeks & Recovery Planning</h3>
+    <div class="tags"><span class="level">Recovery</span><span class="muscle">Every 4–6 weeks</span></div>
+    <p>Planned deloads (cut volume 40–50%, keep intensity) clear accumulated fatigue and allow fitness gains to emerge. Athletes consistently perform best in the week after a proper deload. Plan them in advance.</p>
+</div>
+
+</div>
+</div>
+
+</div><!-- /content -->
+
+<!-- SOURCE ATTRIBUTION FOOTER -->
+<div style="text-align:center;padding:30px 20px;font-size:12px;color:rgba(255,255,255,0.3);border-top:1px solid rgba(255,255,255,0.07);margin-top:40px;">
+    <p>Information on this page is sourced from the following government and public health authorities:</p>
+    <p>
+        <strong>CDC (Centers for Disease Control and Prevention)</strong> — cdc.gov/physical-activity-basics &nbsp;|&nbsp;
+        cdc.gov/sleep &nbsp;|&nbsp; cdc.gov/mental-health &nbsp;|&nbsp; cdc.gov/nutrition &nbsp;|&nbsp; cdc.gov/howrightnow<br>
+        <strong>CDC/NIOSH</strong> — cdc.gov/niosh (sleep, occupational health) &nbsp;|&nbsp;
+        <strong>SAMHSA</strong> — samhsa.gov &nbsp;|&nbsp;
+        <strong>U.S. HHS Physical Activity Guidelines for Americans (2nd edition, 2018)</strong> &nbsp;|&nbsp;
+        <strong>USDA Dietary Guidelines for Americans</strong>
+    </p>
+    <p>This website is for informational purposes only and does not constitute medical advice. Always consult a qualified healthcare provider for personal health guidance.</p>
+</div>
+
+<!-- ===================== CARD POPUP MODAL ===================== -->
+<div id="wellnessModal" class="modal-overlay" onclick="closeModalOutside(event)">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal()">&#10005;</button>
+        <div class="modal-header">
+            <div class="modal-icon-row">
+                <span class="modal-big-icon" id="modalIcon"></span>
+                <div>
+                    <div class="modal-category" id="modalCategory"></div>
+                    <h2 class="modal-title" id="modalTitle"></h2>
+                </div>
+            </div>
+            <div class="modal-meta-row">
+                <span class="modal-meta-chip impact-chip" id="modalImpact"></span>
+                <span class="modal-meta-chip time-chip" id="modalTime"></span>
+            </div>
+            <p class="modal-summary" id="modalSummary"></p>
+        </div>
+        <div class="modal-sections" id="modalSections"></div>
+    </div>
+</div>
+
+<!-- ===================== HABIT TRACKER MODAL ===================== -->
+<div id="trackerModal" class="modal-overlay" onclick="closeTrackerOutside(event)">
+    <div class="modal-box tracker-box">
+        <button class="modal-close" onclick="closeTracker()">&#10005;</button>
+        <h2 class="modal-title" style="margin-bottom:6px;">🔥 Habit Streak Tracker</h2>
+        <p style="color:rgba(255,255,255,0.4);font-size:13px;margin-bottom:22px;">Track your daily habits and build streaks. Data saved locally.</p>
+        <div id="trackerContent"></div>
+    </div>
+</div>
+
+<!-- ===================== WELLNESS SCORE MODAL ===================== -->
+<div id="scoreModal" class="modal-overlay" onclick="closeScoreOutside(event)">
+    <div class="modal-box score-box">
+        <button class="modal-close" onclick="closeScore()">&#10005;</button>
+        <h2 class="modal-title" style="margin-bottom:6px;">🧮 Wellness Score</h2>
+        <p style="color:rgba(255,255,255,0.4);font-size:13px;margin-bottom:22px;">Answer honestly to get your personalised wellness score.</p>
+        <div id="scoreContent"></div>
+    </div>
+</div>
+
+<!-- ===================== MOOD LOG MODAL ===================== -->
+<div id="moodModal" class="modal-overlay" onclick="closeMoodOutside(event)">
+    <div class="modal-box mood-box">
+        <button class="modal-close" onclick="closeMood()">&#10005;</button>
+        <h2 class="modal-title" style="margin-bottom:6px;">📊 Mood Journal</h2>
+        <p style="color:rgba(255,255,255,0.4);font-size:13px;margin-bottom:22px;">Log your daily mood and track patterns over time.</p>
+        <div id="moodContent"></div>
+    </div>
+</div>
+
+<!-- ===================== BREATHING MODAL ===================== -->
+<div id="breathModal" class="modal-overlay" onclick="closeBreathOutside(event)">
+    <div class="modal-box breath-box">
+        <button class="modal-close" onclick="closeBreath()">&#10005;</button>
+        <h2 class="modal-title" style="margin-bottom:6px;">🫁 Breathing Exercise</h2>
+        <p style="color:rgba(255,255,255,0.4);font-size:13px;margin-bottom:22px;">Choose a breathwork technique to practise now.</p>
+        <div id="breathContent"></div>
+    </div>
+</div>
+
+<script>
+function showTab(tabId, el) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    el.classList.add('active');
+}
+
+function searchCards(q) {
+    q = q.toLowerCase().trim();
+    document.querySelectorAll('.exercise').forEach(c => {
+        const match = !q || c.innerText.toLowerCase().includes(q);
+        c.style.opacity = match ? '1' : '0.15';
+        c.style.transform = match ? '' : 'scale(0.97)';
+    });
+}
+
+function openModal(d) {
+    document.getElementById('modalIcon').textContent = d.icon;
+    document.getElementById('modalCategory').textContent = d.category;
+    document.getElementById('modalTitle').textContent = d.name;
+    document.getElementById('modalSummary').textContent = d.summary;
+    const imp = document.getElementById('modalImpact');
+    imp.textContent = '⚡ ' + d.impact;
+    imp.className = 'modal-meta-chip ' + (d.impact.includes('Negative') ? 'impact-bad' : 'impact-chip');
+    document.getElementById('modalTime').textContent = '🕐 ' + d.timeframe;
+    const container = document.getElementById('modalSections');
+    container.innerHTML = '';
+    const sections = [
+        { icon:'✅', title: d.impact.includes('Negative') ? 'Why It\'s Harmful' : 'Key Benefits', content: d.benefits, type:'list' },
+        { icon:'🔬', title:'The Science & Sources', content: d.science, type:'text' },
+        { icon:'📋', title:'How To Apply It', content: d.howto, type:'list' },
+        { icon:'💡', title:'Key Insight', content: d.tip, type:'tip' }
+    ];
+    sections.forEach(sec => {
+        const div = document.createElement('div');
+        div.className = 'modal-section';
+        if (sec.type === 'tip') div.className += ' tip-section';
+        let html = `<div class="section-header"><span class="section-icon">${sec.icon}</span><h4 class="section-title">${sec.title}</h4></div>`;
+        if (sec.type === 'list') {
+            html += `<ul class="section-list">${sec.content.map(i => i.startsWith('N/A') ? `<li style="color:rgba(255,140,140,0.7)">${i}</li>` : `<li>${i}</li>`).join('')}</ul>`;
+        } else if (sec.type === 'tip') {
+            html += `<p class="section-tip">"${sec.content}"</p>`;
+        } else {
+            html += `<p class="section-text">${sec.content}</p>`;
+        }
+        div.innerHTML = html;
+        container.appendChild(div);
+    });
+    document.getElementById('wellnessModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+    document.getElementById('wellnessModal').classList.remove('active');
+    document.body.style.overflow = '';
+}
+function closeModalOutside(e) { if (e.target === document.getElementById('wellnessModal')) closeModal(); }
+
+// ─── Habit Tracker ───
+const defaultHabits = [
+    { id:'sleep', name:'7+ Hours Sleep 😴', streak:0, lastDone:null },
+    { id:'water', name:'Drink Enough Water 💧', streak:0, lastDone:null },
+    { id:'exercise', name:'Physical Activity 🏃', streak:0, lastDone:null },
+    { id:'sunlight', name:'Morning Sunlight ☀️', streak:0, lastDone:null },
+    { id:'noscreen', name:'No Screens 30min Before Bed 📵', streak:0, lastDone:null },
+    { id:'journal', name:'Journalling / Gratitude 📓', streak:0, lastDone:null },
+    { id:'social', name:'Connect with Someone 🤝', streak:0, lastDone:null },
+    { id:'breathe', name:'Stress Management / Breathing 🫁', streak:0, lastDone:null }
+];
+
+function getHabits() { return JSON.parse(localStorage.getItem('apexHabits') || JSON.stringify(defaultHabits)); }
+function saveHabits(h) { localStorage.setItem('apexHabits', JSON.stringify(h)); }
+
+function openHabitTracker() { renderTracker(); document.getElementById('trackerModal').classList.add('active'); document.body.style.overflow = 'hidden'; }
+function closeTracker() { document.getElementById('trackerModal').classList.remove('active'); document.body.style.overflow = ''; }
+function closeTrackerOutside(e) { if (e.target === document.getElementById('trackerModal')) closeTracker(); }
+
+function renderTracker() {
+    const habits = getHabits();
+    const today = new Date().toDateString();
+    let html = '<div class="tracker-grid">';
+    habits.forEach((h, i) => {
+        const doneToday = h.lastDone === today;
+        html += `<div class="tracker-row ${doneToday ? 'done' : ''}">
+            <div class="tracker-info"><div class="tracker-name">${h.name}</div><div class="tracker-streak">🔥 ${h.streak} day streak</div></div>
+            <button class="tracker-btn ${doneToday ? 'checked' : ''}" onclick="toggleHabit(${i})">${doneToday ? '✓' : '+'}</button>
+        </div>`;
+    });
+    html += '</div><button class="action-btn" style="margin-top:18px;" onclick="resetTracker()">🗑️ Reset All Streaks</button>';
+    document.getElementById('trackerContent').innerHTML = html;
+}
+
+function toggleHabit(i) {
+    const habits = getHabits();
+    const today = new Date().toDateString();
+    const yesterday = new Date(Date.now() - 86400000).toDateString();
+    const h = habits[i];
+    if (h.lastDone === today) { h.lastDone = null; h.streak = Math.max(0, h.streak - 1); }
+    else { h.streak = (h.lastDone === yesterday) ? h.streak + 1 : 1; h.lastDone = today; }
+    saveHabits(habits);
+    renderTracker();
+}
+
+function resetTracker() { saveHabits(defaultHabits.map(h => ({ ...h, streak:0, lastDone:null }))); renderTracker(); }
+
+// ─── Wellness Score ───
+const scoreQuestions = [
+    { q:'How many hours of sleep do you get on average per night?', options:['Under 5 hours','5–6 hours','6–7 hours','7–8 hours','8–9+ hours'], scores:[0,1,2,3,4] },
+    { q:'How consistent is your sleep and wake schedule?', options:['Very inconsistent','Somewhat inconsistent','Fairly consistent','Very consistent every day'], scores:[0,1,2,3] },
+    { q:'How many days per week do you do at least 30 minutes of moderate activity?', options:['0 days','1 day','2–3 days','4–5 days','6–7 days'], scores:[0,1,2,3,4] },
+    { q:'How would you rate your daily stress levels?', options:['Very high — overwhelming','High — difficult to manage','Moderate — manageable','Low — mostly calm'], scores:[0,1,2,3] },
+    { q:'How much water do you drink daily?', options:['Under 1 litre','1–1.5 litres','1.5–2.5 litres','2.5+ litres'], scores:[0,1,2,3] },
+    { q:'Do you turn off screens at least 30 minutes before bed?', options:['Never','Rarely','Sometimes','Most nights','Every night'], scores:[0,1,2,3,4] },
+    { q:'How would you rate your diet quality overall?', options:['Very poor — mostly processed food','Poor','Average','Good — mostly whole foods','Excellent'], scores:[0,1,2,3,4] },
+    { q:'How often do you feel mentally well and positive?', options:['Rarely','Sometimes','Often','Most of the time'], scores:[0,1,2,3] },
+    { q:'Do you have regular meaningful social connection?', options:['Very isolated','Occasionally see people','Regularly social','Strong, supportive network'], scores:[0,1,2,3] },
+    { q:'Do you take breaks from news and social media daily?', options:['Never','Rarely','Sometimes','Often','Always'], scores:[0,1,2,3,4] }
+];
+
+let scoreState = { current:0, total:0 };
+
+function openWellnessScore() { scoreState = { current:0, total:0 }; renderScore(); document.getElementById('scoreModal').classList.add('active'); document.body.style.overflow = 'hidden'; }
+function closeScore() { document.getElementById('scoreModal').classList.remove('active'); document.body.style.overflow = ''; }
+function closeScoreOutside(e) { if (e.target === document.getElementById('scoreModal')) closeScore(); }
+
+function renderScore() {
+    if (scoreState.current >= scoreQuestions.length) { renderScoreResult(); return; }
+    const q = scoreQuestions[scoreState.current];
+    const pct = Math.round((scoreState.current / scoreQuestions.length) * 100);
+    document.getElementById('scoreContent').innerHTML = `
+        <div class="quiz-header"><span class="quiz-counter">Question ${scoreState.current+1} / ${scoreQuestions.length}</span><span class="quiz-score-live">Score: ${scoreState.total}</span></div>
+        <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+        <div class="quiz-question">${q.q}</div>
+        <div class="quiz-options">${q.options.map((o,i) => `<button class="quiz-opt" onclick="answerScore(${i})">${o}</button>`).join('')}</div>`;
+}
+
+function answerScore(i) {
+    scoreState.total += scoreQuestions[scoreState.current].scores[i];
+    scoreState.current++;
+    renderScore();
+}
+
+function renderScoreResult() {
+    const maxScore = scoreQuestions.reduce((a,q) => a + Math.max(...q.scores), 0);
+    const pct = Math.round((scoreState.total / maxScore) * 100);
+    let grade, emoji, colour, advice;
+    if (pct >= 85) { grade='Excellent Wellness Habits'; emoji='🏆'; colour='#48eca5'; advice='You are following most of the CDC-recommended wellness guidelines. Focus on maintaining consistency and addressing any remaining gaps.'; }
+    else if (pct >= 70) { grade='Good Wellness Foundation'; emoji='⭐'; colour='#4a86e8'; advice='Strong foundation. Identify your lowest 2–3 scoring areas. Sleep consistency and daily physical activity tend to have the highest leverage on everything else.'; }
+    else if (pct >= 50) { grade='Developing Wellness Habits'; emoji='📈'; colour='#edbd74'; advice='You have a base to build from. The CDC recommends prioritising sleep (7+ hours), physical activity (150 min/week), and daily stress management first — these have the broadest positive impact.'; }
+    else if (pct >= 30) { grade='Needs Attention'; emoji='🔧'; colour='#ff9966'; advice='Start with one CDC-recommended habit: consistent sleep timing and a 30-minute daily walk are the highest-leverage starting points. Build from there.'; }
+    else { grade='Starting Point'; emoji='🌱'; colour='#ff4d6d'; advice='Every journey starts somewhere. The CDC is clear: even a 10-minute walk daily and aiming for 7 hours of sleep are enough to begin improving your health. Pick one habit and start today.'; }
+
+    document.getElementById('scoreContent').innerHTML = `
+        <div class="quiz-result">
+            <div class="result-emoji">${emoji}</div>
+            <div class="result-score" style="color:${colour}">${pct}%</div>
+            <div class="result-grade">${grade}</div>
+            <div class="result-bar-wrap"><div class="result-bar" style="width:${pct}%;background:${colour}"></div></div>
+            <p style="margin-top:20px;font-size:14px;color:rgba(255,255,255,0.7);line-height:1.7;text-align:left;background:rgba(255,255,255,0.04);padding:16px;border-radius:12px;border-left:3px solid ${colour}">${advice}</p>
+            <button class="action-btn" style="margin-top:16px;width:100%" onclick="openWellnessScore()">🔄 Retake Assessment</button>
+        </div>`;
+}
+
+// ─── Mood Journal ───
+const moodEmojis = ['😔','😕','😐','🙂','😊','😄'];
+const moodLabels = ['Very Low','Low','Neutral','Good','Great','Excellent'];
+
+function openMoodLog() { renderMood(); document.getElementById('moodModal').classList.add('active'); document.body.style.overflow = 'hidden'; }
+function closeMood() { document.getElementById('moodModal').classList.remove('active'); document.body.style.overflow = ''; }
+function closeMoodOutside(e) { if (e.target === document.getElementById('moodModal')) closeMood(); }
+function getMoodLog() { return JSON.parse(localStorage.getItem('apexMoodLog') || '[]'); }
+function saveMoodLog(l) { localStorage.setItem('apexMoodLog', JSON.stringify(l.slice(-30))); }
+
+function renderMood() {
+    const log = getMoodLog();
+    const today = new Date().toDateString();
+    const todayEntry = log.find(e => e.date === today);
+    let html = `<div class="mood-picker-label">How are you feeling today?</div><div class="mood-picker">${moodEmojis.map((e,i) => `<div class="mood-option ${todayEntry && todayEntry.score === i ? 'selected' : ''}" onclick="logMood(${i})"><span class="mood-emoji">${e}</span><span class="mood-label">${moodLabels[i]}</span></div>`).join('')}</div>`;
+    if (log.length > 0) {
+        html += `<div class="mood-history-title">Recent 7 Days</div><div class="mood-bars">`;
+        log.slice(-7).forEach(entry => {
+            const d = new Date(entry.date);
+            const dayName = d.toLocaleDateString('en-GB', { weekday:'short' });
+            const h = ((entry.score / 5) * 100);
+            const c = ['#ff4d6d','#ff9966','#edbd74','#4a86e8','#48eca5','#00ffcc'][entry.score];
+            html += `<div class="mood-bar-wrap"><div class="mood-bar-track"><div class="mood-bar-fill" style="height:${h}%;background:${c}"></div></div><span class="mood-bar-emoji">${moodEmojis[entry.score]}</span><span class="mood-bar-day">${dayName}</span></div>`;
+        });
+        html += `</div>`;
+        const avg = (log.slice(-7).reduce((a,e) => a + e.score, 0) / Math.min(log.length, 7)).toFixed(1);
+        html += `<div class="mood-avg">7-day average: ${moodEmojis[Math.round(avg)]} ${moodLabels[Math.round(avg)]}</div>`;
+    }
+    html += `<button class="action-btn danger-btn" style="margin-top:14px;" onclick="clearMoodLog()">🗑️ Clear Log</button>`;
+    document.getElementById('moodContent').innerHTML = html;
+}
+
+function logMood(score) {
+    const log = getMoodLog();
+    const today = new Date().toDateString();
+    const idx = log.findIndex(e => e.date === today);
+    if (idx >= 0) log[idx].score = score; else log.push({ date: today, score });
+    saveMoodLog(log);
+    renderMood();
+}
+
+function clearMoodLog() { localStorage.removeItem('apexMoodLog'); renderMood(); }
+
+// ─── Breathing Exercise ───
+let breathTimer = null;
+let breathPhase = 0;
+let breathCount = 0;
+let selectedTech = 0;
+
+const breathTechniques = [
+    { name:'Diaphragmatic Breathing', desc:'CDC-recommended deep breathing for stress relief', phases:['Breathe in slowly through nose...','Hold gently...','Breathe out slowly through mouth...'], durations:[4000,2000,6000], rounds:5, colour:'#48eca5' },
+    { name:'Box Breathing', desc:'Equal count breathing for calm and focus', phases:['Inhale (4)','Hold (4)','Exhale (4)','Hold (4)'], durations:[4000,4000,4000,4000], rounds:4, colour:'#4a86e8' },
+    { name:'4-7-8 Breathing', desc:'Relaxation technique for sleep preparation', phases:['Inhale (4)','Hold (7)','Exhale (8)'], durations:[4000,7000,8000], rounds:4, colour:'#c084fc' }
+];
+
+function openBreathing() { renderBreath(); document.getElementById('breathModal').classList.add('active'); document.body.style.overflow = 'hidden'; }
+function closeBreath() { stopBreath(); document.getElementById('breathModal').classList.remove('active'); document.body.style.overflow = ''; }
+function closeBreathOutside(e) { if (e.target === document.getElementById('breathModal')) closeBreath(); }
+
+function renderBreath() {
+    let html = '<div class="breath-tech-select">';
+    breathTechniques.forEach((t, i) => { html += `<button class="breath-tech-btn ${selectedTech===i?'active':''}" onclick="selectTech(${i})">${t.name}</button>`; });
+    html += `</div>`;
+    const t = breathTechniques[selectedTech];
+    html += `<p style="color:rgba(255,255,255,0.5);font-size:13px;margin-bottom:24px;">${t.desc}</p>`;
+    html += `<div class="breath-circle-wrap"><div class="breath-circle" id="breathCircle" style="border-color:${t.colour}"><div class="breath-instruction" id="breathInstruction">Press Start</div><div class="breath-count" id="breathCount"></div></div></div>`;
+    html += `<div style="display:flex;gap:12px;margin-top:24px;"><button class="action-btn" style="flex:1" onclick="startBreath()">▶ Start</button><button class="action-btn" style="flex:1;background:rgba(255,77,109,0.15);border:1px solid rgba(255,77,109,0.3);color:#ff4d6d" onclick="stopBreath()">■ Stop</button></div>`;
+    document.getElementById('breathContent').innerHTML = html;
+}
+
+function selectTech(i) { stopBreath(); selectedTech = i; renderBreath(); }
+
+function startBreath() {
+    stopBreath();
+    breathPhase = 0;
+    breathCount = 0;
+    runBreathPhase();
+}
+
+function runBreathPhase() {
+    const t = breathTechniques[selectedTech];
+    const circle = document.getElementById('breathCircle');
+    const instruction = document.getElementById('breathInstruction');
+    const countEl = document.getElementById('breathCount');
+    if (!circle) return;
+    const phase = t.phases[breathPhase % t.phases.length];
+    const dur = t.durations[breathPhase % t.phases.length];
+    instruction.textContent = phase;
+    if (breathPhase % t.phases.length === 0 && breathPhase > 0) breathCount++;
+    countEl.textContent = breathCount > 0 ? `Round ${breathCount} / ${t.rounds}` : '';
+    if (phase.toLowerCase().includes('inhale') || phase.toLowerCase().includes('breathe in')) {
+        circle.style.transform = 'scale(1.35)';
+        circle.style.transition = `transform ${dur}ms ease-in`;
+    } else if (phase.toLowerCase().includes('exhale') || phase.toLowerCase().includes('breathe out')) {
+        circle.style.transform = 'scale(1)';
+        circle.style.transition = `transform ${dur}ms ease-out`;
+    }
+    breathTimer = setTimeout(() => {
+        breathPhase++;
+        if (breathCount >= t.rounds && breathPhase >= t.rounds * t.phases.length) {
+            if (instruction) { instruction.textContent = '✅ Complete'; countEl.textContent = 'Well done!'; circle.style.transform = 'scale(1)'; }
+            return;
+        }
+        runBreathPhase();
+    }, dur);
+}
+
+function stopBreath() {
+    if (breathTimer) clearTimeout(breathTimer);
+    breathTimer = null;
+    const circle = document.getElementById('breathCircle');
+    if (circle) { circle.style.transform = 'scale(1)'; circle.style.transition = 'transform 400ms ease'; }
+    const instruction = document.getElementById('breathInstruction');
+    if (instruction) instruction.textContent = 'Press Start';
+    const countEl = document.getElementById('breathCount');
+    if (countEl) countEl.textContent = '';
+}
+</script>
+
+</body>
+</html>

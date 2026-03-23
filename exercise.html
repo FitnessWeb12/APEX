@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Exercise Anatomy</title>
+<link rel="stylesheet" href="exercise.css">
+<style>
+
+.video-upload-zone {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    min-height: 180px;
+    transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
+}
+
+
+.video-drop-placeholder {
+    background: rgba(255,255,255,0.02);
+    border: 2px dashed rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 36px 20px;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: pointer;
+    position: relative;
+}
+
+.video-drop-placeholder:hover,
+.video-drop-placeholder.drag-over {
+    border-color: rgba(0,255,204,0.5);
+    background: rgba(0,255,204,0.05);
+    box-shadow: 0 0 30px rgba(0,255,204,0.08), inset 0 0 30px rgba(0,255,204,0.03);
+}
+
+.video-drop-placeholder.drag-over {
+    border-style: solid;
+    transform: scale(1.01);
+}
+
+.video-play-icon {
+    width: 52px; height: 52px;
+    background: linear-gradient(135deg, rgba(74,134,232,0.2), rgba(0,255,204,0.15));
+    border: 1px solid rgba(0,255,204,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin: 0 auto 14px;
+    color: #00ffcc;
+    transition: all 0.3s;
+}
+
+.video-drop-placeholder:hover .video-play-icon {
+    background: linear-gradient(135deg, rgba(74,134,232,0.35), rgba(0,255,204,0.25));
+    box-shadow: 0 0 20px rgba(0,255,204,0.3);
+    transform: scale(1.1);
+}
+
+.video-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.5);
+    margin: 0 0 6px;
+    pointer-events: none;
+}
+
+.video-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+    margin: 0 0 16px;
+    pointer-events: none;
+}
+
+.video-upload-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(74,134,232,0.12);
+    border: 1px solid rgba(74,134,232,0.25);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(74,134,232,0.9);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: all 0.25s;
+    pointer-events: none;
+}
+
+.video-drop-placeholder:hover .video-upload-hint {
+    background: rgba(0,255,204,0.12);
+    border-color: rgba(0,255,204,0.3);
+    color: #00ffcc;
+}
+
+
+#videoFileInput {
+    display: none;
+}
+
+
+.video-player-wrap {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #000;
+    border: 1px solid rgba(0,255,204,0.2);
+    box-shadow: 0 0 30px rgba(0,255,204,0.08);
+}
+
+.video-player-wrap video {
+    width: 100%;
+    display: block;
+    max-height: 300px;
+    object-fit: contain;
+    background: #000;
+}
+
+.video-player-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: rgba(0,0,0,0.4);
+    border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.video-filename {
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
+}
+
+.video-change-btn {
+    background: rgba(255,77,109,0.1);
+    border: 1px solid rgba(255,77,109,0.25);
+    border-radius: 8px;
+    color: #ff4d6d;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 12px;
+    cursor: pointer;
+    transition: all 0.25s;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
+
+.video-change-btn:hover {
+    background: rgba(255,77,109,0.22);
+    border-color: #ff4d6d;
+    transform: translateY(-1px);
+}
+
+
+.video-upload-progress {
+    display: none;
+    padding: 28px 20px;
+    text-align: center;
+}
+
+.upload-spinner {
+    width: 40px; height: 40px;
+    border: 3px solid rgba(255,255,255,0.08);
+    border-top-color: #00ffcc;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 14px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.upload-progress-text {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+}
+
+
+.video-saved-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(0,200,83,0.12);
+    border: 1px solid rgba(0,200,83,0.3);
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #69f0ae;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+
+.video-size-warning {
+    background: rgba(255,152,0,0.1);
+    border: 1px solid rgba(255,152,0,0.3);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: rgba(255,200,100,0.85);
+    margin-top: 10px;
+    display: none;
+    line-height: 1.5;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">
+        <a href="index.html">APEX</a>
+    </div>
+
+    <div class="nav-right">
+        <form class="search-bar">
+            <input type="text" placeholder="Search" id="searchInput" oninput="searchExercises(this.value)">
+        </form>
+
+        <div class="divider"></div>
+
+        <ul class="nav-links">
+            <li class="join-now"><a href="Login.html">Join Now</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="top-tabs">
+    <span class="active" onclick="showMainTab('muscle', this)">Muscle Core</span>
+    <span onclick="showMainTab('sports', this)">Sports Core</span>
+    <span onclick="openQuiz()">🧠 Fitness Quiz</span>
+    <span onclick="openWorkoutBuilder()">🏗️ Workout Builder</span>
+</div>
+
+<h1 class="title">EXERCISE <span>ANATOMY</span></h1>
+
+<div id="muscle" class="main-section active">
+
+<div class="exercise-tabs">
+    <button onclick="showTab('bodyweight', this)" class="tab-btn active">Bodyweight</button>
+    <button onclick="showTab('dumbbell', this)" class="tab-btn">Dumbbell</button>
+    <button onclick="showTab('barbell', this)" class="tab-btn">Barbell</button>
+    <button onclick="showTab('kettlebell', this)" class="tab-btn">Kettlebell</button>
+</div>
+
+<div class="content">
+
+<!-- ================= BODYWEIGHT ================= -->
+<div id="bodyweight" class="tab-content active">
+<h2>Pectorals (Chest)</h2>
+
+<div class="exercise-grid">
+
+<!-- 1 -->
+<div class="exercise" onclick="openModal('Push-Up','Beginner','Chest','3 sets × 10–15 reps<br>Rest: 60 sec between sets<br><br><b>Progression:</b> Once you can do 3×15 comfortably, add a set or slow the tempo.','3','10–15','60')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Push-Up</h3>
+<div class="tags"><span class="level">Beginner</span><span class="muscle">Chest</span></div>
+<ol>
+<li>Start in a high plank with hands slightly wider than shoulders.</li>
+<li>Keep your body straight and core tight.</li>
+<li>Lower chest slowly toward the ground.</li>
+<li>Push back up with control.</li>
+</ol>
+</div>
+
+<!-- 2 -->
+<div class="exercise" onclick="openModal('Incline Push-Up','Beginner','Chest','3 sets × 12–15 reps<br>Rest: 60 sec between sets<br><br><b>Tip:</b> Use a wall for easiest variation, then progress to a bench.','3','12–15','60')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Incline Push-Up</h3>
+<div class="tags"><span class="level">Beginner</span><span class="muscle">Chest</span></div>
+<ol>
+<li>Place hands on an elevated surface.</li>
+<li>Lower chest toward the surface slowly.</li>
+<li>Push back up maintaining posture.</li>
+</ol>
+</div>
+
+<!-- 3 -->
+<div class="exercise" onclick="openModal('Decline Push-Up','Intermediate','Upper Chest','3 sets × 8–12 reps<br>Rest: 75 sec between sets<br><br><b>Tip:</b> The higher the feet, the more upper chest activation.','3','8–12','75')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Decline Push-Up</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Upper Chest</span></div>
+<ol>
+<li>Place feet on a bench.</li>
+<li>Lower chest toward the floor.</li>
+<li>Push upward steadily.</li>
+</ol>
+</div>
+
+<!-- 4 -->
+<div class="exercise" onclick="openModal('Wide Push-Up','Intermediate','Chest','3 sets × 10–12 reps<br>Rest: 60 sec between sets<br><br><b>Tip:</b> Wide grip increases stretch on the pecs for greater chest activation.','3','10–12','60')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Wide Push-Up</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Chest</span></div>
+<ol>
+<li>Place hands wider than shoulders.</li>
+<li>Lower body slowly.</li>
+<li>Push upward squeezing chest.</li>
+</ol>
+</div>
+
+<!-- 5 -->
+<div class="exercise" onclick="openModal('Diamond Push-Up','Advanced','Inner Chest / Triceps','4 sets × 6–10 reps<br>Rest: 90 sec between sets<br><br><b>Tip:</b> Keep elbows tracking back, not flaring out.','4','6–10','90')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Diamond Push-Up</h3>
+<div class="tags"><span class="level">Advanced</span><span class="muscle">Inner Chest</span></div>
+<ol>
+<li>Place hands close forming diamond shape.</li>
+<li>Lower with elbows tucked.</li>
+<li>Push up focusing on triceps.</li>
+</ol>
+</div>
+
+<!-- 6 -->
+<div class="exercise" onclick="openModal('Archer Push-Up','Advanced','Chest','3 sets × 5–8 reps each side<br>Rest: 90 sec between sets<br><br><b>Tip:</b> Work up slowly — requires significant unilateral strength.','3','5–8 each side','90')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Archer Push-Up</h3>
+<div class="tags"><span class="level">Advanced</span><span class="muscle">Chest</span></div>
+<ol>
+<li>Extend one arm outward.</li>
+<li>Lower toward one side.</li>
+<li>Push up and alternate.</li>
+</ol>
+</div>
+
+<!-- 7 -->
+<div class="exercise" onclick="openModal('Explosive Push-Up','Advanced','Chest / Power','4 sets × 5–8 reps<br>Rest: 2 min between sets<br><br><b>Tip:</b> Focus on maximum force production, not high volume.','4','5–8','120')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Explosive Push-Up</h3>
+<div class="tags"><span class="level">Advanced</span><span class="muscle">Chest</span></div>
+<ol>
+<li>Lower normally.</li>
+<li>Push explosively upward.</li>
+<li>Land softly.</li>
+</ol>
+</div>
+
+<!-- 8 -->
+<div class="exercise" onclick="openModal('Clap Push-Up','Advanced','Chest / Power','3 sets × 5–8 reps<br>Rest: 2 min between sets<br><br><b>Warning:</b> Master explosive push-ups before attempting this variation.','3','5–8','120')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Clap Push-Up</h3>
+<div class="tags"><span class="level">Advanced</span><span class="muscle">Chest</span></div>
+<ol>
+<li>Perform explosive push-up.</li>
+<li>Clap mid-air.</li>
+<li>Land and repeat.</li>
+</ol>
+</div>
+
+<!-- 9 -->
+<div class="exercise" onclick="openModal('Spiderman Push-Up','Intermediate','Chest / Core','3 sets × 8–10 reps each side<br>Rest: 75 sec between sets<br><br><b>Tip:</b> Bring your knee as close to your elbow as possible at the bottom.','3','8–10 each side','75')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Spiderman Push-Up</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Chest</span></div>
+<ol>
+<li>Bring knee to elbow while lowering.</li>
+<li>Return to plank.</li>
+<li>Alternate sides.</li>
+</ol>
+</div>
+
+<!-- 10 -->
+<div class="exercise" onclick="openModal('Pseudo Planche Push-Up','Advanced','Chest / Shoulders','3 sets × 5–8 reps<br>Rest: 2 min between sets<br><br><b>Tip:</b> Lean as far forward as possible to maximise difficulty.','3','5–8','120')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Pseudo Planche Push-Up</h3>
+<div class="tags"><span class="level">Advanced</span><span class="muscle">Chest</span></div>
+<ol>
+<li>Lean body forward.</li>
+<li>Lower slowly.</li>
+<li>Push back up.</li>
+</ol>
+</div>
+
+<!-- 11 -->
+<div class="exercise" onclick="openModal('Decline Wide Push-Up','Advanced','Upper Chest','3 sets × 8–10 reps<br>Rest: 90 sec between sets<br><br><b>Tip:</b> Combines incline and wide grip benefits for full upper chest stretch.','3','8–10','90')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Decline Wide Push-Up</h3>
+<div class="tags"><span class="level">Advanced</span><span class="muscle">Upper Chest</span></div>
+<ol>
+<li>Feet elevated and hands wide.</li>
+<li>Lower chest.</li>
+<li>Push upward.</li>
+</ol>
+</div>
+
+<!-- 12 -->
+<div class="exercise" onclick="openModal('Hindu Push-Up','Intermediate','Chest / Shoulders / Core','3 sets × 8–12 reps<br>Rest: 75 sec between sets<br><br><b>Tip:</b> Keep movement fluid and controlled through the full arc.','3','8–12','75')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Hindu Push-Up</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Chest</span></div>
+<ol>
+<li>Start in downward dog.</li>
+<li>Swoop chest forward.</li>
+<li>Return to start.</li>
+</ol>
+</div>
+
+<!-- 13 -->
+<div class="exercise" onclick="openModal('Typewriter Push-Up','Advanced','Chest','3 sets × 4–6 reps each side<br>Rest: 90 sec between sets<br><br><b>Tip:</b> Stay at the bottom position when shifting side to side.','3','4–6 each side','90')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Typewriter Push-Up</h3>
+<div class="tags"><span class="level">Advanced</span><span class="muscle">Chest</span></div>
+<ol>
+<li>Lower into wide push-up.</li>
+<li>Move side to side.</li>
+<li>Push up.</li>
+</ol>
+</div>
+
+<!-- 14 -->
+<div class="exercise" onclick="openModal('One Arm Push-Up','Advanced','Chest / Core','3 sets × 3–6 reps each side<br>Rest: 2 min between sets<br><br><b>Tip:</b> Widen foot stance for extra stability when learning.','3','3–6 each side','120')">
+<div class="expand-arrow">&#9432;</div>
+<h3>One Arm Push-Up</h3>
+<div class="tags"><span class="level">Advanced</span><span class="muscle">Chest</span></div>
+<ol>
+<li>Place one hand behind back.</li>
+<li>Lower slowly.</li>
+<li>Push upward.</li>
+</ol>
+</div>
+
+<!-- 15 -->
+<div class="exercise" onclick="openModal('Wall Push-Up','Beginner','Chest','3 sets × 15–20 reps<br>Rest: 45 sec between sets<br><br><b>Tip:</b> Great for beginners or as a warm-up. Stand further away to increase difficulty.','3','15–20','45')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Wall Push-Up</h3>
+<div class="tags"><span class="level">Beginner</span><span class="muscle">Chest</span></div>
+<ol>
+<li>Stand facing wall.</li>
+<li>Lower body toward it.</li>
+<li>Push back.</li>
+</ol>
+</div>
+
+</div>
+</div>
+
+<div id="dumbbell" class="tab-content">
+<h2>Dumbbell Exercises</h2>
+<div class="exercise-grid">
+
+<div class="exercise" onclick="openModal('Dumbbell Bench Press','Beginner','Chest','3–4 sets × 8–12 reps<br>Rest: 90 sec between sets<br><br><b>Tip:</b> Lower the dumbbells until they are level with your chest for full range of motion.','3–4','8–12','90')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Dumbbell Bench Press</h3>
+<div class="tags"><span class="level">Beginner</span><span class="muscle">Chest</span></div>
+<ol>
+<li>Lie flat on a bench holding dumbbells at chest level.</li>
+<li>Keep feet planted firmly on the ground.</li>
+<li>Press the dumbbells upward until arms are fully extended.</li>
+<li>Lower slowly back to chest level.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Dumbbell Fly','Beginner','Chest','3 sets × 10–12 reps<br>Rest: 75 sec between sets<br><br><b>Tip:</b> This is an isolation move — keep weight moderate and focus on the stretch.','3','10–12','75')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Dumbbell Fly</h3>
+<div class="tags"><span class="level">Beginner</span><span class="muscle">Chest</span></div>
+<ol>
+<li>Lie on a bench with dumbbells extended above your chest.</li>
+<li>Slightly bend your elbows.</li>
+<li>Lower arms out wide in an arc.</li>
+<li>Bring them back together squeezing chest.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Incline Dumbbell Press','Intermediate','Upper Chest','3–4 sets × 8–12 reps<br>Rest: 90 sec between sets<br><br><b>Tip:</b> Set bench between 30–45° — too steep shifts load to shoulders.','3–4','8–12','90')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Incline Dumbbell Press</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Upper Chest</span></div>
+<ol>
+<li>Set bench to an incline angle.</li>
+<li>Hold dumbbells at shoulder height.</li>
+<li>Press upward until arms are straight.</li>
+<li>Lower slowly back down.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Decline Dumbbell Press','Intermediate','Lower Chest','3 sets × 8–12 reps<br>Rest: 90 sec between sets<br><br><b>Tip:</b> Targets the lower pec fibres — great for a complete chest workout.','3','8–12','90')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Decline Dumbbell Press</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Lower Chest</span></div>
+<ol>
+<li>Lie on a decline bench holding dumbbells.</li>
+<li>Keep elbows at a 45° angle.</li>
+<li>Press weights upward.</li>
+<li>Lower slowly to starting position.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Squeeze Press','Intermediate','Inner Chest','3 sets × 10–12 reps<br>Rest: 60 sec between sets<br><br><b>Tip:</b> The constant squeeze creates peak contraction — keep weight lighter.','3','10–12','60')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Squeeze Press</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Inner Chest</span></div>
+<ol>
+<li>Hold dumbbells together at chest level.</li>
+<li>Press upward while squeezing them together.</li>
+<li>Keep tension throughout the movement.</li>
+<li>Lower slowly while maintaining squeeze.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Floor Press','Beginner','Chest / Triceps','3 sets × 10–12 reps<br>Rest: 75 sec between sets<br><br><b>Tip:</b> Shorter range of motion than bench press — safer for shoulders.','3','10–12','75')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Floor Press</h3>
+<div class="tags"><span class="level">Beginner</span><span class="muscle">Chest</span></div>
+<ol>
+<li>Lie on the floor with dumbbells at chest level.</li>
+<li>Press upward until arms are extended.</li>
+<li>Lower until elbows touch the floor.</li>
+<li>Repeat with control.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Single Arm Press','Intermediate','Chest / Core','3 sets × 10 reps each side<br>Rest: 75 sec between sets<br><br><b>Tip:</b> The anti-rotation demand makes this excellent for core stability too.','3','10 each side','75')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Single Arm Press</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Chest</span></div>
+<ol>
+<li>Hold one dumbbell while lying on a bench.</li>
+<li>Press it upward while stabilizing your core.</li>
+<li>Lower slowly.</li>
+<li>Switch arms after completing reps.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Alternating Press','Intermediate','Chest','3 sets × 10–12 reps each side<br>Rest: 90 sec between sets<br><br><b>Tip:</b> Keep the non-pressing arm at chest level — never let it hang.','3','10–12 each side','90')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Alternating Press</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Chest</span></div>
+<ol>
+<li>Press one dumbbell up while the other stays down.</li>
+<li>Lower it while pressing the opposite side.</li>
+<li>Maintain control and balance.</li>
+<li>Continue alternating sides.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Chest Pullover','Intermediate','Chest / Lats','3 sets × 10–12 reps<br>Rest: 75 sec between sets<br><br><b>Tip:</b> Keep a slight bend in elbows throughout — never lock them straight.','3','10–12','75')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Chest Pullover</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Chest</span></div>
+<ol>
+<li>Hold one dumbbell with both hands above chest.</li>
+<li>Lower it behind your head.</li>
+<li>Stretch chest and lats.</li>
+<li>Bring it back over your chest.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Arnold Press','Intermediate','Shoulders','3–4 sets × 10–12 reps<br>Rest: 90 sec between sets<br><br><b>Tip:</b> Named after Arnold Schwarzenegger — the rotation hits all three shoulder heads.','3–4','10–12','90')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Arnold Press</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Shoulders</span></div>
+<ol>
+<li>Start with dumbbells in front of your face.</li>
+<li>Rotate palms outward while pressing up.</li>
+<li>Fully extend arms overhead.</li>
+<li>Reverse the motion slowly.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Hex Press','Intermediate','Inner Chest','3 sets × 10–12 reps<br>Rest: 75 sec between sets<br><br><b>Tip:</b> Lighter weight and constant squeeze — great finisher for inner chest.','3','10–12','75')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Hex Press</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Inner Chest</span></div>
+<ol>
+<li>Hold dumbbells pressed together.</li>
+<li>Press upward keeping them touching.</li>
+<li>Maintain constant tension.</li>
+<li>Lower slowly.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Tempo Press','Advanced','Chest','4 sets × 6–8 reps<br>Rest: 2 min between sets<br><br><b>Tip:</b> Use 3-1-1 tempo (3 sec down, 1 sec pause, 1 sec up). Reduce weight by ~30%.','4','6–8','120')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Tempo Press</h3>
+<div class="tags"><span class="level">Advanced</span><span class="muscle">Chest</span></div>
+<ol>
+<li>Press weights upward normally.</li>
+<li>Lower very slowly (3–5 seconds).</li>
+<li>Maintain control throughout.</li>
+<li>Repeat with strict form.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Neutral Grip Press','Beginner','Chest / Shoulders','3 sets × 10–12 reps<br>Rest: 75 sec between sets<br><br><b>Tip:</b> Easier on the shoulder joint — ideal for those with shoulder discomfort.','3','10–12','75')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Neutral Grip Press</h3>
+<div class="tags"><span class="level">Beginner</span><span class="muscle">Chest</span></div>
+<ol>
+<li>Hold dumbbells with palms facing each other.</li>
+<li>Press upward.</li>
+<li>Keep elbows tucked.</li>
+<li>Lower slowly.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Incline Fly','Intermediate','Upper Chest','3 sets × 10–12 reps<br>Rest: 75 sec between sets<br><br><b>Tip:</b> Use a lighter weight than your press — focus on chest stretch at the bottom.','3','10–12','75')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Incline Fly</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Upper Chest</span></div>
+<ol>
+<li>Set bench to incline.</li>
+<li>Lower dumbbells wide.</li>
+<li>Keep slight bend in elbows.</li>
+<li>Bring them together at top.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Decline Fly','Intermediate','Lower Chest','3 sets × 10–12 reps<br>Rest: 75 sec between sets<br><br><b>Tip:</b> Targets the often neglected lower pec — include in chest day for complete development.','3','10–12','75')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Decline Fly</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Lower Chest</span></div>
+<ol>
+<li>Lie on decline bench.</li>
+<li>Lower arms wide slowly.</li>
+<li>Stretch chest fully.</li>
+<li>Bring weights together.</li>
+</ol>
+</div>
+
+</div>
+</div>
+
+<div id="barbell" class="tab-content">
+<h2>Barbell Exercises</h2>
+<div class="exercise-grid">
+
+<div class="exercise" onclick="openModal('Barbell Bench Press','Beginner','Chest','4 sets × 5–8 reps (strength) or 3 sets × 8–12 reps (hypertrophy)<br>Rest: 2–3 min between sets<br><br><b>Tip:</b> The gold standard chest exercise. Arch your back slightly and retract shoulder blades.','3–4','5–12','120')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Barbell Bench Press</h3>
+<div class="tags"><span class="level">Beginner</span><span class="muscle">Chest</span></div>
+<ol>
+<li>Lie on a bench and grip the bar slightly wider than shoulders.</li>
+<li>Unrack and lower the bar to your chest.</li>
+<li>Keep elbows at 45°.</li>
+<li>Press back up powerfully.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Incline Bench Press','Intermediate','Upper Chest','3–4 sets × 8–12 reps<br>Rest: 90 sec between sets<br><br><b>Tip:</b> Best angle is 30–45°. Steeper angles recruit more anterior deltoid than chest.','3–4','8–12','90')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Incline Bench Press</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Upper Chest</span></div>
+<ol>
+<li>Set bench to incline.</li>
+<li>Lower bar to upper chest.</li>
+<li>Press upward until arms extend.</li>
+<li>Control the descent.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Decline Bench Press','Intermediate','Lower Chest','3 sets × 8–12 reps<br>Rest: 90 sec between sets<br><br><b>Tip:</b> You can typically lift more weight here than flat bench — great for overloading.','3','8–12','90')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Decline Bench Press</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Lower Chest</span></div>
+<ol>
+<li>Secure yourself on decline bench.</li>
+<li>Lower bar to lower chest.</li>
+<li>Press upward.</li>
+<li>Keep movement controlled.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Close Grip Bench Press','Intermediate','Triceps / Chest','3–4 sets × 8–10 reps<br>Rest: 90 sec between sets<br><br><b>Tip:</b> Hands shoulder-width apart — not too close, or wrists will suffer.','3–4','8–10','90')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Close Grip Bench Press</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Triceps</span></div>
+<ol>
+<li>Grip the bar with hands closer than shoulder width.</li>
+<li>Lower the bar slowly to your chest while keeping elbows tucked in.</li>
+<li>Pause briefly at the bottom.</li>
+<li>Press the bar upward focusing on triceps engagement.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Wide Grip Bench Press','Intermediate','Chest','3 sets × 8–10 reps<br>Rest: 90 sec between sets<br><br><b>Tip:</b> Increases chest stretch but puts extra stress on the shoulder joint — use with caution.','3','8–10','90')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Wide Grip Bench Press</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Chest</span></div>
+<ol>
+<li>Take a wider-than-shoulder grip on the barbell.</li>
+<li>Lower the bar to your chest with control.</li>
+<li>Keep wrists straight and stable.</li>
+<li>Press up explosively while squeezing your chest.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Paused Bench Press','Advanced','Chest','4 sets × 4–6 reps<br>Rest: 2–3 min between sets<br><br><b>Tip:</b> Eliminates the stretch reflex — builds raw, strength from a dead stop.','4','4–6','150')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Paused Bench Press</h3>
+<div class="tags"><span class="level">Advanced</span><span class="muscle">Chest</span></div>
+<ol>
+<li>Lower the bar slowly to your chest.</li>
+<li>Pause for 1–2 seconds without bouncing.</li>
+<li>Maintain tight core and tension.</li>
+<li>Press upward powerfully.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Barbell Floor Press','Beginner','Chest / Triceps','3 sets × 8–10 reps<br>Rest: 90 sec between sets<br><br><b>Tip:</b> Elbows touching floor = natural pause. Great for lockout strength.','3','8–10','90')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Barbell Floor Press</h3>
+<div class="tags"><span class="level">Beginner</span><span class="muscle">Chest</span></div>
+<ol>
+<li>Lie on the floor under a barbell.</li>
+<li>Grip the bar and lower until elbows touch the floor.</li>
+<li>Keep upper arms tight to your body.</li>
+<li>Press upward until arms are fully extended.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Spoto Press','Advanced','Chest','3–4 sets × 5–8 reps<br>Rest: 2 min between sets<br><br><b>Tip:</b> Stop 1–2 inches above chest. Builds incredible tension and chest control.','3–4','5–8','120')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Spoto Press</h3>
+<div class="tags"><span class="level">Advanced</span><span class="muscle">Chest</span></div>
+<ol>
+<li>Lower the bar close to your chest but stop just above it.</li>
+<li>Hold the position briefly without touching.</li>
+<li>Maintain full tension.</li>
+<li>Press back up with control.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Reverse Grip Bench Press','Advanced','Upper Chest','3 sets × 8–10 reps<br>Rest: 90 sec between sets<br><br><b>Warning:</b> Use a spotter. This grip activates upper chest more than standard grip.','3','8–10','90')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Reverse Grip Bench Press</h3>
+<div class="tags"><span class="level">Advanced</span><span class="muscle">Upper Chest</span></div>
+<ol>
+<li>Grip the bar with palms facing toward you.</li>
+<li>Lower the bar carefully to your chest.</li>
+<li>Keep elbows tucked in.</li>
+<li>Press upward steadily.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Barbell Pullover','Intermediate','Chest / Lats','3 sets × 10–12 reps<br>Rest: 75 sec between sets<br><br><b>Tip:</b> Keep a slight bend in elbows. Feel the deep chest and lat stretch at the bottom.','3','10–12','75')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Barbell Pullover</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Chest</span></div>
+<ol>
+<li>Hold the barbell above your chest while lying on a bench.</li>
+<li>Lower it behind your head in a controlled arc.</li>
+<li>Feel the stretch in chest and lats.</li>
+<li>Bring it back to the starting position.</li>
+</ol>
+</div>
+
+</div>
+</div>
+
+<div id="kettlebell" class="tab-content">
+<h2>Kettlebell Exercises</h2>
+<div class="exercise-grid">
+
+<div class="exercise" onclick="openModal('Kettlebell Floor Press','Beginner','Chest / Triceps','3 sets × 10–12 reps each side<br>Rest: 75 sec between sets<br><br><b>Tip:</b> The rotating handle allows a natural wrist path — great for shoulder health.','3','10–12 each side','75')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Kettlebell Floor Press</h3>
+<div class="tags"><span class="level">Beginner</span><span class="muscle">Chest</span></div>
+<ol>
+<li>Lie on floor holding kettlebell.</li>
+<li>Press upward.</li>
+<li>Lower until elbow touches floor.</li>
+<li>Repeat with control.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Kettlebell Swing','Beginner','Full Body / Posterior Chain','3–5 sets × 15–20 reps<br>Rest: 60–90 sec between sets<br><br><b>Tip:</b> This is a hip hinge, NOT a squat. Drive hips forward like closing a car door.','3–5','15–20','75')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Kettlebell Swing</h3>
+<div class="tags"><span class="level">Beginner</span><span class="muscle">Full Body</span></div>
+<ol>
+<li>Hold kettlebell with both hands.</li>
+<li>Hinge at hips and swing it back.</li>
+<li>Drive hips forward to swing up.</li>
+<li>Control the downward motion.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Kettlebell Goblet Squat','Beginner','Legs / Core','3–4 sets × 10–15 reps<br>Rest: 75 sec between sets<br><br><b>Tip:</b> Holding the bell at chest forces an upright torso — great for squat form.','3–4','10–15','75')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Kettlebell Goblet Squat</h3>
+<div class="tags"><span class="level">Beginner</span><span class="muscle">Legs</span></div>
+<ol>
+<li>Hold the kettlebell close to your chest.</li>
+<li>Lower into a squat while keeping your chest upright.</li>
+<li>Push knees outward.</li>
+<li>Drive back up through your heels.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Kettlebell Clean','Intermediate','Full Body','4 sets × 5–8 reps each side<br>Rest: 90 sec between sets<br><br><b>Tip:</b> The bell should float into the rack — no banging on the forearm.','4','5–8 each side','90')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Kettlebell Clean</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Full Body</span></div>
+<ol>
+<li>Start with kettlebell between your legs.</li>
+<li>Drive hips forward explosively.</li>
+<li>Pull kettlebell up to shoulder level.</li>
+<li>Catch it softly in the rack position.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Kettlebell Press','Intermediate','Shoulders','3–4 sets × 8–10 reps each side<br>Rest: 90 sec between sets<br><br><b>Tip:</b> Press from rack position. Keep your lat tight to protect the shoulder.','3–4','8–10 each side','90')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Kettlebell Press</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Shoulders</span></div>
+<ol>
+<li>Hold kettlebell at shoulder height.</li>
+<li>Keep core tight and back straight.</li>
+<li>Press overhead until arm is fully extended.</li>
+<li>Lower slowly back to starting position.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Kettlebell Snatch','Advanced','Full Body','5 sets × 5 reps each side<br>Rest: 2 min between sets<br><br><b>Tip:</b> The bell should never crash on your wrist — punch through at the top.','5','5 each side','120')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Kettlebell Snatch</h3>
+<div class="tags"><span class="level">Advanced</span><span class="muscle">Full Body</span></div>
+<ol>
+<li>Swing the kettlebell between your legs.</li>
+<li>Explosively drive hips forward.</li>
+<li>Pull the kettlebell overhead in one motion.</li>
+<li>Lock out arm at the top.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Kettlebell Deadlift','Beginner','Posterior Chain','3 sets × 10–12 reps<br>Rest: 75 sec between sets<br><br><b>Tip:</b> Excellent for learning the hip hinge pattern before progressing to barbell.','3','10–12','75')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Kettlebell Deadlift</h3>
+<div class="tags"><span class="level">Beginner</span><span class="muscle">Posterior Chain</span></div>
+<ol>
+<li>Stand over kettlebell with feet shoulder-width apart.</li>
+<li>Hinge at hips and grip the handle.</li>
+<li>Keep back straight and chest up.</li>
+<li>Stand up by driving through your heels.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Kettlebell Lunges','Intermediate','Legs','3 sets × 10–12 reps each leg<br>Rest: 75 sec between sets<br><br><b>Tip:</b> Hold at sides for easier balance, at chest (goblet) for more core challenge.','3','10–12 each leg','75')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Kettlebell Lunges</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Legs</span></div>
+<ol>
+<li>Hold kettlebell at your side or chest.</li>
+<li>Step forward into a lunge.</li>
+<li>Lower until both knees are bent.</li>
+<li>Push back to starting position.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Kettlebell Russian Twist','Beginner','Core / Obliques','3 sets × 15–20 reps (total)<br>Rest: 60 sec between sets<br><br><b>Tip:</b> Touch the bell to the floor on each side for full range. Lift feet to increase difficulty.','3','15–20 total','60')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Kettlebell Russian Twist</h3>
+<div class="tags"><span class="level">Beginner</span><span class="muscle">Core</span></div>
+<ol>
+<li>Sit on the floor holding a kettlebell.</li>
+<li>Lean back slightly keeping core tight.</li>
+<li>Twist torso side to side.</li>
+<li>Control the movement throughout.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Kettlebell High Pull','Intermediate','Shoulders / Traps','3–4 sets × 8–10 reps each side<br>Rest: 75 sec between sets<br><br><b>Tip:</b> Lead with the elbow — think of it as a row to the chin.','3–4','8–10 each side','75')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Kettlebell High Pull</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Shoulders</span></div>
+<ol>
+<li>Start with kettlebell between legs.</li>
+<li>Drive hips forward.</li>
+<li>Pull kettlebell up to chest height.</li>
+<li>Lower it back under control.</li>
+</ol>
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+
+<div id="sports" class="main-section">
+
+<div class="content">
+
+<div class="exercise-tabs">
+    <button onclick="showTab('agility', this)" class="tab-btn active">Agility</button>
+    <button onclick="showTab('strength', this)" class="tab-btn">Strength</button>
+    <button onclick="showTab('endurance', this)" class="tab-btn">Endurance</button>
+    <button onclick="showTab('explosive', this)" class="tab-btn">Explosive Power</button>
+</div>
+
+<div id="agility" class="tab-content active">
+<h2>Agility Training</h2>
+<div class="exercise-grid">
+
+<div class="exercise" onclick="openModal('Ladder Drills','Beginner','Footwork / Coordination','3–5 sets × 30 sec each pattern<br>Rest: 30–45 sec between sets<br><br><b>Tip:</b> Accuracy first, then speed. Common patterns: in-in-out-out, lateral shuffle, Icky shuffle.','3–5','30 sec','35')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Ladder Drills</h3>
+<div class="tags"><span class="level">Beginner</span><span class="muscle">Footwork</span></div>
+<ol>
+<li>Lay an agility ladder flat on the ground.</li>
+<li>Step quickly into each square using light, fast foot taps.</li>
+<li>Keep your knees slightly bent and stay on the balls of your feet.</li>
+<li>Maintain rhythm and increase speed over time.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Cone Shuttle Runs','Beginner','Speed / Direction Change','5–8 sets × 20 sec sprints<br>Rest: 40 sec between sets<br><br><b>Tip:</b> Plant the outside foot firmly when changing direction — stay low.','5–8','20 sec sprints','40')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Cone Shuttle Runs</h3>
+<div class="tags"><span class="level">Beginner</span><span class="muscle">Speed</span></div>
+<ol>
+<li>Place cones 5–10 meters apart in a straight line.</li>
+<li>Sprint to the first cone, touch it, and return.</li>
+<li>Repeat for each cone while accelerating quickly.</li>
+<li>Stay low and control your direction changes.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Zig-Zag Sprint','Intermediate','Agility / Change of Direction','4–6 sets × 20 m sprint<br>Rest: 45 sec between sets<br><br><b>Tip:</b> Plant outside foot at each cone. Drive off the balls of your feet.','4–6','20 m sprint','45')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Zig-Zag Sprint</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Agility</span></div>
+<ol>
+<li>Arrange cones in a zig-zag pattern.</li>
+<li>Sprint and weave through each cone.</li>
+<li>Plant your outside foot firmly to change direction.</li>
+<li>Keep your body balanced and movements sharp.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Side Shuffle','Beginner','Lateral Movement','3–4 sets × 20 m each direction<br>Rest: 30 sec between sets<br><br><b>Tip:</b> Never cross your feet — stay in a wide athletic stance.','3–4','20 m each way','30')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Side Shuffle</h3>
+<div class="tags"><span class="level">Beginner</span><span class="muscle">Lateral Movement</span></div>
+<ol>
+<li>Start in a low athletic stance.</li>
+<li>Move sideways without crossing your feet.</li>
+<li>Keep your chest up and core tight.</li>
+<li>Increase speed while maintaining control.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Box Drill','Intermediate','Coordination / Agility','4–6 sets × one full box circuit<br>Rest: 45 sec between sets<br><br><b>Tip:</b> Go in all 4 movement patterns — forward, lateral, backward, and diagonal.','4–6','1 full circuit','45')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Box Drill</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Coordination</span></div>
+<ol>
+<li>Set four cones in a square formation.</li>
+<li>Run forward, sideways, and backward between cones.</li>
+<li>Change direction quickly at each cone.</li>
+<li>Focus on balance and fast transitions.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('T-Drill','Intermediate','Speed / Agility','4–6 sets × one full T run<br>Rest: 60 sec between sets<br><br><b>Tip:</b> Elite target is under 10 seconds. Touch each cone clearly.','4–6','1 full T run','60')">
+<div class="expand-arrow">&#9432;</div>
+<h3>T-Drill</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Speed</span></div>
+<ol>
+<li>Set cones in a T shape.</li>
+<li>Sprint forward, shuffle sideways, then backpedal.</li>
+<li>Touch each cone during movement.</li>
+<li>Maintain control during direction changes.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Reaction Ball Drill','Advanced','Reaction Time','3–5 sets × 60 sec<br>Rest: 30 sec between sets<br><br><b>Tip:</b> Drop from varying heights and angles. Train both hands equally.','3–5','60 sec','30')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Reaction Ball Drill</h3>
+<div class="tags"><span class="level">Advanced</span><span class="muscle">Reaction</span></div>
+<ol>
+<li>Drop a reaction ball onto the ground.</li>
+<li>Quickly react to its unpredictable bounce.</li>
+<li>Move fast to catch or stop it.</li>
+<li>Improve reaction speed and coordination.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Mirror Drill','Advanced','Defensive Agility','4 sets × 30 sec<br>Rest: 30 sec between sets<br><br><b>Tip:</b> Stay low and on your toes. Do not cross feet or stand upright.','4','30 sec','30')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Mirror Drill</h3>
+<div class="tags"><span class="level">Advanced</span><span class="muscle">Defense</span></div>
+<ol>
+<li>Stand facing a partner.</li>
+<li>Mirror their movements as closely as possible.</li>
+<li>Stay low and ready to react.</li>
+<li>Focus on quick response time.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Jump Rope Speed Drill','Beginner','Coordination / Footwork','3–5 sets × 60–90 sec<br>Rest: 30–45 sec between sets<br><br><b>Tip:</b> Start with basic two-foot jump, progress to single leg and double-unders.','3–5','60–90 sec','37')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Jump Rope Speed Drill</h3>
+<div class="tags"><span class="level">Beginner</span><span class="muscle">Coordination</span></div>
+<ol>
+<li>Jump rope at a steady pace.</li>
+<li>Stay light on your feet.</li>
+<li>Keep your wrists controlling the rope.</li>
+<li>Gradually increase speed.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Quick Feet Drill','Beginner','Footwork / Speed','4–6 sets × 20–30 sec<br>Rest: 20 sec between sets<br><br><b>Tip:</b> Focus on minimal ground contact time — think of feet touching a hot surface.','4–6','20–30 sec','20')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Quick Feet Drill</h3>
+<div class="tags"><span class="level">Beginner</span><span class="muscle">Footwork</span></div>
+<ol>
+<li>Run in place as fast as possible.</li>
+<li>Keep steps short and quick.</li>
+<li>Stay on your toes.</li>
+<li>Maintain speed for time intervals.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Dot Drills','Intermediate','Footwork / Power','3–4 sets × 5 patterns<br>Rest: 45 sec between sets<br><br><b>Tip:</b> Use tape or chalk dots if no mat. Common patterns: alternating, rotate, up and back.','3–4','5 patterns','45')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Dot Drills</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Footwork</span></div>
+<ol>
+<li>Use 5-dot pattern on ground.</li>
+<li>Jump quickly between dots.</li>
+<li>Stay light and controlled.</li>
+<li>Increase speed gradually.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Carioca Drill','Intermediate','Coordination / Hip Mobility','3–5 sets × 20 m each direction<br>Rest: 30 sec between sets<br><br><b>Tip:</b> Let your hips rotate naturally — do not restrict the movement.','3–5','20 m each way','30')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Carioca Drill</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Coordination</span></div>
+<ol>
+<li>Move laterally crossing legs over.</li>
+<li>Keep hips rotating smoothly.</li>
+<li>Maintain rhythm.</li>
+<li>Increase speed.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Single Leg Hops','Intermediate','Balance / Power','3 sets × 8–10 reps each leg<br>Rest: 60 sec between sets<br><br><b>Tip:</b> Stick each landing for 2 seconds before the next hop — quality over speed.','3','8–10 each leg','60')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Single Leg Hops</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Balance</span></div>
+<ol>
+<li>Hop on one leg forward.</li>
+<li>Keep balance steady.</li>
+<li>Switch legs.</li>
+<li>Control landing.</li>
+</ol>
+</div>
+
+</div>
+</div>
+
+<div id="strength" class="tab-content">
+<h2>Functional Strength</h2>
+<div class="exercise-grid">
+
+<div class="exercise" onclick="openModal('Hill Sprints','Intermediate','Legs / Cardio','6–10 sets × 10–20 sec sprint<br>Rest: Walk down between sets (≈60–90 sec)<br><br><b>Tip:</b> Arms pump hard, drive knees up. Steeper hills = greater glute activation.','6–10','10–20 sec sprint','75')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Hill Sprints</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Legs</span></div>
+<ol>
+<li>Find a steep hill.</li>
+<li>Sprint upward.</li>
+<li>Walk down slowly.</li>
+<li>Repeat for sets.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Trap Bar Carry','Intermediate','Full Body / Grip','3–4 sets × 30–40 m walk<br>Rest: 90 sec between sets<br><br><b>Tip:</b> Neutral spine, chest tall, shoulders packed back. This trains everything.','3–4','30–40 m','90')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Trap Bar Carry</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Full Body</span></div>
+<ol>
+<li>Lift trap bar.</li>
+<li>Walk forward steadily.</li>
+<li>Keep posture upright.</li>
+<li>Control breathing.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Weighted Push-Ups','Advanced','Chest / Triceps','3–4 sets × 8–12 reps<br>Rest: 90 sec between sets<br><br><b>Tip:</b> Use a weight vest or have a partner place a plate between shoulder blades.','3–4','8–12','90')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Weighted Push-Ups</h3>
+<div class="tags"><span class="level">Advanced</span><span class="muscle">Chest</span></div>
+<ol>
+<li>Add weight on your back.</li>
+<li>Perform push-ups.</li>
+<li>Maintain form.</li>
+<li>Control movement.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Sled Push','Intermediate','Legs / Conditioning','4–6 sets × 20–30 m push<br>Rest: 60–90 sec between sets<br><br><b>Tip:</b> Lean into the sled at about 45°. Short, powerful strides — not long ones.','4–6','20–30 m','75')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Sled Push</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Legs</span></div>
+<ol>
+<li>Position yourself behind the sled with hands on handles.</li>
+<li>Lean forward slightly with a tight core.</li>
+<li>Drive through your legs to push forward.</li>
+<li>Maintain steady, powerful steps.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Farmer\'s Carry','Beginner','Grip / Core / Traps','3–4 sets × 30–40 m walk<br>Rest: 75 sec between sets<br><br><b>Tip:</b> Heaviest carry you can do with perfect posture. Builds grip strength fast.','3–4','30–40 m','75')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Farmer's Carry</h3>
+<div class="tags"><span class="level">Beginner</span><span class="muscle">Grip</span></div>
+<ol>
+<li>Hold heavy weights in each hand.</li>
+<li>Stand tall with shoulders back.</li>
+<li>Walk forward in controlled steps.</li>
+<li>Keep your core tight throughout.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Tire Flip','Advanced','Full Body / Power','3–5 sets × 5–8 flips<br>Rest: 2 min between sets<br><br><b>Tip:</b> Drive with legs first, then push with arms. Keep the tire close to your body.','3–5','5–8 flips','120')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Tire Flip</h3>
+<div class="tags"><span class="level">Advanced</span><span class="muscle">Full Body</span></div>
+<ol>
+<li>Squat down and grip the tire.</li>
+<li>Drive upward using legs and hips.</li>
+<li>Push the tire forward to flip it.</li>
+<li>Reset and repeat.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Sandbag Carry','Intermediate','Core / Functional Strength','3–4 sets × 30 m walk<br>Rest: 90 sec between sets<br><br><b>Tip:</b> The shifting weight of a sandbag trains stabilisers more than fixed weights.','3–4','30 m','90')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Sandbag Carry</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Core</span></div>
+<ol>
+<li>Lift sandbag to chest or shoulder.</li>
+<li>Keep your back straight.</li>
+<li>Walk forward steadily.</li>
+<li>Maintain balance and control.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Battle Ropes','Intermediate','Upper Body / Conditioning','4–6 sets × 30–40 sec<br>Rest: 30 sec between sets<br><br><b>Tip:</b> Stay in athletic stance. Try alternating waves, double waves, and slams.','4–6','30–40 sec','30')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Battle Ropes</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Upper Body</span></div>
+<ol>
+<li>Hold rope ends firmly.</li>
+<li>Create waves using your arms.</li>
+<li>Keep knees bent and core tight.</li>
+<li>Maintain intensity.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Wall Sit','Beginner','Quads / Isometric','3–4 sets × 30–60 sec hold<br>Rest: 60 sec between sets<br><br><b>Tip:</b> Thighs parallel to ground, back flat against wall. Add weight plate on quads to progress.','3–4','30–60 sec hold','60')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Wall Sit</h3>
+<div class="tags"><span class="level">Beginner</span><span class="muscle">Legs</span></div>
+<ol>
+<li>Lean your back against a wall.</li>
+<li>Slide down into a seated position.</li>
+<li>Keep thighs parallel to ground.</li>
+<li>Hold position as long as possible.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Medicine Ball Slam','Intermediate','Core / Full Body Power','3–4 sets × 10–15 reps<br>Rest: 75 sec between sets<br><br><b>Tip:</b> Reach fully overhead before slamming — engage lats and core on the way down.','3–4','10–15','75')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Medicine Ball Slam</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Core</span></div>
+<ol>
+<li>Lift ball overhead.</li>
+<li>Engage core and slam it down forcefully.</li>
+<li>Follow through with your body.</li>
+<li>Repeat quickly.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Pull-Up Hold (Dead Hang to Flexed)','Advanced','Back / Biceps / Grip','3–5 sets × 10–30 sec hold<br>Rest: 90 sec between sets<br><br><b>Tip:</b> Chin over bar, shoulders packed, core braced. Works isometric strength.','3–5','10–30 sec hold','90')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Pull-Up Hold</h3>
+<div class="tags"><span class="level">Advanced</span><span class="muscle">Back</span></div>
+<ol>
+<li>Pull yourself up to the bar.</li>
+<li>Hold chin above the bar.</li>
+<li>Keep core tight.</li>
+<li>Lower slowly.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Weighted Step-Ups','Beginner','Legs / Glutes','3 sets × 10–12 reps each leg<br>Rest: 75 sec between sets<br><br><b>Tip:</b> Drive through the heel of the elevated foot — not the toe.','3','10–12 each leg','75')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Weighted Step-Ups</h3>
+<div class="tags"><span class="level">Beginner</span><span class="muscle">Legs</span></div>
+<ol>
+<li>Step onto a box with one foot.</li>
+<li>Drive through your heel.</li>
+<li>Stand fully upright.</li>
+<li>Step down slowly.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Resistance Band Push','Beginner','Chest / Shoulders','3 sets × 12–15 reps<br>Rest: 60 sec between sets<br><br><b>Tip:</b> Light and joint-friendly. Great warm-up or finisher.','3','12–15','60')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Resistance Band Push</h3>
+<div class="tags"><span class="level">Beginner</span><span class="muscle">Chest</span></div>
+<ol>
+<li>Attach band behind you.</li>
+<li>Push forward explosively.</li>
+<li>Control return.</li>
+<li>Maintain tension.</li>
+</ol>
+</div>
+
+</div>
+</div>
+
+<div id="endurance" class="tab-content">
+<h2>Endurance Training</h2>
+<div class="exercise-grid">
+
+<div class="exercise" onclick="openModal('Long Distance Running','Beginner','Cardiovascular Endurance','1 continuous run × 20–60 min<br>Rest: Active recovery days between runs<br><br><b>Tip:</b> Aim for conversational pace — you should be able to speak in short sentences.','1 run','20–60 min','N/A')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Long Distance Running</h3>
+<div class="tags"><span class="level">Beginner</span><span class="muscle">Cardio</span></div>
+<ol>
+<li>Run at steady pace.</li>
+<li>Maintain breathing rhythm.</li>
+<li>Focus on distance.</li>
+<li>Gradually increase time.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Cycling','Beginner','Legs / Cardiovascular','1 session × 30–60 min at moderate intensity<br>Rest: Active recovery days<br><br><b>Tip:</b> Keep cadence around 80–100 RPM. Use resistance to build leg strength.','1 session','30–60 min','N/A')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Cycling</h3>
+<div class="tags"><span class="level">Beginner</span><span class="muscle">Legs</span></div>
+<ol>
+<li>Ride at moderate pace.</li>
+<li>Maintain cadence.</li>
+<li>Increase duration.</li>
+<li>Stay hydrated.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Rowing','Intermediate','Full Body Endurance','3–5 sets × 500 m row<br>Rest: 90 sec between sets (or 1 continuous 20–30 min session)<br><br><b>Tip:</b> Drive with legs first (60%), then lean back (20%), then pull arms (20%).','3–5','500 m','90')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Rowing</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Full Body</span></div>
+<ol>
+<li>Use rowing machine.</li>
+<li>Pull with legs first.</li>
+<li>Engage core.</li>
+<li>Maintain rhythm.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Jump Rope Endurance','Beginner','Cardiovascular / Footwork','3–5 sets × 3–5 min continuous<br>Rest: 60 sec between sets<br><br><b>Tip:</b> Boxers use this extensively. Progress from 3 min rounds to 5 min over weeks.','3–5','3–5 min','60')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Jump Rope Endurance</h3>
+<div class="tags"><span class="level">Beginner</span><span class="muscle">Cardio</span></div>
+<ol>
+<li>Jump continuously.</li>
+<li>Keep steady pace.</li>
+<li>Avoid stopping.</li>
+<li>Increase time gradually.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Swimming Laps','Intermediate','Full Body Endurance','4–6 sets × 100–200 m (or 20–40 min continuous)<br>Rest: 30–60 sec between sets<br><br><b>Tip:</b> Focus on breathing rhythm and technique — inefficient form wastes huge energy.','4–6','100–200 m','45')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Swimming Laps</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Full Body</span></div>
+<ol>
+<li>Swim continuously.</li>
+<li>Focus on breathing.</li>
+<li>Maintain technique.</li>
+<li>Increase laps over time.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Stair Climbing','Beginner','Legs / Cardiovascular','3–5 sets × 5–10 min continuous climbing<br>Rest: 2 min between sets<br><br><b>Tip:</b> Take two steps at a time for greater glute activation.','3–5','5–10 min','120')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Stair Climbing</h3>
+<div class="tags"><span class="level">Beginner</span><span class="muscle">Legs</span></div>
+<ol>
+<li>Climb stairs repeatedly.</li>
+<li>Keep steady pace.</li>
+<li>Use arms for balance.</li>
+<li>Increase rounds.</li>
+</ol>
+</div>
+
+</div>
+</div>
+
+<div id="explosive" class="tab-content">
+<h2>Explosive Power</h2>
+<div class="exercise-grid">
+
+<div class="exercise" onclick="openModal('Box Jumps','Intermediate','Legs / Explosive Power','4–5 sets × 5–8 reps<br>Rest: 2 min between sets<br><br><b>Tip:</b> Step down (don\'t jump down) to protect your knees. Focus on height, not speed.','4–5','5–8','120')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Box Jumps</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Legs</span></div>
+<ol>
+<li>Jump onto a box.</li>
+<li>Land softly.</li>
+<li>Step down carefully.</li>
+<li>Repeat explosively.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Broad Jumps','Intermediate','Legs / Power','4–5 sets × 5–6 reps<br>Rest: 90 sec between sets<br><br><b>Tip:</b> Swing arms aggressively — arm swing can add up to 15% to jump distance.','4–5','5–6','90')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Broad Jumps</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Legs</span></div>
+<ol>
+<li>Jump forward as far as possible.</li>
+<li>Swing arms.</li>
+<li>Land with control.</li>
+<li>Reset and repeat.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Depth Jumps','Advanced','Legs / Reactive Power','3–5 sets × 5–8 reps<br>Rest: 2 min between sets<br><br><b>Tip:</b> Ground contact should be under 0.25 seconds — like stepping on hot coals.','3–5','5–8','120')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Depth Jumps</h3>
+<div class="tags"><span class="level">Advanced</span><span class="muscle">Legs</span></div>
+<ol>
+<li>Step off a box.</li>
+<li>Land and jump immediately.</li>
+<li>Minimize ground contact.</li>
+<li>Repeat.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Medicine Ball Throw','Intermediate','Upper Body Power','4 sets × 8–10 reps<br>Rest: 90 sec between sets<br><br><b>Tip:</b> Use your full body — leg drive transfers force into the throw.','4','8–10','90')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Medicine Ball Throw</h3>
+<div class="tags"><span class="level">Intermediate</span><span class="muscle">Upper Body</span></div>
+<ol>
+<li>Hold ball at chest.</li>
+<li>Throw explosively forward.</li>
+<li>Use full body.</li>
+<li>Reset quickly.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Clap Push-Ups','Advanced','Chest / Upper Body Power','3 sets × 5–8 reps<br>Rest: 2 min between sets<br><br><b>Tip:</b> Master standard explosive push-ups first. Clap is the result of power, not the goal.','3','5–8','120')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Clap Push-Ups</h3>
+<div class="tags"><span class="level">Advanced</span><span class="muscle">Chest</span></div>
+<ol>
+<li>Lower into push-up.</li>
+<li>Explode upward.</li>
+<li>Clap mid-air.</li>
+<li>Land softly.</li>
+</ol>
+</div>
+
+<div class="exercise" onclick="openModal('Sprint Starts','Beginner','Speed / Acceleration','8–12 sets × 10–20 m sprint<br>Rest: 60 sec between sets<br><br><b>Tip:</b> First 3 steps are the most important — stay low, drive back with foot, pump arms.','8–12','10–20 m sprint','60')">
+<div class="expand-arrow">&#9432;</div>
+<h3>Sprint Starts</h3>
+<div class="tags"><span class="level">Beginner</span><span class="muscle">Speed</span></div>
+<ol>
+<li>Start in sprint stance.</li>
+<li>Explode forward.</li>
+<li>Accelerate quickly.</li>
+<li>Repeat in short bursts.</li>
+</ol>
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- ============================================================
+     EXERCISE MODAL
+     ============================================================ -->
+<div id="exerciseModal" class="modal-overlay" onclick="closeModalOutside(event)">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal()">&#10005;</button>
+
+        <div class="modal-header">
+            <div class="modal-badge" id="modalBadge">Beginner</div>
+            <h2 class="modal-title" id="modalTitle">Exercise Name</h2>
+            <div class="modal-muscle-tag" id="modalMuscle">Muscle Group</div>
+        </div>
+
+        <div class="modal-stats">
+            <div class="stat-card">
+                <div class="stat-icon">🔁</div>
+                <div class="stat-label">Sets</div>
+                <div class="stat-value" id="modalSets">3</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⚡</div>
+                <div class="stat-label">Reps</div>
+                <div class="stat-value" id="modalReps">10–12</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⏱️</div>
+                <div class="stat-label">Rest</div>
+                <div class="stat-value" id="modalRest">60s</div>
+            </div>
+        </div>
+
+        <div class="modal-prescription" id="modalPrescription"></div>
+
+        <!-- ── VIDEO UPLOAD ZONE ── -->
+        <div class="modal-video-area">
+
+            <!-- Hidden file input -->
+            <input type="file" id="videoFileInput" accept="video/*" onchange="handleVideoUpload(event)">
+
+            <!-- Upload zone (shown when no video saved) -->
+            <div class="video-upload-zone" id="videoUploadZone">
+
+                <!-- Loading state while encoding -->
+                <div class="video-upload-progress" id="videoUploadProgress">
+                    <div class="upload-spinner"></div>
+                    <div class="upload-progress-text">Saving your video…</div>
+                </div>
+
+                <!-- Placeholder (click or drag to upload) -->
+                <div class="video-drop-placeholder" id="videoDropPlaceholder"
+                     onclick="triggerVideoUpload()"
+                     ondragover="handleDragOver(event)"
+                     ondragleave="handleDragLeave(event)"
+                     ondrop="handleVideoDrop(event)">
+                    <div class="video-play-icon">▶</div>
+                    <p class="video-label">Drop your video here, or click to upload</p>
+                    <p class="video-sub">MP4, MOV, WebM supported</p>
+                    <span class="video-upload-hint">📁 Upload Demo Video</span>
+                </div>
+
+                <!-- Active video player -->
+                <div class="video-player-wrap" id="videoPlayerWrap" style="display:none;">
+                    <video id="modalVideoPlayer" controls playsinline preload="metadata"></video>
+                    <div class="video-player-controls">
+                        <span class="video-filename" id="videoFilename">video.mp4</span>
+                        <button class="video-change-btn" onclick="triggerVideoUpload()">↑ Replace Video</button>
+                    </div>
+                </div>
+
+                <!-- Size warning -->
+                <div class="video-size-warning" id="videoSizeWarning">
+                    ⚠️ Video is large (&gt;50 MB). It will be saved locally in your browser. Clearing browser data will remove it.
+                </div>
+
+            </div>
+        </div>
+        <!-- ── END VIDEO UPLOAD ZONE ── -->
+
+        <div class="modal-actions">
+            <button class="btn-add-workout" onclick="addToBuilder(currentExercise)">+ Add to Workout</button>
+        </div>
+    </div>
+</div>
+
+<!-- Quiz Modal -->
+<div id="quizModal" class="modal-overlay" onclick="closeQuizOutside(event)">
+    <div class="modal-box quiz-box">
+        <button class="modal-close" onclick="closeQuiz()">&#10005;</button>
+        <div id="quizContent"></div>
+    </div>
+</div>
+
+<!-- Workout Builder Modal -->
+<div id="builderModal" class="modal-overlay" onclick="closeBuilderOutside(event)">
+    <div class="modal-box builder-box">
+        <button class="modal-close" onclick="closeBuilder()">&#10005;</button>
+        <h2 class="modal-title" style="margin-bottom:6px;">🏗️ My Workout</h2>
+        <p style="color:rgba(255,255,255,0.45);font-size:13px;margin-bottom:20px;">Click the "+ Add to Workout" button on any exercise card to build your plan.</p>
+        <div id="builderList" class="builder-list"></div>
+        <div class="builder-empty" id="builderEmpty">No exercises added yet. Browse the library and add some!</div>
+        <button class="btn-add-workout" id="clearBuilderBtn" onclick="clearBuilder()" style="display:none;background:linear-gradient(90deg,#ff4d6d,#ff6b35);margin-top:16px;">🗑️ Clear All</button>
+    </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════════════════════
+let currentExercise = null;
+let workoutList = JSON.parse(localStorage.getItem('apexWorkout') || '[]');
+
+// Storage key helper — videos are stored per exercise name
+function videoKey(name) {
+    return 'apex_video_' + name.replace(/\s+/g, '_').toLowerCase();
+}
+function videoMetaKey(name) {
+    return 'apex_videometa_' + name.replace(/\s+/g, '_').toLowerCase();
+}
+
+// ══════════════════════════════════════════════════════════════
+//  VIDEO UPLOAD & PERSISTENCE
+// ══════════════════════════════════════════════════════════════
+
+function triggerVideoUpload() {
+    document.getElementById('videoFileInput').value = '';   // allow re-upload of same file
+    document.getElementById('videoFileInput').click();
+}
+
+function handleDragOver(e) {
+    e.preventDefault();
+    document.getElementById('videoDropPlaceholder').classList.add('drag-over');
+}
+
+function handleDragLeave(e) {
+    document.getElementById('videoDropPlaceholder').classList.remove('drag-over');
+}
+
+function handleVideoDrop(e) {
+    e.preventDefault();
+    document.getElementById('videoDropPlaceholder').classList.remove('drag-over');
+    const file = e.dataTransfer.files[0];
+    if (file && file.type.startsWith('video/')) {
+        processVideoFile(file);
+    }
+}
+
+function handleVideoUpload(e) {
+    const file = e.target.files[0];
+    if (file) processVideoFile(file);
+}
+
+function processVideoFile(file) {
+    if (!currentExercise) return;
+
+    // Show spinner
+    document.getElementById('videoDropPlaceholder').style.display = 'none';
+    document.getElementById('videoPlayerWrap').style.display = 'none';
+    document.getElementById('videoUploadProgress').style.display = 'block';
+
+    // Warn about large files
+    const warnEl = document.getElementById('videoSizeWarning');
+    warnEl.style.display = file.size > 50 * 1024 * 1024 ? 'block' : 'none';
+
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+        const base64 = ev.target.result;   // full data URL
+        const key = videoKey(currentExercise.name);
+        const metaKey = videoMetaKey(currentExercise.name);
+
+        // Try to save — localStorage has ~5 MB limit per origin,
+        // larger videos will fail gracefully with a warning
+        try {
+            localStorage.setItem(key, base64);
+            localStorage.setItem(metaKey, JSON.stringify({ filename: file.name, savedAt: Date.now() }));
+            showVideoPlayer(base64, file.name);
+        } catch (err) {
+            // Storage quota exceeded
+            document.getElementById('videoUploadProgress').style.display = 'none';
+            document.getElementById('videoDropPlaceholder').style.display = 'block';
+            warnEl.style.display = 'block';
+            warnEl.innerHTML = '⚠️ This video is too large to save in browser storage. Try a shorter/compressed clip (keep under ~4 MB for reliable storage).';
+            console.warn('Video storage failed:', err);
+        }
+    };
+    reader.readAsDataURL(file);
+}
+
+function showVideoPlayer(src, filename) {
+    document.getElementById('videoUploadProgress').style.display = 'none';
+    document.getElementById('videoDropPlaceholder').style.display = 'none';
+
+    const player = document.getElementById('modalVideoPlayer');
+    player.src = src;
+
+    document.getElementById('videoFilename').textContent = filename || 'demo-video';
+    document.getElementById('videoPlayerWrap').style.display = 'block';
+}
+
+function loadVideoForExercise(name) {
+    const key = videoKey(name);
+    const metaKey = videoMetaKey(name);
+
+    // Reset UI first
+    document.getElementById('videoUploadProgress').style.display = 'none';
+    document.getElementById('videoSizeWarning').style.display = 'none';
+    document.getElementById('videoPlayerWrap').style.display = 'none';
+    document.getElementById('videoDropPlaceholder').style.display = 'block';
+
+    try {
+        const saved = localStorage.getItem(key);
+        if (saved) {
+            const meta = JSON.parse(localStorage.getItem(metaKey) || '{}');
+            showVideoPlayer(saved, meta.filename || name + ' demo');
+        }
+    } catch(e) {
+        // Corrupted data — silently ignore and show placeholder
+        console.warn('Could not load saved video:', e);
+    }
+}
+
+// ══════════════════════════════════════════════════════════════
+//  TAB LOGIC
+// ══════════════════════════════════════════════════════════════
+function showTab(tabId, element) {
+    let section = element.closest('.main-section');
+    let allTabContent = section.querySelectorAll('.tab-content');
+    let buttons = section.querySelectorAll('.tab-btn');
+
+    allTabContent.forEach(tab => tab.classList.remove('active'));
+    buttons.forEach(btn => btn.classList.remove('active'));
+
+    section.querySelector('#' + tabId).classList.add('active');
+    element.classList.add('active');
+}
+
+function showMainTab(tabId, element) {
+    let sections = document.querySelectorAll('.main-section');
+    let topTabs = document.querySelectorAll('.top-tabs span');
+
+    sections.forEach(sec => sec.classList.remove('active'));
+    topTabs.forEach(tab => tab.classList.remove('active'));
+
+    document.getElementById(tabId).classList.add('active');
+    element.classList.add('active');
+
+    if (tabId === 'muscle') {
+        let firstBtn = document.querySelector('#muscle .tab-btn');
+        showTab('bodyweight', firstBtn);
+    } else {
+        let firstBtn = document.querySelector('#sports .tab-btn');
+        showTab('agility', firstBtn);
+    }
+}
+
+// ══════════════════════════════════════════════════════════════
+//  SEARCH
+// ══════════════════════════════════════════════════════════════
+function searchExercises(query) {
+    const q = query.toLowerCase().trim();
+    const cards = document.querySelectorAll('.exercise');
+    cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        card.style.opacity = (!q || text.includes(q)) ? '1' : '0.15';
+        card.style.transform = (!q || text.includes(q)) ? '' : 'scale(0.97)';
+    });
+}
+
+// ══════════════════════════════════════════════════════════════
+//  EXERCISE MODAL
+// ══════════════════════════════════════════════════════════════
+function openModal(name, level, muscle, prescription, sets, reps, rest) {
+    currentExercise = { name, level, muscle, prescription, sets, reps, rest };
+
+    document.getElementById('modalTitle').textContent = name;
+    document.getElementById('modalBadge').textContent = level;
+    document.getElementById('modalBadge').className = 'modal-badge badge-' + level.toLowerCase();
+    document.getElementById('modalMuscle').textContent = muscle;
+    document.getElementById('modalSets').textContent = sets;
+    document.getElementById('modalReps').textContent = reps;
+    document.getElementById('modalRest').textContent = rest === 'N/A' ? 'N/A' : rest + 's';
+    document.getElementById('modalPrescription').innerHTML = prescription;
+
+    // Load any previously saved video for this exercise
+    loadVideoForExercise(name);
+
+    document.getElementById('exerciseModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+    // Pause video when closing
+    const player = document.getElementById('modalVideoPlayer');
+    if (player) player.pause();
+
+    document.getElementById('exerciseModal').classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+function closeModalOutside(e) {
+    if (e.target === document.getElementById('exerciseModal')) closeModal();
+}
+
+// ══════════════════════════════════════════════════════════════
+//  WORKOUT BUILDER
+// ══════════════════════════════════════════════════════════════
+function addToBuilder(ex) {
+    if (!ex) return;
+    workoutList.push(ex);
+    localStorage.setItem('apexWorkout', JSON.stringify(workoutList));
+    closeModal();
+    showBuilderToast(ex.name);
+}
+
+function showBuilderToast(name) {
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.innerHTML = `✅ <b>${name}</b> added to workout!`;
+    document.body.appendChild(t);
+    setTimeout(() => t.classList.add('show'), 10);
+    setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 400); }, 2500);
+}
+
+function openWorkoutBuilder() {
+    renderBuilder();
+    document.getElementById('builderModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeBuilder() {
+    document.getElementById('builderModal').classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+function closeBuilderOutside(e) {
+    if (e.target === document.getElementById('builderModal')) closeBuilder();
+}
+
+function renderBuilder() {
+    const list = document.getElementById('builderList');
+    const empty = document.getElementById('builderEmpty');
+    const clearBtn = document.getElementById('clearBuilderBtn');
+    list.innerHTML = '';
+
+    if (workoutList.length === 0) {
+        empty.style.display = 'block';
+        clearBtn.style.display = 'none';
+        return;
+    }
+    empty.style.display = 'none';
+    clearBtn.style.display = 'inline-block';
+
+    workoutList.forEach((ex, i) => {
+        const row = document.createElement('div');
+        row.className = 'builder-row';
+        row.innerHTML = `
+            <div class="builder-num">${i + 1}</div>
+            <div class="builder-info">
+                <div class="builder-name">${ex.name}</div>
+                <div class="builder-meta">${ex.sets} sets · ${ex.reps} reps · Rest ${ex.rest}s</div>
+            </div>
+            <button class="builder-remove" onclick="removeFromBuilder(${i})">✕</button>
+        `;
+        list.appendChild(row);
+    });
+}
+
+function removeFromBuilder(i) {
+    workoutList.splice(i, 1);
+    localStorage.setItem('apexWorkout', JSON.stringify(workoutList));
+    renderBuilder();
+}
+
+function clearBuilder() {
+    workoutList = [];
+    localStorage.setItem('apexWorkout', JSON.stringify(workoutList));
+    renderBuilder();
+}
+
+// ══════════════════════════════════════════════════════════════
+//  QUIZ
+// ══════════════════════════════════════════════════════════════
+const quizQuestions = [
+    {
+        q: "What is the primary muscle targeted in a Push-Up?",
+        options: ["Biceps", "Pectorals (Chest)", "Deltoids", "Trapezius"],
+        answer: 1,
+        explanation: "Push-ups primarily target the pectorals (chest), with triceps and anterior deltoids as secondary muscles."
+    },
+    {
+        q: "What rest time is generally recommended between sets for hypertrophy (muscle growth)?",
+        options: ["15–30 seconds", "60–90 seconds", "3–5 minutes", "10 seconds"],
+        answer: 1,
+        explanation: "60–90 seconds is the sweet spot for hypertrophy. Longer rest (2–3 min) is for strength/power; shorter is for endurance/conditioning."
+    },
+    {
+        q: "Which push-up variation places the most emphasis on the inner chest?",
+        options: ["Wide Push-Up", "Decline Push-Up", "Diamond Push-Up", "Incline Push-Up"],
+        answer: 2,
+        explanation: "Diamond push-ups bring the hands together under the chest, maximising inner chest and tricep activation."
+    },
+    {
+        q: "The Kettlebell Swing is primarily a _____ movement, NOT a squat.",
+        options: ["Pressing", "Hip hinge", "Rotation", "Pull"],
+        answer: 1,
+        explanation: "The KB swing is a hip-hinge movement — you hinge and snap your hips forward. Squatting the swing is a common and dangerous mistake."
+    },
+    {
+        q: "What bench angle targets the UPPER chest best on an Incline Bench Press?",
+        options: ["15°", "30–45°", "70°", "90°"],
+        answer: 1,
+        explanation: "30–45° is optimal. Below 30° is nearly flat; above 45° shifts load heavily to the anterior deltoid (shoulder), reducing chest activation."
+    },
+    {
+        q: "How many reps is typically recommended for building strength (not hypertrophy)?",
+        options: ["15–20 reps", "10–12 reps", "1–5 reps", "25+ reps"],
+        answer: 2,
+        explanation: "Low reps (1–5) with heavy load optimises strength adaptation by training the central nervous system for maximum force output."
+    },
+    {
+        q: "In the T-Drill, which movement is NOT typically performed?",
+        options: ["Forward sprint", "Lateral shuffle", "Backpedal", "Overhead jump"],
+        answer: 3,
+        explanation: "The T-Drill involves sprinting forward, shuffling left and right, then backpedaling. There is no jump component."
+    },
+    {
+        q: "Which exercise is best for developing REACTIVE power (shortest ground contact)?",
+        options: ["Box Jumps", "Broad Jumps", "Depth Jumps", "Wall Sit"],
+        answer: 2,
+        explanation: "Depth jumps (plyometric reactive jumps) train the stretch-shortening cycle and require minimal ground contact time, developing peak reactive power."
+    },
+    {
+        q: "The Arnold Press was popularised by Arnold Schwarzenegger. It targets:",
+        options: ["Chest only", "All three heads of the shoulder", "Biceps", "Trapezius"],
+        answer: 1,
+        explanation: "The rotation in the Arnold Press recruits all three deltoid heads (anterior, lateral, posterior), making it very complete for shoulder development."
+    },
+    {
+        q: "What does 'tempo training' mean in a Tempo Press?",
+        options: ["Pressing as fast as possible", "Controlling the speed of each phase of the lift", "Using a metronome to count reps", "Pressing to music"],
+        answer: 1,
+        explanation: "Tempo training controls the eccentric (lowering), isometric (pause), and concentric (pressing) phases. For example, 3-1-1 means 3 sec down, 1 sec pause, 1 sec up."
+    }
+];
+
+let quizState = { current: 0, score: 0, answered: false };
+
+function openQuiz() {
+    quizState = { current: 0, score: 0, answered: false };
+    document.getElementById('quizModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+    renderQuiz();
+}
+
+function closeQuiz() {
+    document.getElementById('quizModal').classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+function closeQuizOutside(e) {
+    if (e.target === document.getElementById('quizModal')) closeQuiz();
+}
+
+function renderQuiz() {
+    if (quizState.current >= quizQuestions.length) {
+        renderQuizResult();
+        return;
+    }
+    const q = quizQuestions[quizState.current];
+    const pct = Math.round((quizState.current / quizQuestions.length) * 100);
+    document.getElementById('quizContent').innerHTML = `
+        <div class="quiz-header">
+            <span class="quiz-counter">Question ${quizState.current + 1} / ${quizQuestions.length}</span>
+            <span class="quiz-score-live">Score: ${quizState.score}</span>
+        </div>
+        <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+        <div class="quiz-question">${q.q}</div>
+        <div class="quiz-options">
+            ${q.options.map((opt, i) => `<button class="quiz-opt" onclick="answerQuiz(${i})">${opt}</button>`).join('')}
+        </div>
+        <div class="quiz-explanation" id="quizExplanation"></div>
+    `;
+}
+
+function answerQuiz(chosen) {
+    if (quizState.answered) return;
+    quizState.answered = true;
+    const q = quizQuestions[quizState.current];
+    const opts = document.querySelectorAll('.quiz-opt');
+    const correct = q.answer;
+    opts.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === correct) btn.classList.add('correct');
+        else if (i === chosen) btn.classList.add('wrong');
+    });
+    if (chosen === correct) quizState.score++;
+    document.getElementById('quizExplanation').innerHTML = `
+        <div class="explanation-inner">${chosen === correct ? '✅ Correct!' : '❌ Incorrect!'} — ${q.explanation}</div>
+        <button class="btn-add-workout" style="margin-top:14px;" onclick="nextQuizQuestion()">
+            ${quizState.current + 1 < quizQuestions.length ? 'Next Question →' : 'See Results'}
+        </button>
+    `;
+    document.getElementById('quizExplanation').style.display = 'block';
+}
+
+function nextQuizQuestion() {
+    quizState.current++;
+    quizState.answered = false;
+    renderQuiz();
+}
+
+function renderQuizResult() {
+    const s = quizState.score;
+    const t = quizQuestions.length;
+    const pct = Math.round((s / t) * 100);
+    let grade = '', emoji = '';
+    if (pct >= 90) { grade = 'Elite Athlete 🏆'; emoji = '🔥'; }
+    else if (pct >= 70) { grade = 'Advanced Trainee 💪'; emoji = '⭐'; }
+    else if (pct >= 50) { grade = 'Intermediate'; emoji = '📈'; }
+    else { grade = 'Keep Studying!'; emoji = '📚'; }
+
+    document.getElementById('quizContent').innerHTML = `
+        <div class="quiz-result">
+            <div class="result-emoji">${emoji}</div>
+            <div class="result-score">${s} / ${t}</div>
+            <div class="result-pct">${pct}%</div>
+            <div class="result-grade">${grade}</div>
+            <div class="result-bar-wrap"><div class="result-bar" style="width:${pct}%"></div></div>
+            <button class="btn-add-workout" onclick="openQuiz()" style="margin-top:24px;">🔄 Retry Quiz</button>
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>

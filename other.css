@@ -1,0 +1,692 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #000;
+    overflow-x: hidden;
+}
+
+/* NAVBAR */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background-color: rgba(1, 11, 22, 0.85);
+    color: white;
+}
+
+.logo {
+    background: linear-gradient(to right, #ca1b43ff, #4a86e8ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size: 32px;
+    letter-spacing: 1px;
+}
+
+.logo a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 50px;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.nav-links li:not(.join-now):not(.learn-more) a:hover {
+    color: #00c3ff;
+}
+
+.not-join-now {
+    padding: 10px;
+    background-color: #101010;
+    border-radius: 5px;
+}
+
+.join-now a {
+    background: linear-gradient(to right, rgb(72, 236, 165), #4a86e8ff);
+    padding: 10px 22px;
+    border-radius: 25px;
+    color: white;
+    display: inline-block;
+    transition: 0.3s ease;
+    font-style: bold;
+}
+
+.join-now a:hover {
+    transform: scale(1.05);
+    color: black;
+}
+
+/* HERO SECTION */
+.hero {
+    padding: 100px 60px;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: row-reverse; /* keep this */
+    align-items: center;
+    justify-content: flex-end;   /* THIS is the trick */
+    gap: 50px;
+}
+
+.hero-text {
+    margin-left: 0; /* remove negative margin */
+}
+
+
+/* Button */
+.learn-more {
+    padding: 10px 25px;
+    font-size: 20px;
+    border-radius: 25px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s ease;
+    white-space: nowrap;
+    margin-left: 70px;
+    background: linear-gradient(to right, rgb(237, 189, 116), #4a86e8ff);
+}
+
+.nav-links .learn-more a:hover {
+    transform: scale(1.05);
+    color: black;
+}
+
+/* Text */
+.hero-text h1 {
+    background: linear-gradient(to right, rgb(136, 6, 36), rgb(13, 66, 152));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    letter-spacing: 2px;
+    font-size: 120px;
+    line-height: 1;
+    margin-left: -40px;
+}
+
+.hero-text p {
+    margin-top: 20px;
+    font-size: 20px;
+    color: white;
+    max-width: 700px;
+    margin-left: -40px;
+}
+
+/* PILLARS PAGE */
+
+/* Search Bar */
+.nav-right {
+    display: flex;
+    align-items: center;
+}
+
+.search-bar {
+    display: flex;
+    margin-left: auto;
+    margin-right: 30px;
+    background-color: transparent;
+}
+
+.search-bar input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 16px;
+    padding: 0;       /* remove inside spacing */
+    width: 60px;  
+    font-size: 19px;    /* control width manually */
+    
+}
+
+.search-bar button {
+    padding: 6px 12px;
+    border: none;
+    background-color: #e94e4e;
+    color: rgb(93, 240, 194);
+    border-radius: 0 20px 20px 0;
+    cursor: pointer;
+    background-color: transparent;
+}
+
+.search-bar button:hover {
+    background-color: transparent;
+}
+
+.divider {
+    width: 1px;
+    height: 25px;
+    background-color: rgb(255, 255, 255);
+    margin: 0 25px;
+}
+
+.image-stack {
+    position: relative;   
+    width: 500px;     
+    height: 400px;   
+    margin-top: -30px;  
+}
+
+.image-stack .back {
+    width: 600px;
+    object-fit: cover; 
+    margin-top: -200;  
+}
+
+.image-stack .img1 {
+    position: absolute; 
+    top: 145px;         
+    left: 235px;         
+    width: 135px;
+    z-index: 2;
+}
+
+.image-stack .img1:hover {
+    filter: brightness(1.4);
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: 0.3s ease;
+}
+
+.image-stack .img2 {
+    position: absolute; 
+    top: 188px;         
+    left: 148px;         
+    width: 140px;
+    z-index: 2;
+}
+
+.image-stack .img2:hover {
+    filter: brightness(1.4);
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: 0.3s ease;
+
+}
+
+.image-stack .img3 {
+    position: absolute; 
+    top: 188px;         
+    left: 320px;         
+    width: 140px;
+    z-index: 2;
+}
+
+.image-stack .img3:hover {
+    filter: brightness(1.4);
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: 0.3s ease;
+}
+
+.image-stack .img4 {
+    position: absolute; 
+    top: 205px;         
+    left: 233px;         
+    width: 142px;
+    z-index: 2;
+}
+
+.image-stack .img4:hover {
+    filter: brightness(1.4);
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: 0.3s ease;
+}
+.image-stack .img5 {
+    position: absolute; 
+    top: 230px;         
+    left: 182px;         
+    width: 142px;
+    z-index: 2;
+}
+
+.image-stack .img5:hover {
+    filter: brightness(1.4);
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: 0.3s ease;
+}
+.image-stack .img6 {
+    position: absolute; 
+    top: 230px;         
+    left: 283px;         
+    width: 142px;
+    z-index: 2;
+}
+
+.image-stack .img6:hover {
+    filter: brightness(1.4);
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: 0.3s ease;
+}
+.image-stack .img7 {
+    position: absolute; 
+    top: 320px;         
+    left: 233px;         
+    width: 142px;
+    z-index: 2;
+}
+
+.image-stack .img7:hover {
+    filter: brightness(1.4);
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: 0.3s ease;
+}
+.image-stack .img8 {
+    position: absolute; 
+    top: 274px;         
+    left: 122px;         
+    width: 142px;
+    z-index: 2;
+}
+
+.image-stack .img8:hover {
+    filter: brightness(1.4);
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: 0.3s ease;
+}
+.image-stack .img9 {
+    position: absolute; 
+    top: 271px;         
+    left: 348px;         
+    width: 142px;
+    z-index: 2;
+}
+
+.image-stack .img9:hover {
+    filter: brightness(1.4);
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: 0.3s ease;
+}
+.image-stack .img10 {
+    position: absolute; 
+    top: 361px;         
+    left: 80px;         
+    width: 140px;
+    z-index: 2;
+}
+
+.image-stack .img10:hover {
+    filter: brightness(1.4);
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: 0.3s ease;
+}
+.image-stack .img11 {
+    position: absolute; 
+    top: 363px;         
+    left: 387px;         
+    width: 140px;
+    z-index: 2;
+}
+
+.image-stack .img11:hover {
+    filter: brightness(1.4);
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: 0.3s ease;
+}
+.image-stack .img12 {
+    position: absolute; 
+    top: 432px;         
+    left: 197px;         
+    width: 145px;
+    z-index: 2;
+}
+
+.image-stack .img12:hover {
+    filter: brightness(1.4);
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: 0.3s ease;
+}
+.image-stack .img13 {
+    position: absolute; 
+    top: 427px;         
+    left: 275px;         
+    width: 145px;
+    z-index: 2;
+}
+
+.image-stack .img13:hover {
+    filter: brightness(1.4);
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: 0.3s ease;
+}
+.image-stack .img14 {
+    position: absolute; 
+    top: 530px;         
+    left: 185px;         
+    width: 145px;
+    z-index: 2;
+}
+
+.image-stack .img14:hover {
+    filter: brightness(1.4);
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: 0.3s ease;
+}
+.image-stack .img15 {
+    position: absolute; 
+    top: 531px;         
+    left: 278px;         
+    width: 147px;
+    z-index: 2;
+}
+
+.image-stack .img15:hover {
+    filter: brightness(1.4);
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: 0.3s ease;
+}
+.image-stack .img16 {
+    position: absolute; 
+    top: 712px;         
+    left: 173px;         
+    width: 147px;
+    z-index: 2;
+}
+
+.image-stack .img16:hover {
+    filter: brightness(1.4);
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: 0.3s ease;
+}
+
+.image-stack .img17 {
+    position: absolute; 
+    top: 709px;         
+    left: 290px;         
+    width: 147px;
+    z-index: 2;
+}
+
+.image-stack .img17:hover {
+    filter: brightness(1.4);
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: 0.3s ease;
+}
+
+.popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.popup-content {
+    background: #111;
+    padding: 30px;
+    width: 400px;
+    border-radius: 15px;
+    color: white;
+    text-align: center;
+    position: relative;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.image-stack-1 .front {
+    width: 518px;
+    object-fit: cover; 
+    margin-left: 700px;
+    margin-top: -330px;
+}
+
+.image-stack-1 .img1 {
+    position: absolute; 
+    top: 187px;         
+    left: 815px;         
+    width: 155px;
+    z-index: 2;
+}
+
+.image-stack-1 .img1:hover {
+    filter: brightness(1.4);
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: 0.3s ease;
+}
+
+.image-stack-1 .img2 {
+    position: absolute; 
+    top: 185px;         
+    left: 937px;         
+    width: 155px;
+    z-index: 2;
+}
+
+.image-stack-1 .img2:hover {
+    filter: brightness(1.4);
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: 0.3s ease;
+}
+.image-stack-1 .img3 {
+    position: absolute; 
+    top: 246px;         
+    left: 807px;         
+    width: 131px;
+    z-index: 2;
+}
+
+.image-stack-1 .img3:hover {
+    filter: brightness(1.4);
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: 0.3s ease;
+}
+.image-stack-1 .img4 {
+    position: absolute; 
+    top: 242px;         
+    left: 972px;         
+    width: 131px;
+    z-index: 2;
+}
+
+.image-stack-1 .img4:hover {
+    filter: brightness(1.4);
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: 0.3s ease;
+}
+.image-stack-1 .img5 {
+    position: absolute; 
+    top: 263px;         
+    left: 834px;         
+    width: 137px;
+    z-index: 2;
+}
+
+.image-stack-1 .img5:hover {
+    filter: brightness(1.4);
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: 0.3s ease;
+}
+.image-stack-1 .img6 {
+    position: absolute; 
+    top: 263px;         
+    left: 943px;         
+    width: 137px;
+    z-index: 2;
+}
+
+.image-stack-1 .img6:hover {
+    filter: brightness(1.4);
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: 0.3s ease;
+}
+
+.image-stack-1 .img7 {
+    position: absolute; 
+    top: 319px;         
+    left: 777px;         
+    width: 134px;
+    z-index: 2;
+}
+
+.image-stack-1 .img7:hover {
+    filter: brightness(1.4);
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: 0.3s ease;
+}
+.image-stack-1 .img8 {
+    position: absolute; 
+    top: 321px;         
+    left: 1001px;         
+    width: 134px;
+    z-index: 2;
+}
+
+.image-stack-1 .img8:hover {
+    filter: brightness(1.4);
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: 0.3s ease;
+}
+.image-stack-1 .img9 {
+    position: absolute; 
+    top: 400px;         
+    left: 735px;         
+    width: 133px;
+    z-index: 2;
+}
+
+.image-stack-1 .img9:hover {
+    filter: brightness(1.4);
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: 0.3s ease;
+}
+.image-stack-1 .img10 {
+    position: absolute; 
+    top: 402px;         
+    left: 1046px;         
+    width: 133px;
+    z-index: 2;
+}
+
+.image-stack-1 .img10:hover {
+    filter: brightness(1.4);
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: 0.3s ease;
+}
+.image-stack-1 .img11 {
+    position: absolute; 
+    top: 362px;         
+    left: 833px;         
+    width: 130px;
+    z-index: 2;
+}
+
+.image-stack-1 .img11:hover {
+    filter: brightness(1.4);
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: 0.3s ease;
+}
+.image-stack-1 .img12 {
+    position: absolute; 
+    top: 373px;         
+    left: 885px;         
+    width: 142px;
+    z-index: 2;
+}
+
+.image-stack-1 .img12:hover {
+    filter: brightness(1.4);
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: 0.3s ease;
+}
+.image-stack-1 .img13 {
+    position: absolute; 
+    top: 368px;         
+    left: 951px;         
+    width: 126px;
+    z-index: 2;
+}
+
+.image-stack-1 .img13:hover {
+    filter: brightness(1.4);
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: 0.3s ease;
+}
+
+.image-stack-1 .img18 {
+    position: absolute; 
+    top: 510px;         
+    left: 868px;         
+    width: 180px;
+    z-index: 2;
+}
+
+.image-stack-1 .img18:hover {
+    filter: brightness(1.4);
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: 0.3s ease;
+}
+
+.image-stack-1 .img19 {
+    position: absolute; 
+    top: 748px;         
+    left: 864px;         
+    width: 185px;
+    z-index: 2;
+}
+
+.image-stack-1 .img19:hover {
+    filter: brightness(1.4);
+    cursor: pointer;
+    transform: scale(1.1);
+    transition: 0.3s ease;
+}

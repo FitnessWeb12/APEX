@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - APEX</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    
+
+<div class="login-container">
+
+    <a href="index.html">APEX</a>
+
+    <!-- TOGGLE -->
+    <div class="toggle">
+        <button onclick="showLogin()" id="loginTab" class="active">Login</button>
+        <button onclick="showSignup()" id="signupTab">Sign Up</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div id="loginForm">
+        <input type="text" id="loginUser" placeholder="Username">
+        <input type="password" id="loginPass" placeholder="Password">
+        <button onclick="login()">Login</button>
+    </div>
+
+    <!-- SIGNUP FORM -->
+    <div id="signupForm" style="display:none;">
+        <input type="text" id="signupUser" placeholder="Create Username">
+        <input type="password" id="signupPass" placeholder="Create Password">
+        <button onclick="signup()">Sign Up</button>
+    </div>
+
+    <p id="message"></p>
+
+</div>
+
+<script>
+
+/* SWITCH TABS */
+function showLogin() {
+    document.getElementById("loginForm").style.display = "block";
+    document.getElementById("signupForm").style.display = "none";
+
+    document.getElementById("loginTab").classList.add("active");
+    document.getElementById("signupTab").classList.remove("active");
+}
+
+function showSignup() {
+    document.getElementById("loginForm").style.display = "none";
+    document.getElementById("signupForm").style.display = "block";
+
+    document.getElementById("signupTab").classList.add("active");
+    document.getElementById("loginTab").classList.remove("active");
+}
+
+/* SIGN UP */
+function signup() {
+    let user = document.getElementById("signupUser").value;
+    let pass = document.getElementById("signupPass").value;
+
+    if (user === "" || pass === "") {
+        document.getElementById("message").innerText = "Fill all fields";
+        return;
+    }
+
+    localStorage.setItem("user", user);
+    localStorage.setItem("pass", pass);
+
+    document.getElementById("message").innerText = "Account created! Now login.";
+
+    showLogin();
+}
+
+/* LOGIN */
+function login() {
+    let user = document.getElementById("loginUser").value;
+    let pass = document.getElementById("loginPass").value;
+
+    let storedUser = localStorage.getItem("user");
+    let storedPass = localStorage.getItem("pass");
+
+    if (user === storedUser && pass === storedPass) {
+        localStorage.setItem("loggedIn", "true");
+
+        document.getElementById("message").innerText = "Login successful!";
+
+        setTimeout(() => {
+            window.location.href = "index.html";
+        }, 1000);
+
+    } else {
+        document.getElementById("message").innerText = "Invalid login";
+    }
+}
+
+</script>
+
+</body>
+</html>

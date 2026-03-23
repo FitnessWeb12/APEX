@@ -1,0 +1,776 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+::selection {
+    background: #00ffcc;
+    color: #000;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at top, #0a0f1c, #000000);
+    color: white;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* ── Animated background orbs ── */
+body::before,
+body::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(130px);
+    pointer-events: none;
+    z-index: 0;
+    animation: floatOrb 16s ease-in-out infinite alternate;
+}
+
+body::before {
+    width: 580px; height: 580px;
+    top: -160px; left: -160px;
+    background: radial-gradient(circle, rgba(255,77,109,0.17), transparent 70%);
+}
+
+body::after {
+    width: 480px; height: 480px;
+    bottom: -120px; right: -120px;
+    background: radial-gradient(circle, rgba(0,255,204,0.13), transparent 70%);
+    animation-duration: 20s;
+    animation-delay: -8s;
+}
+
+@keyframes floatOrb {
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(35px, 25px) scale(1.07); }
+    100% { transform: translate(-15px, 45px) scale(0.96); }
+}
+
+body::before,
+body::after {
+    mix-blend-mode: normal;
+}
+
+html::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.028;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px;
+}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background: rgba(10, 15, 30, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 0 0 rgba(255,255,255,0.04);
+}
+
+nav::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #ff4d6d, #4a86e8, #00ffcc, transparent);
+    opacity: 0.45;
+}
+
+/* ============================================================
+   LOGO
+   ============================================================ */
+.logo {
+    font-size: 34px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #ff4d6d, #4a86e8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 2px;
+    position: relative;
+}
+
+.logo::after {
+    content: 'APEX';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #ff4d6d, #4a86e8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: blur(10px);
+    opacity: 0.25;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.logo a {
+    text-decoration: none;
+    background: inherit;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ============================================================
+   NAV RIGHT
+   ============================================================ */
+.nav-right {
+    display: flex;
+    align-items: center;
+}
+
+/* ============================================================
+   SEARCH BAR
+   ============================================================ */
+.search-bar input {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 8px 15px;
+    color: white;
+    width: 140px;
+    font-family: 'Poppins', sans-serif;
+    transition: 0.35s cubic-bezier(0.16,1,0.3,1);
+    outline: none;
+}
+
+.search-bar input::placeholder { color: rgba(255,255,255,0.28); }
+
+.search-bar input:focus {
+    border-color: #4a86e8;
+    box-shadow: 0 0 0 3px rgba(74,134,232,0.18), 0 0 18px rgba(74,134,232,0.28);
+    width: 185px;
+}
+
+/* ============================================================
+   DIVIDER
+   ============================================================ */
+.divider {
+    width: 1px;
+    height: 25px;
+    background: rgba(255,255,255,0.2);
+    margin: 0 20px;
+}
+
+/* ============================================================
+   JOIN BUTTON
+   ============================================================ */
+.join-now a {
+    background: linear-gradient(90deg, #00ffcc, #4a86e8);
+    padding: 10px 25px;
+    border-radius: 25px;
+    color: black;
+    font-weight: bold;
+    font-family: 'Poppins', sans-serif;
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.3s cubic-bezier(0.16,1,0.3,1);
+    position: relative;
+    overflow: hidden;
+}
+
+.join-now a::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -75%;
+    width: 50%; height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+    transition: left 0.45s ease;
+}
+
+.join-now a:hover {
+    transform: scale(1.08) translateY(-2px);
+    box-shadow: 0 0 22px rgba(0,255,204,0.55), 0 8px 28px rgba(0,255,204,0.2);
+}
+
+.join-now a:hover::before { left: 130%; }
+
+/* ============================================================
+   TOP TABS
+   ============================================================ */
+.top-tabs {
+    text-align: center;
+    margin-top: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.top-tabs span {
+    margin: 0 10px;
+    padding: 8px 18px;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.07);
+    cursor: pointer;
+    transition: 0.3s;
+    display: inline-block;
+}
+
+.top-tabs span:hover {
+    background: rgba(255,255,255,0.12);
+    border-color: rgba(255,255,255,0.18);
+    transform: translateY(-2px);
+}
+
+.top-tabs .active {
+    background: linear-gradient(90deg, #ff4d6d, #4a86e8);
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 4px 18px rgba(255,77,109,0.3);
+}
+
+/* ============================================================
+   TITLE
+   ============================================================ */
+.title {
+    text-align: center;
+    font-size: 42px;
+    margin-top: 20px;
+    letter-spacing: 2px;
+    position: relative;
+    z-index: 2;
+    animation: titleReveal 0.8s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+@keyframes titleReveal {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.title span {
+    background: linear-gradient(90deg, #00ffcc, #4a86e8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ============================================================
+   EXERCISE TABS
+   ============================================================ */
+.exercise-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 30px 0;
+    position: relative;
+    z-index: 2;
+}
+
+.tab-btn {
+    margin: 5px;
+    padding: 12px 22px;
+    border-radius: 30px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.05);
+    color: rgba(255,255,255,0.8);
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
+    position: relative;
+    overflow: hidden;
+}
+
+.tab-btn::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -80%;
+    width: 50%; height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.12), transparent);
+    transition: left 0.4s ease;
+}
+
+.tab-btn:hover {
+    background: rgba(255,255,255,0.12);
+    border-color: rgba(255,255,255,0.2);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+}
+
+.tab-btn:hover::after { left: 130%; }
+
+.tab-btn.active {
+    background: linear-gradient(90deg, #ffffff, #cccccc);
+    color: black;
+    border-color: transparent;
+    font-weight: 700;
+    box-shadow: 0 4px 20px rgba(255,255,255,0.18), 0 0 36px rgba(255,255,255,0.08);
+    transform: translateY(-2px);
+}
+
+/* ============================================================
+   CONTENT
+   ============================================================ */
+.content {
+    padding: 30px;
+    position: relative;
+    z-index: 2;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.content h2 {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 24px;
+    padding-left: 4px;
+}
+
+/* ============================================================
+   TAB CONTENT
+   ============================================================ */
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeUp 0.45s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   EXERCISE GRID
+   ============================================================ */
+.exercise-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+/* ============================================================
+   EXERCISE CARD
+   ============================================================ */
+.exercise {
+    background: rgba(255,255,255,0.04);
+    border-radius: 18px;
+    padding: 22px;
+    margin: 0;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: all 0.38s cubic-bezier(0.16,1,0.3,1);
+    border: 1px solid rgba(255,255,255,0.08);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.exercise::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 15%; right: 15%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #00ffcc, transparent);
+    opacity: 0;
+    transition: opacity 0.38s;
+}
+
+.exercise::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.045) 0%, transparent 55%);
+    border-radius: 18px;
+    pointer-events: none;
+}
+
+.exercise:hover {
+    transform: translateY(-6px) scale(1.012);
+    border-color: rgba(74,134,232,0.28);
+    box-shadow:
+        0 18px 50px rgba(0,0,0,0.5),
+        0 0 32px rgba(74,134,232,0.1),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+.exercise:hover::before { opacity: 1; }
+
+/* ── Expand Info Button ── */
+.expand-arrow {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(135deg, rgba(74,134,232,0.25), rgba(0,255,204,0.15));
+    border: 1px solid rgba(0,255,204,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: #00ffcc;
+    transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
+    z-index: 3;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.exercise:hover .expand-arrow {
+    background: linear-gradient(135deg, #4a86e8, #00ffcc);
+    color: black;
+    box-shadow: 0 0 16px rgba(0,255,204,0.5);
+    transform: scale(1.15) rotate(15deg);
+}
+
+/* ============================================================
+   EXERCISE TITLE
+   ============================================================ */
+.exercise h3 {
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    padding-right: 36px;
+}
+
+/* ============================================================
+   TAGS
+   ============================================================ */
+.tags {
+    margin: 10px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.level {
+    background: linear-gradient(90deg, #ff4d6d, #ff9966);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    box-shadow: 0 2px 10px rgba(255,77,109,0.32);
+}
+
+.muscle {
+    background: linear-gradient(90deg, #4a86e8, #00ffcc);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    box-shadow: 0 2px 10px rgba(74,134,232,0.32);
+}
+
+/* ============================================================
+   CARD PARAGRAPH
+   ============================================================ */
+.exercise ol {
+    margin-top: 10px;
+    padding-left: 0;
+    list-style: none;
+    counter-reset: step;
+}
+
+.exercise ol li {
+    position: relative;
+    padding-left: 36px;
+    margin-bottom: 10px;
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.72);
+    line-height: 1.55;
+    transition: color 0.2s;
+}
+
+.exercise ol li:hover { color: rgba(255,255,255,1); }
+
+.exercise ol li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 0; top: 1px;
+    width: 22px; height: 22px;
+    background: linear-gradient(135deg, #4a86e8, #00ffcc);
+    border-radius: 50%;
+    text-align: center;
+    line-height: 22px;
+    font-size: 11px;
+    color: black;
+    font-weight: bold;
+    box-shadow: 0 0 10px rgba(74,134,232,0.45);
+    transition: transform 0.22s, box-shadow 0.22s;
+}
+
+.exercise ol li:hover::before {
+    transform: scale(1.18);
+    box-shadow: 0 0 18px rgba(0,255,204,0.65);
+}
+
+.exercise p {
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.72);
+    line-height: 1.6;
+    margin: 8px 0 0;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .exercise-grid { grid-template-columns: 1fr; }
+    .content { padding: 20px; }
+}
+
+/* ============================================================
+   MODAL OVERLAY
+   ============================================================ */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s cubic-bezier(0.16,1,0.3,1);
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* ============================================================
+   MODAL BOX
+   ============================================================ */
+.modal-box {
+    background: linear-gradient(145deg, #0c1220, #101828);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px;
+    padding: 36px;
+    max-width: 660px;
+    width: 100%;
+    position: relative;
+    max-height: 88vh;
+    overflow-y: auto;
+    box-shadow:
+        0 40px 100px rgba(0,0,0,0.75),
+        0 0 0 1px rgba(255,255,255,0.05),
+        inset 0 1px 0 rgba(255,255,255,0.06);
+    transform: translateY(32px) scale(0.96);
+    transition: transform 0.45s cubic-bezier(0.16,1,0.3,1);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(74,134,232,0.4) transparent;
+}
+
+.modal-overlay.active .modal-box {
+    transform: translateY(0) scale(1);
+}
+
+.modal-box::-webkit-scrollbar { width: 4px; }
+.modal-box::-webkit-scrollbar-track { background: transparent; }
+.modal-box::-webkit-scrollbar-thumb { background: rgba(74,134,232,0.4); border-radius: 4px; }
+
+/* ── Close button ── */
+.modal-close {
+    position: absolute;
+    top: 18px; right: 18px;
+    width: 34px; height: 34px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50%;
+    color: rgba(255,255,255,0.6);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.25s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+}
+
+.modal-close:hover {
+    background: rgba(255,77,109,0.25);
+    border-color: #ff4d6d;
+    color: #ff4d6d;
+    transform: rotate(90deg);
+}
+
+/* ============================================================
+   MODAL HEADER
+   ============================================================ */
+.modal-header {
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.modal-tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.modal-tag {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    background: rgba(74,134,232,0.15);
+    border: 1px solid rgba(74,134,232,0.3);
+    color: #7eb8ff;
+}
+
+.modal-title {
+    font-size: 28px;
+    font-weight: 800;
+    margin: 0 0 12px;
+    line-height: 1.2;
+    padding-right: 40px;
+    background: linear-gradient(90deg, #ffffff, rgba(255,255,255,0.8));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.modal-summary {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    margin: 0;
+    font-style: italic;
+}
+
+/* ============================================================
+   MODAL SECTIONS
+   ============================================================ */
+.modal-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.modal-section {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    padding: 18px 20px;
+    transition: border-color 0.3s;
+}
+
+.modal-section:hover {
+    border-color: rgba(74,134,232,0.2);
+}
+
+.modal-section.warn-yellow {
+    border-left: 3px solid rgba(255,200,0,0.6);
+    background: rgba(255,200,0,0.04);
+}
+
+.modal-section.warn-red {
+    border-left: 3px solid rgba(255,77,109,0.6);
+    background: rgba(255,77,109,0.04);
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.section-icon {
+    font-size: 18px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.section-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin: 0;
+}
+
+/* ── List items ── */
+.section-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.section-list li {
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.6;
+    padding-left: 22px;
+    position: relative;
+}
+
+.section-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 7px;
+    height: 7px;
+    background: linear-gradient(135deg, #4a86e8, #00ffcc);
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* ── Plain text ── */
+.section-text {
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.75;
+    margin: 0;
+}
+
+/* ── Warning text colours ── */
+.warn-yellow .section-text,
+.warn-yellow .section-list li { color: rgba(255,220,100,0.85); }
+
+.warn-red .section-text,
+.warn-red .section-list li { color: rgba(255,140,140,0.9); }
+
+.warn-yellow .section-title { color: rgba(255,220,100,0.6); }
+.warn-red .section-title { color: rgba(255,120,120,0.6); }
